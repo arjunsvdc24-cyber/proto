@@ -1,0 +1,34 @@
+{
+  "trackSlug": "ui-ux-design",
+  "levelName": "junior",
+  "title": "Design the v2 A/B test variant (Figma, 14-day test, brand-validated)",
+  "type": "Design",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 12,
+  "description": "The brand team is designing the v2 A/B test variant for the newsletter landing page. The variant is a 14-day test of the headline + CTA combination, with a 50/50 split, a sample size of 12K, a statistical power of 80%, a minimum detectable effect of 8%, a 95% CI, and a kill date. The variant is the input to the v3 ship decision.\n\nAcceptance criteria:\n- [ ] Variant is in `/products/newsletter/designs/landing-v2.fig`\n- [ ] Variant has 3 frames: mobile (375px), tablet (768px), desktop (1440px)\n- [ ] Variant has a single CTA with the click target ≥ 44px × 44px\n- [ ] Variant has a different headline + CTA combination (vs the v1 control)\n- [ ] Variant uses the Pulse color palette, typography, and spacing scale\n- [ ] Variant is on-brand (the brand lead has approved the copy and the design)\n- [ ] Variant is reviewed by the brand lead for the brand fit, the voice, the design system\n- [ ] Variant is reviewed by the PM for the falsifiable hypothesis, the metric, the kill date\n- [ ] Variant is reviewed by the data team for the cohort size, the statistical power, the test duration\n- [ ] Variant is approved (LGTM) by the founder before the A/B test starts\n- [ ] Variant result is published at the kill date, with the lift, the CI, the p-value, the decision\n\nOut of scope:\n- The v1 design (separate ticket, shipped)\n- The v3 variant (separate ticket, post-kill-decision)\n- The paywall variant (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "Variant is in /products/newsletter/designs/landing-v2.fig",
+    "Variant has 3 frames: mobile, tablet, desktop",
+    "Variant has a single CTA with click target ≥ 44px × 44px",
+    "Variant has a different headline + CTA combination (vs v1 control)",
+    "Variant uses Pulse color palette, typography, spacing scale",
+    "Variant is on-brand (brand lead approved)",
+    "Variant is reviewed by brand lead for brand fit, voice, design system",
+    "Variant is reviewed by PM for hypothesis, metric, kill date",
+    "Variant is reviewed by data team for cohort size, power, duration",
+    "Variant is approved (LGTM) by founder before A/B test starts",
+    "Variant result is published at kill date with lift, CI, p-value, decision"
+  ],
+  "resources": [
+    "/products/newsletter/designs/ (the designs directory)",
+    "The v1 design: /products/newsletter/designs/landing-v1.fig (for the control comparison)",
+    "The A/B test variant template: /handbook/templates/ab-test-variant.md",
+    "The Pulse design system: /handbook/design-system.md",
+    "The brand lead (final approver for brand fit)",
+    "The PM (product lead, approving the variant)",
+    "The data team (cohort and power review)",
+    "The founder (final approver)"
+  ],
+  "background": "The brand team is designing the v2 A/B test variant for the newsletter landing page. The variant is a 14-day test of the headline + CTA combination, with a 50/50 split, a sample size of 12K, a statistical power of 80%, a minimum detectable effect of 8%, a 95% CI, and a kill date. The variant is the input to the v3 ship decision."
+}

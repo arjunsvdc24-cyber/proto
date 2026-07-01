@@ -1,0 +1,190 @@
+[
+  {
+    "phrase": "nit: copy is a bit long on the CTA — consider tightening to 4 words",
+    "context": "nit"
+  },
+  {
+    "phrase": "nit: spacing on the headline is off by 4px",
+    "context": "nit"
+  },
+  {
+    "phrase": "nit: the icon is the wrong size, should be 24px not 20px",
+    "context": "nit"
+  },
+  {
+    "phrase": "nit: trailing slash on the URL is inconsistent with the rest of the site",
+    "context": "nit"
+  },
+  {
+    "phrase": "question: why this CTA copy over the previous one? what does the data say?",
+    "context": "question"
+  },
+  {
+    "phrase": "question: is this cohort the same as the one we tested last quarter?",
+    "context": "question"
+  },
+  {
+    "phrase": "question: what's the baseline conversion rate on this page?",
+    "context": "question"
+  },
+  {
+    "phrase": "question: does this fire the right Mixpanel event?",
+    "context": "question"
+  },
+  {
+    "phrase": "question: what's the LTV/CAC at the kill date?",
+    "context": "question"
+  },
+  {
+    "phrase": "blocking: the hypothesis is not falsifiable — what is the metric and what is the lift threshold?",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: the kill date is missing — when does this bet sunset?",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: the data event is not firing — the A/B test result is not measurable",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: the LCP is 4.2s, must be < 2.5s before ship",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: the cohort is too small for 80% statistical power, must be ≥ 10K users",
+    "context": "blocking"
+  },
+  {
+    "phrase": "kudos: the headline is sharp, the design is on-brand, ship it",
+    "context": "kudos"
+  },
+  {
+    "phrase": "kudos: the falsifiable hypothesis is the cleanest one we've seen this quarter",
+    "context": "kudos"
+  },
+  {
+    "phrase": "LGTM — would put this in front of a paying subscriber, ship it",
+    "context": "approval"
+  },
+  {
+    "phrase": "approved — PM sign-off, designer sign-off, data sign-off, ship the v1",
+    "context": "approval"
+  },
+  {
+    "phrase": "approved with the blocking items addressed — re-review at the 14-day mark",
+    "context": "approval"
+  },
+  {
+    "phrase": "LGTM with one question — answered in the thread, ship it",
+    "context": "approval"
+  },
+  {
+    "phrase": "ship it — v1 deployed to Vercel, Mixpanel event firing, A/B test running, kill date set",
+    "context": "ship"
+  },
+  {
+    "phrase": "kill it — the metric did not move, sunset the page on the kill date",
+    "context": "kill"
+  },
+  {
+    "phrase": "kill it — the LTV/CAC is below the 1x floor, sunset the campaign",
+    "context": "kill"
+  },
+  {
+    "phrase": "the metric is the activation rate, baseline 32%, target 40%, 14-day test, kill date 2026-08-05",
+    "context": "standup"
+  },
+  {
+    "phrase": "the hypothesis is the new CTA copy lifts signup conversion by ≥ 8%, 95% CI, 14-day test",
+    "context": "standup"
+  },
+  {
+    "phrase": "the cohort is mobile, new signups, US + UK, sample size 12K, statistical power 80%",
+    "context": "standup"
+  },
+  {
+    "phrase": "the kill date is 2026-08-05, kill criteria: signup conversion < 35% OR LTV/CAC < 2x",
+    "context": "standup"
+  },
+  {
+    "phrase": "the lift is +12% on signup conversion, 95% CI [+8%, +16%], 14-day test, cohort size 12K",
+    "context": "standup"
+  },
+  {
+    "phrase": "the p-value is 0.003, statistically significant at the 99% level, ship the variant",
+    "context": "standup"
+  },
+  {
+    "phrase": "blocked: waiting on the data team to confirm the Mixpanel event fires before ship",
+    "context": "blocker"
+  },
+  {
+    "phrase": "blocked: waiting on the design team to approve the CTA copy before ship",
+    "context": "blocker"
+  },
+  {
+    "phrase": "blocked: waiting on the legal team to approve the email subject line for GDPR compliance",
+    "context": "blocker"
+  },
+  {
+    "phrase": "escalating: the kill date is in 3 days and the metric has not moved, need a PM decision",
+    "context": "escalation"
+  },
+  {
+    "phrase": "escalating: the A/B test is under-powered, need a data team decision on extending the test",
+    "context": "escalation"
+  },
+  {
+    "phrase": "retrospective: what worked was the falsifiable hypothesis, what did not was the cohort definition, what we ship differently is a pre-registered cohort spec",
+    "context": "retrospective"
+  },
+  {
+    "phrase": "retrospective: the v1 shipped on time, the metric did not move, the kill decision was clean",
+    "context": "retrospective"
+  },
+  {
+    "phrase": "sign-off: PM approved, designer approved, data approved, ship at 14:00 GMT",
+    "context": "sign_off"
+  },
+  {
+    "phrase": "sign-off: founder approved the v1, deploying to production now",
+    "context": "sign_off"
+  },
+  {
+    "phrase": "the North Star is weekly active subscribers, baseline 28K, target 40K by EOY",
+    "context": "metric"
+  },
+  {
+    "phrase": "the LTV is £84, the CAC is £28, the LTV/CAC is 3.0x, healthy",
+    "context": "metric"
+  },
+  {
+    "phrase": "the activation rate is 32%, the retention curve is 65% at week 4, the referral rate is 8%",
+    "context": "metric"
+  },
+  {
+    "phrase": "the LCP is 1.8s, the CLS is 0.05, the TTI is 2.4s, all under the Web Vitals thresholds",
+    "context": "metric"
+  },
+  {
+    "phrase": "the open rate is 42%, the click rate is 8%, the conversion rate is 2.1%, all above the benchmark",
+    "context": "metric"
+  },
+  {
+    "phrase": "decision: ship the v1, the metric lifted by 12%, the kill date was clean, the next experiment is on the variant",
+    "context": "decision"
+  },
+  {
+    "phrase": "decision: kill the v1, the metric did not move, sunset the page, run the postmortem at the kill date",
+    "context": "decision"
+  },
+  {
+    "phrase": "decision: extend the test, the A/B test is under-powered, extend by 7 days to reach the cohort size",
+    "context": "decision"
+  },
+  {
+    "phrase": "decision: re-segment the cohort, the test is not detecting the effect because of the cohort definition",
+    "context": "decision"
+  }
+]

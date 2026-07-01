@@ -1,0 +1,200 @@
+# DreamClerk CI
+# Runs on every push and PR to main. Verifies:
+#   1. Content:validate passes (Standards Map for all companies)
+#   2. typecheck passes across all packages
+#   3. Build succeeds across all packages
+#   4. Smoke test passes against a real Postgres + Redis
+#
+# Gating model: PRs are gated on `gate` (which depends on content-validate,
+# typecheck, build, and smoke-test). All four are hard-fail; none use
+# `continue-on-error: true`. Smoke-test runs on every push and PR, plus the
+# weekly cron; it is skipped only on manual `workflow_dispatch` runs.
+# v0.2 10.5.10: the init baseline migration (20260616_init_baseline) means
+# `prisma migrate deploy` is now reproducible from an empty database.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Weekly smoke test, Monday 06:00 UTC
+    - cron: '0 6 * * 1'
+
+# Cancel in-progress runs for the same branch on a new push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Content validation — Standards Map (HARD GATE)
+  # ---------------------------------------------------------------------------
+  content-validate:
+    name: Standards Map (content:validate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Standards Map validator
+        run: pnpm content:validate
+
+  # ---------------------------------------------------------------------------
+  # 2. Typecheck across all packages (HARD GATE)
+  # ---------------------------------------------------------------------------
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: |
+          for pkg in packages/* apps/*; do
+            if [ -f "$pkg/package.json" ] && grep -q '"typecheck"' "$pkg/package.json"; then
+              echo "::group::typecheck $pkg"
+              (cd "$pkg" && pnpm run typecheck)
+              echo "::endgroup::"
+            fi
+          done
+
+  # ---------------------------------------------------------------------------
+  # 3. Build across all packages (HARD GATE)
+  # ---------------------------------------------------------------------------
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build all packages
+        run: pnpm -r --filter '!@dreamclerk/verify' run build
+
+  # ---------------------------------------------------------------------------
+  # 4. PR gate — requires 1+2+3+5 (smoke-test) to all pass. This is what
+  #    protects main. With v0.2 10.5.10 (init baseline), smoke-test is now
+  #    reliable on every PR.
+  # ---------------------------------------------------------------------------
+  gate:
+    name: PR gate
+    runs-on: ubuntu-latest
+    needs: [content-validate, typecheck, build, smoke-test]
+    if: always()
+    steps:
+      - name: Check upstream results
+        run: |
+          if [ "${{ needs.content-validate.result }}" != "success" ] || \
+             [ "${{ needs.typecheck.result }}"     != "success" ] || \
+             [ "${{ needs.build.result }}"         != "success" ] || \
+             [ "${{ needs.smoke-test.result }}"    != "success" ]; then
+            echo "One or more required jobs failed."
+            echo "  content-validate: ${{ needs.content-validate.result }}"
+            echo "  typecheck:        ${{ needs.typecheck.result }}"
+            echo "  build:            ${{ needs.build.result }}"
+            echo "  smoke-test:       ${{ needs.smoke-test.result }}"
+            exit 1
+          fi
+          echo "PR gate passed — all of content:validate, typecheck, build, smoke-test succeeded."
+
+  # ---------------------------------------------------------------------------
+  # 5. Smoke test — runs on every PR + main, also weekly cron
+  #    Gated on the gate job. Requires the init migration (10.5.10) so
+  #    `prisma migrate deploy` is reproducible from empty.
+  # ---------------------------------------------------------------------------
+  smoke-test:
+    name: Smoke test
+    if: github.event_name != 'workflow_dispatch' # skip on manual runs (they target one job)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: dreamclerk
+          POSTGRES_PASSWORD: dreamclerk_test
+          POSTGRES_DB: dreamclerk_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U dreamclerk"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping"
+    env:
+      DATABASE_URL: postgresql://dreamclerk:dreamclerk_test@localhost:5432/dreamclerk_test
+      REDIS_URL: redis://localhost:6379
+      API_PORT: '3010'
+      NODE_ENV: test
+      JWT_SECRET: ci-test-secret-not-for-prod
+      KEYCLOAK_ISSUER: http://localhost:8080/realms/dreamclerk
+      KEYCLOAK_INTERNAL_ISSUER: http://localhost:8080/realms/dreamclerk
+      KEYCLOAK_AUDIENCE: dreamclerk-web
+      KEYCLOAK_CLIENT_ID: dreamclerk-web
+      KEYCLOAK_CLIENT_SECRET: ''
+      LLM_VENDOR: local
+      ANTHROPIC_API_KEY: ''
+      OPENAI_API_KEY: ''
+      CERT_BASE_URL: http://localhost:5175/verify
+      CERT_HASH_ALGO: sha256
+      WEB_ORIGIN: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply Prisma migrations
+        run: pnpm db:migrate:deploy
+
+      - name: Run smoke test
+        run: pnpm test:smoke

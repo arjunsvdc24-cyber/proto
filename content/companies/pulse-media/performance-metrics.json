@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Activation rate",
+    "definition": "The percentage of new signups who complete the activation event within 7 days of signup. The activation event is the first meaningful action (the first email open for newsletters, the first episode play for podcasts, the first page view for mobile apps).",
+    "target": "≥ 40% within 90 days of launch",
+    "measurementFrequency": "weekly"
+  },
+  {
+    "name": "Retention curve (week 4)",
+    "definition": "The percentage of new signups who are still active at week 4. Active is defined as at least 1 meaningful event in week 4 (an email open, a page view, a podcast play).",
+    "target": "≥ 60% at week 4",
+    "measurementFrequency": "weekly"
+  },
+  {
+    "name": "LTV / CAC ratio",
+    "definition": "The customer lifetime value divided by the customer acquisition cost. LTV is calculated as the 12-month cumulative revenue per signup. CAC is calculated as the 12-month rolling marketing spend divided by the 12-month rolling new signups.",
+    "target": "≥ 3x healthy, ≥ 1x floor",
+    "measurementFrequency": "monthly"
+  },
+  {
+    "name": "North Star metric (weekly active subscribers)",
+    "definition": "The number of weekly active subscribers, defined as a unique signup who has at least 1 meaningful event in the past 7 days. The North Star is the studio's growth metric.",
+    "target": "10K within 6 months of launch, 100K within 12 months",
+    "measurementFrequency": "weekly"
+  },
+  {
+    "name": "Experiment velocity",
+    "definition": "The number of A/B tests run per quarter, with the lift, the CI, the cohort size, the kill date, the decision. The experiment velocity is the studio's learning velocity.",
+    "target": "≥ 12 experiments per quarter, with ≥ 80% statistical power",
+    "measurementFrequency": "quarterly"
+  },
+  {
+    "name": "Web Vitals (LCP, CLS, TTI)",
+    "definition": "The Largest Contentful Paint, the Cumulative Layout Shift, and the Time to Interactive, measured via Lighthouse and Vercel Analytics. The Web Vitals are the studio's performance metric.",
+    "target": "LCP < 2.5s, CLS < 0.1, TTI < 3.8s",
+    "measurementFrequency": "weekly"
+  }
+]

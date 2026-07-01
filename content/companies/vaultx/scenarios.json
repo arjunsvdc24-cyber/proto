@@ -1,0 +1,122 @@
+{
+  "companySlug": "vaultx",
+  "personasByKind": {
+    "manager": "manager-priya",
+    "tech_lead": "tech-lead-vikram",
+    "compliance_officer": "compliance-renu",
+    "interviewer": "interviewer-aanya"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "security": "__auto__",
+    "compliance": "__auto__",
+    "audit": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Welcome to VaultX, {{trackSlug}}-{{levelName}}. I'm Priya, your engineering manager. Before you touch any code, two non-negotiables: (1) read the Engineering Handbook and the On-call Runbook in #general, (2) every PR on a regulated flow needs three approvers (engineering + compliance + risk) — we do not collapse the three lines of defence. Your tech lead Vikram will pair with you tomorrow. If you have a question on the regulation, the answer is in the wiki. If you have a question on the code, ask Vikram. If you have a question on the controls, ask Renu (Compliance). Welcome."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Please welcome our new {{levelName}} {{trackSlug}}. They will be picking up their first ticket in #tickets shortly. The first ticket is intentionally scoped small — but the control surface is real, so the review will be thorough. Please be patient in PR review and explicit in your comments."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "compliance",
+          "personaKind": "compliance_officer",
+          "bodyTemplate": "Hi {{userId}}, I'm Renu, the compliance officer. VaultX is a regulated entity — RBI, DNB, PSD2, SEBI are not external constraints, they are the product specification. Every PR on a regulated flow gets a `control:` review comment from me. That comment is a real commitment — please treat it as such. The regulatory briefs are in the wiki (RBI Master Direction, DNB CDD, PSD2 Article 28, DPDPA Section 6/8). If you are unsure whether your PR touches a regulated flow, default to 'yes' and ask."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at VaultX — your first 48 hours",
+          "bodyTemplate": "Hi {{userId}},\n\nWelcome to VaultX. Three things for your first 48 hours:\n\n1. Read the Engineering Handbook (wiki/01) and the On-call Runbook (wiki/03). Both are mandatory reading.\n2. Ship your first PR within 48 hours. We do not move fast and break things — we move slowly and prove it. Your first PR will be small but the review will be thorough.\n3. Set up a 30-min 1:1 with Vikram (tech lead) and a 30-min intro with Renu (compliance). They are your two escalation paths.\n\nIf you have a question on the regulation, the answer is in the wiki. If you have a question on the controls, ask Renu. If you have a question on the code, ask Vikram. If you have a question on the priorities, ask me.\n\nWe are glad you are here.\n\n— Priya"
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.assigned",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "{{userId}} picked up a new ticket. The risk rating is {{riskRating}} — review approvers required: {{approverCount}}. Tag the file paths in #pr when you open it. The control ID is in the ticket; the control objective is in the wiki. The shadow-mode window is 14 days for Low/Medium/High risk, 60 days for new-region risk. Let's ship it deliberately and prove it."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "PR review sync (synchronous for first-timers, asynchronous for the rest)\nWalk through Vikram's review comments together. Goal: ship it before merge window — but only after the control test passes and the audit log line is written. If a `control:` comment is open, the PR does not merge until Renu (Compliance) has LGTM'd."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Shipped! {{userId}} just merged their first PR. This is how we work at VaultX — small, reviewable, evidence-based, audit-logged. The first ship is the hardest; the rest get easier. The control test passed; the audit log line is written; the evidence is attached. That's the bar."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "audit",
+          "personaKind": "compliance_officer",
+          "bodyTemplate": "Audit log entry recorded for the {{controlFamily}} control. The control test passed, the audit log line is in the SIEM, and the evidence is attached to the PR. The next quarterly re-test is scheduled — we do not assume the control is still working, we re-test it. This is the three lines of defence operating as designed."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 60,
+          "durationMinutes": 30,
+          "eventKind": "standup",
+          "bodyTemplate": "Sprint planning standup (synchronous, 30 min — async updates in #tickets for the rest)\nWhat you shipped, what you're picking up, control surface, blockers. Note: this is a regulated-flow sprint, so the risk rating and the sign-off matrix are visible in every ticket. The shadow-mode window for any new regulated flow is 14 days minimum."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.control_failure",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "incidents",
+          "personaKind": "compliance_officer",
+          "bodyTemplate": "Control test failed for {{controlId}} on ticket {{taskId}}. This is a P1 incident — paged the primary on-call, the secondary, and me (Compliance). The control is in remediation mode; the affected flow is in compensating mode (compensating transactions, no new customer money flow). Internal Audit has been notified per the 72-hour regulator-notification SLA. The postmortem will be blameless and evidence-based. The next quarterly re-test is already in the queue."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Control failure on {{controlId}} — incident opened",
+          "bodyTemplate": "Hi {{userId}},\n\nA control test failed for {{controlId}}. The incident is opened, the on-call is paged, the affected flow is in compensating mode. The postmortem will be blameless and evidence-based — this is not about who, it is about what the control missed.\n\nThe control is your responsibility to fix. Renu (Compliance) is your second-line approver. Vikram (tech lead) is your first-line reviewer. The 72-hour regulator-notification SLA is hard; the postmortem SLA is 24 hours; the fix-and-re-test SLA depends on the risk rating (Critical: 7 days, High: 14 days, Medium: 30 days, Low: 90 days).\n\nWe learn from control failures. The control registry is built from them.\n\n— Priya"
+        }
+      ]
+    }
+  ]
+}

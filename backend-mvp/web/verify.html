@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Certificate — DreamClerk</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #fafafa;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    .verify-result {
+      background: #171717;
+      border: 1px solid #262626;
+      border-left: 3px solid #fafafa;
+      padding: 2rem;
+      border-radius: 2px;
+    }
+    .verify-result.invalid { border-left-color: #525252; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .subtitle { color: #a3a3a3; font-size: 0.875rem; margin-bottom: 2rem; }
+    .field { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid #262626; }
+    .field:last-child { border-bottom: none; }
+    .label { color: #a3a3a3; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+    .value { font-size: 1rem; word-break: break-all; }
+    .hash { font-family: monospace; font-size: 0.8125rem; color: #d4d4d4; }
+    .status-valid { display: inline-block; padding: 0.25rem 0.75rem; background: #fafafa; color: #0a0a0a; font-size: 0.875rem; font-weight: 600; border-radius: 2px; }
+    .status-invalid { display: inline-block; padding: 0.25rem 0.75rem; background: #525252; color: #fafafa; font-size: 0.875rem; font-weight: 600; border-radius: 2px; }
+    .job-list { list-style: none; }
+    .job-list li { padding: 0.5rem 0; display: flex; justify-content: space-between; }
+    .job-name { font-size: 0.9375rem; }
+    .job-score { color: #a3a3a3; font-size: 0.875rem; font-family: monospace; }
+    a { color: #fafafa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="verify-content">Loading...</div>
+  </div>
+  <script>
+    const certId = window.location.pathname.split('/').pop();
+    fetch('/verify/' + certId)
+      .then(r => r.json())
+      .then(data => render(data))
+      .catch(e => document.getElementById('verify-content').innerHTML = 'Error: ' + e.message);
+
+    function render(data) {
+      const el = document.getElementById('verify-content');
+      if (data.error === 'Certificate not found') {
+        el.innerHTML = '<h1>Certificate not found</h1><p class="subtitle">The certificate ID <code>' + certId + '</code> does not exist in our records.</p>';
+        return;
+      }
+      const validClass = data.valid ? 'verify-result' : 'verify-result invalid';
+      const status = data.valid ? '<span class="status-valid">VERIFIED</span>' : '<span class="status-invalid">INVALID</span>';
+      const cert = data.cert;
+      const jobs = cert.jobResults.map(j =>
+        '<li><span class="job-name">' + escapeHtml(j.title) + '</span><span class="job-score">' + j.passed + '/' + j.total + '</span></li>'
+      ).join('');
+
+      el.innerHTML =
+        '<h1>Certificate Verification ' + status + '</h1>' +
+        '<p class="subtitle">Certificate ID: ' + cert.id + '</p>' +
+        '<div class="' + validClass + '">' +
+          '<div class="field"><div class="label">Recipient</div><div class="value">' + escapeHtml(cert.recipient) + '</div></div>' +
+          '<div class="field"><div class="label">Issued</div><div class="value">' + new Date(cert.issuedAt).toLocaleString() + '</div></div>' +
+          '<div class="field"><div class="label">Track</div><div class="value">' + cert.track + ' &middot; ' + cert.level + ' &middot; ' + cert.company + '</div></div>' +
+          '<div class="field"><div class="label">Jobs Completed</div><div class="value">' + cert.jobsCompleted + ' / ' + cert.totalJobs + ' (all 5/5 tests passed each)</div></div>' +
+          '<div class="field"><div class="label">Job Breakdown</div><ul class="job-list">' + jobs + '</ul></div>' +
+          '<div class="field"><div class="label">SHA-256 Hash (stored)</div><div class="value hash">' + data.storedHash + '</div></div>' +
+          '<div class="field"><div class="label">SHA-256 Hash (recomputed)</div><div class="value hash">' + data.recomputedHash + '</div></div>' +
+          (data.valid ? '<div class="field"><p style="color: #a3a3a3; font-size: 0.875rem;">The hash recomputed from the certificate data matches the stored hash. This certificate has not been tampered with.</p></div>' : '<div class="field"><p style="color: #ef4444; font-size: 0.875rem;">Hash mismatch. The certificate data has been modified or corrupted.</p></div>') +
+        '</div>' +
+        '<p style="margin-top:2rem;color:#a3a3a3;font-size:0.8125rem;"><a href="/">&larr; Back to DreamClerk</a></p>' +
+        '<div style="margin-top:1.5rem;display:flex;gap:0.75rem;">' +
+          '<a href="/certificate/' + cert.id + '/pdf" target="_blank"><button style="background:#fafafa;color:#0a0a0a;border:none;padding:0.625rem 1.25rem;font-size:0.875rem;font-weight:500;border-radius:2px;cursor:pointer;">Download PDF</button></a>' +
+        '</div>';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "title": "Build the customer segmentation data pull (FY2024-FY2025)",
+  "type": "Data",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 8,
+  "description": "The case team needs the customer-level transaction data from the client's Snowflake warehouse for the customer segmentation workstream. The data is in the `analytics.fct_transactions` table. The data covers FY2024-FY2025 (24 months). The data has ~2.3M customers and ~180M transactions. The data is PII (name, email, phone, address) — handle per the data handling policy. The data pull is the first deliverable for the segmentation workstream. The associate has approved the SQL. The EM has approved the SQL. The partner will review the SQL at the next partner review.\n\nAcceptance criteria:\n- [ ] SQL query in `/cases/segmentation/sql/01_customer_pull.sql` reads from `analytics.fct_transactions`\n- [ ] SQL query limits to FY2024-FY2025 (24 months)\n- [ ] SQL query deduplicates by customer_id (each customer appears once)\n- [ ] SQL query excludes test accounts, internal accounts, and accounts flagged as fraud\n- [ ] SQL query outputs: customer_id, signup_date, first_txn_date, last_txn_date, txn_count, txn_revenue, segment_hint\n- [ ] SQL query is footnoted with the source table, the date filter, the dedup logic, the exclusions, and the row count\n- [ ] Output is saved to `/cases/segmentation/data/customer_pull_2024_2025.parquet` with a SHA256 hash\n- [ ] Output is uploaded to the case team's Snowflake sandbox with the appropriate grants\n- [ ] Output is logged in the data lineage sheet: source, transformation, destination, owner, date\n- [ ] Output is reviewed by the EM for PII compliance (no name, email, phone, address in the output)\n- [ ] Output is reviewed by the associate for SQL quality (CTEs, no SELECT *, no implicit joins)\n- [ ] Output is reviewed by the partner at the next partner review\n- [ ] Output is reproducible: the SQL can be re-run from scratch and produce the same output (same row count, same SHA256)\n\nOut of scope:\n- Building the segmentation logic (separate ticket, separate workstream)\n- Building the customer-LTV model (separate ticket, separate workstream)\n- Migrating the data to a different warehouse (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "SQL query in /cases/segmentation/sql/01_customer_pull.sql reads from analytics.fct_transactions",
+    "SQL query limits to FY2024-FY2025 (24 months)",
+    "SQL query deduplicates by customer_id",
+    "SQL query excludes test accounts, internal accounts, fraud-flagged accounts",
+    "SQL query outputs: customer_id, signup_date, first_txn_date, last_txn_date, txn_count, txn_revenue, segment_hint",
+    "SQL query is footnoted with source, date filter, dedup logic, exclusions, row count",
+    "Output is saved to /cases/segmentation/data/customer_pull_2024_2025.parquet with SHA256 hash",
+    "Output is uploaded to case team's Snowflake sandbox with appropriate grants",
+    "Output is logged in the data lineage sheet: source, transformation, destination, owner, date",
+    "Output is reviewed by EM for PII compliance",
+    "Output is reviewed by associate for SQL quality",
+    "Output is reviewed by partner at next partner review",
+    "Output is reproducible: same row count, same SHA256 on re-run"
+  ],
+  "resources": [
+    "/cases/segmentation/sql/ (the SQL directory, where the query will be saved)",
+    "/cases/segmentation/data/ (the data directory, where the parquet will be saved)",
+    "/cases/segmentation/lineage.md (the data lineage sheet)",
+    "The Snowflake sandbox: snowflake://meridian-sbx/analytics/fct_transactions",
+    "The data handling policy: /handbook/data-handling-policy.md (PII, retention, lineage)",
+    "The associate (work-stream lead for the segmentation workstream)",
+    "The EM (case-team lead, approving the SQL)"
+  ],
+  "trackSlug": "data-science",
+  "levelName": "intern",
+  "background": "The case team needs the customer-level transaction data from the client's Snowflake warehouse for the customer segmentation workstream. The data is in the `analytics.fct_transactions` table. The data covers FY2024-FY2025 (24 months). The data has ~2.3M customers and ~180M transactions. The data is PII (name, email, phone, address) — handle per the data handling policy. The data pull is the first deliverable for the segmentation workstream. The associate has approved the SQL. The EM has approved the SQL. The partner will review the SQL at the next partner review."
+}

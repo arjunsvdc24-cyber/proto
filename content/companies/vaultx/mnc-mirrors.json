@@ -1,0 +1,27 @@
+[
+  {
+    "realMnc": "HSBC",
+    "role": "primary",
+    "notes": "Core reference for compliance culture, the three-lines-of-defence model, the segregation-of-duties principle, the change advisory board (CAB) cadence, and the tone of a regulated bank engineering org. Founded 1865, dual-headquartered in London + Hong Kong, similar dual-regulator posture (PRA / FCA / HKMA)."
+  },
+  {
+    "realMnc": "Revolut",
+    "role": "primary",
+    "notes": "Reference for the modern neobank engineering cadence — how a regulated entity can still ship weekly, with a feature-flag-first culture, canary releases at 1%, and a 'ship in shadow mode for 14 days' rule for regulated flows. Reference for the EU PSD2 / DNB licence-specific posture."
+  },
+  {
+    "realMnc": "JPMorgan Chase",
+    "role": "secondary",
+    "notes": "Reference for core ledger design (the 110-line-of-code, double-entry, append-only, idempotent invariant), the 'no negative customer impact' rule for prod changes, and the model risk management framework (MRM) for any ML in regulated decisions."
+  },
+  {
+    "realMnc": "Razorpay",
+    "role": "secondary",
+    "notes": "Reference for India-specific product surface (UPI rails, auto-pay, current account on top of ICICI), RBI compliance patterns, and how a domestic Indian fintech handles DPDPA + IT Act in 2026."
+  },
+  {
+    "realMnc": "Monzo",
+    "role": "influence",
+    "notes": "Influence on internal transparency — the 'open internal' culture (every outage postmortem is internal-public), the 'ops in the open' Slack channel, and the tone of 'we say sorry and we fix it' that the company takes towards customers after an incident."
+  }
+]

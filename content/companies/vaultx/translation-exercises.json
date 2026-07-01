@@ -1,0 +1,92 @@
+{
+  "companySlug": "vaultx",
+  "exerciseTitle": "Regulated Change Translation Lab",
+  "intro": "The same regulated change, said two ways. Read both, then write the change ticket in your own words. The whole point of this exercise: real regulated-bank tickets are written differently by managers, tech leads, and compliance officers. You need to read all three voices and produce one ticket that survives an internal-audit review.",
+  "exercises": [
+    {
+      "id": "tx-1-kyc-pii-amend",
+      "voiceVersion": "Anjali (EM) in #eng-standup: \"a customer has filed a DPDPA Section 12 right-to-erasure on a closed FD. the PII amendment is blocking KYC re-screening. this is a P1, regulator-impacting if we miss the 30-day window. someone pick this up, ship before the next CAB, attach evidence to the change ticket — RBI Master Direction KYC 2016 §5.4 and DPDPA Section 12 must be cited, and the audit log line for the PII deletion must be in the ticket at close.\"",
+      "ticketVersion": {
+        "title": "Process DPDPA §12 right-to-erasure + KYC re-screening amendment for closed FD account",
+        "type": "Control",
+        "priority": "P1",
+        "description": "A retail customer has filed a Digital Personal Data Protection Act (DPDPA) 2023 Section 12 right-to-erasure request for a closed Fixed Deposit account. The PII amendment is blocking the customer's KYC re-screening, which is required quarterly per RBI Master Direction KYC 2016 §5.4. The 30-day DPDPA window closes on the date noted in /compliance/tickets/2024-DPDPA-118. The customer has been notified; the request is verified.\n\nThe fix is to: (1) execute the PII deletion against the closed FD record per DPDPA §12, (2) write an audit log line to /var/log/vaultx/audit.log citing the request ID, the customer hash, the deletion timestamp, and the regulatory clause, (3) trigger KYC re-screening with the amended record, (4) attach the deletion evidence (anonymised log line, control-test output) to this change ticket at close, (5) trigger the CAB approval flow before merge.\n\nOut of scope: refactoring the KYC re-screening pipeline; redesigning the PII deletion storage; cross-region PII replication changes (separate change, separate CAB).",
+        "outOfScope": "Refactoring KYC re-screening pipeline; redesigning PII deletion storage; cross-region PII replication."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "CAB approval (Tuesday 2 PM IST / 9:30 AM CET) — three approvers (engineering + compliance + risk)",
+        "risk": "high (regulator-impacting; P1; audit log evidence required at close)",
+        "postMerge": "shadow mode for 14 days; control test by Compliance; quarterly control re-test"
+      }
+    },
+    {
+      "id": "tx-2-reconciliation-engine",
+      "voiceVersion": "Ravi (TL) in design-review: \"we need a reconciliation engine that runs hourly, compares the ledger against the partner bank's settlement file, and writes a compensating-transaction pair for any mismatch. citibank reconciliation, hourly cadence, idempotent. ship behind a feature flag, default off in production for 14 days shadow mode. PM has a follow-up ticket for the cross-region story — don't conflate them.\"",
+      "ticketVersion": {
+        "title": "Add hourly ledger-to-partner reconciliation engine (Citibank settlement)",
+        "type": "Feature",
+        "priority": "P2",
+        "description": "Implement an hourly reconciliation engine that compares the VaultX ledger against Citibank's settlement file (received every hour via SFTP). For any mismatch, write a compensating-transaction pair to the ledger (debit + credit) and emit an alert to /var/log/vaultx/reconciliation.log. Idempotent: re-running the engine for the same settlement file must not double-write. Ship behind a feature flag (reconciliation_engine_v1, default false in production).\n\nShadow mode for 14 days: run the engine in production with no customer impact, only metrics. Compare daily against the incumbent (manual reconciliation). Promote to on after 14 days if the daily delta is < 0.01% on reconciliation accuracy.\n\nOut of scope: cross-region reconciliation state (separate change); customer-facing reconciliation dashboards (separate change); integration with Citibank's ISO 20022 headers (separate change).",
+        "outOfScope": "Cross-region reconciliation state; customer-facing dashboards; Citibank ISO 20022 header integration."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "RFC review + design doc + CAB approval + runbook before merge",
+        "risk": "medium (touching the ledger; compensation pair required)",
+        "postMerge": "shadow mode 14 days → flag dashboard ramp → daily comparison vs incumbent → CAB review at day 14"
+      }
+    },
+    {
+      "id": "tx-3-shadow-mode-onboarding",
+      "voiceVersion": "Anjali (EM) in 1:1: \"we have 4 new shadow-mode flows that are sitting at the 14-day mark without a control test. that's a control failure. can you run the quarterly control test against all 4 and produce the control-test report? aim for what the internal audit team needs to see, not what you wished you'd recorded in hindsight.\"",
+      "ticketVersion": {
+        "title": "Run quarterly control test against 4 shadow-mode flows past 14-day mark",
+        "type": "Control",
+        "priority": "P2",
+        "description": "Four shadow-mode flows (ticket references in /compliance/tickets/2024-shadow-mode-*) are past the standard 14-day shadow duration without a recorded quarterly control test. This is a control failure per the second-line control-testing schedule (VaultX Control Testing Policy §3.2). Goal: a control-test report the internal audit team can read end-to-end and verify the control still holds.\n\nAcceptance: control-test report per flow (4 reports), each naming: the control objective, the test methodology, the result, the evidence (logs, dashboards, audit log line references), the next test date. Reports attached to each originating change ticket at close. Internal audit walkthrough scheduled.\n\nOut of scope: redesigning the shadow-mode framework; promoting any of the 4 flows to production-on (separate change); adding new control tests beyond the quarterly cadence.",
+        "outOfScope": "Redesigning shadow-mode framework; promoting flows to production-on; new control tests."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (paired with Compliance + Internal Audit for walkthrough)",
+        "risk": "medium (control failure remediation; internal-audit exposure)",
+        "postMerge": "internal audit walkthrough → schedule next quarterly test → close the originating change tickets"
+      }
+    },
+    {
+      "id": "tx-4-pr-review-prompt",
+      "voiceVersion": "Ravi (TL) in PR review on #2841: \"nit: rename this var. question: is the compensating-transaction pair handled in the same DB transaction? blocking: please add a control test for the audit log line. control: the audit log line is missing the DPDPA clause reference — `control:` blocking until added. otherwise LGTM.\"",
+      "ticketVersion": {
+        "title": "Address PR review feedback on #2841 (compensating-transaction + DPDPA audit log)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on PR #2841 before re-requesting review. Four comment types were used: 1 nit, 1 question, 1 blocking, 1 control. Resolving blocking + control is required for merge; both are second-line-routed (Compliance approver required). Nit can be addressed if quick, otherwise 'sort it before merge'.\n\nGoal: demonstrate the company's review-voice conventions in your own commit messages and follow-up review replies. The audit log line must cite the DPDPA clause reference and the compensating-transaction pair must be in the same DB transaction.",
+        "outOfScope": "Refactoring unrelated code in the same PR; adding a 4th commit that addresses an unrelated nit; requesting a re-review without addressing the blocking + control comments first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a code review, not a chat message)",
+        "ceremony": "PR review cycle (asynchronous) + Compliance approver routing",
+        "risk": "high (control comment; second-line approver required)",
+        "postMerge": "PR merge → 14-day shadow mode → control test by Compliance → CAB review"
+      }
+    },
+    {
+      "id": "tx-5-pci-evidence-prune",
+      "voiceVersion": "Anjali (EM) in #eng-announce: \"PCI DSS Requirement 10.7 says we retain audit log evidence for 12 months online and 24 months archived. we have 18 months of evidence on the online store. this is debt and a control failure. prune the 12-18 month window to cold storage, owner: each EM, due end of sprint. tracker: the evidence dashboard.\"",
+      "ticketVersion": {
+        "title": "Prune audit log evidence 12-18 month window to cold storage (PCI DSS Req 10.7)",
+        "type": "Control",
+        "priority": "P2",
+        "description": "PCI DSS Requirement 10.7 mandates 12 months online + 24 months archived audit log evidence. The online evidence store currently holds 18 months of data — this is debt and a control failure (over-retention increases PII exposure; under-retention violates PCI). Goal: prune the 12-18 month window to the cold-storage archive (S3 Glacier, eu-west-1 for EU data, ap-south-1 for India data, with no cross-region replication of customer PII).\n\nAcceptance: evidence dashboard shows 12 months online, 24+ months archived, prune script idempotent + reversible for 30 days (can be re-hydrated from cold storage), audit log line written for the prune operation citing PCI DSS Req 10.7 and the customer data region.",
+        "outOfScope": "Pruning beyond 18 months (separate change); redesigning the evidence storage tier (separate change); adding new audit log sources (separate change)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "CAB approval + runbook update + control test before merge",
+        "risk": "medium (touching audit log evidence; cold storage migration)",
+        "postMerge": "shadow mode 14 days → evidence dashboard verification → control test by Compliance → CAB review at day 14"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "metricName": "Control Test Pass Rate",
+    "definition": "Percentage of P1 control tests that pass on first run during the quarterly control test cycle. A failed control test is a control failure, not a test failure. A control that fails twice in a quarter escalates to the CISO. Measured at the close of the quarterly control test cycle.",
+    "mnemonicEquivalent": "JPMorgan Chase's quarterly control test pass rate (referenced in their Model Risk Management framework).",
+    "order": 1
+  },
+  {
+    "metricName": "Regulator Finding Closure Time",
+    "definition": "Median time from regulator finding raised to finding closed. RBI Cyber Security Framework findings have a 30-day SLA for P1 findings. DNB ICT Risk findings have a 90-day SLA. RBI supervisory review findings have a 72-hour SLA for P0. Measured per finding, tracked weekly, reported at every PRR.",
+    "mnemonicEquivalent": "RBI and DNB supervisory review finding closure times, as published in their annual supervisory letters.",
+    "order": 2
+  },
+  {
+    "metricName": "Shadow-Mode Window Adherence",
+    "definition": "Percentage of regulated-flow deploys that completed the full shadow-mode window (14 days for regulated flows, 30 days for new models, 60 days for new partner integrations, 180 days for new regions) before being promoted to live. A shadow-mode window that is shortened requires CISO + Compliance + Risk approval and is logged as a risk-acceptance in the audit trail.",
+    "mnemonicEquivalent": "HSBC's 'shadow mode' gating metric, referenced in their Group Engineering Standard EG-002.",
+    "order": 3
+  },
+  {
+    "metricName": "Audit Log Completeness",
+    "definition": "Percentage of regulated-flow transactions that have a complete audit log entry (who, what, when, control, evidence reference, compensating transaction reference where applicable). Measured by sampling 100 transactions per regulated flow per week. A drop below 99.5% is a P0 incident — it means the audit log has a gap the regulator will not accept.",
+    "mnemonicEquivalent": "JPMorgan Chase's 'audit log completeness' metric from their Production Change Risk Management Framework.",
+    "order": 4
+  },
+  {
+    "metricName": "First-Pass Approval Rate",
+    "definition": "Percentage of submissions that are approved on the first AI Tech Lead + Compliance review without a 'blocking' or 'control' verdict. Captures the quality of work being submitted, not the willingness to revise. A drop below 70% suggests the engineer is missing control context — escalate to the Tech Lead for a 1:1 walkthrough.",
+    "mnemonicEquivalent": "PR first-pass approval rate at HSBC, as referenced in their Group Engineering Standard EG-007.",
+    "order": 5
+  },
+  {
+    "metricName": "Critical Risk PRs Approved Per Sprint",
+    "definition": "Number of Critical-risk PRs (regulator-facing or ledger-touching) that completed the full 4-approver + CAB + 14-day pre-deploy + 14-day shadow cycle in the sprint. VaultX does not have a 'velocity' metric for Critical-risk PRs — they take as long as they take. The metric is the count, not the speed. A sprint with zero Critical-risk PRs is a sprint that didn't ship regulated software.",
+    "mnemonicEquivalent": "JPMorgan Chase's 'regulatory change throughput' metric, as published in their 2023 Annual Report.",
+    "order": 6
+  }
+]

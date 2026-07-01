@@ -1,0 +1,31 @@
+{
+  "title": "Add compensating transaction pair to /ledger/transfer endpoint",
+  "type": "Control",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 6,
+  "description": "The /ledger/transfer endpoint (Go, in services/ledger/transfer.go) currently writes a single double-entry row pair to the ledger. The VaultX control CONTROLLER-LEDGER-003 requires that every ledger write has a paired compensating transaction in a separate DB transaction, even if the compensating transaction is a no-op. This is to preserve the recovery invariant in case of partial failure mid-write.\n\nThe endpoint was audited in the 2024-Q4 internal audit (finding IAD-2024-119). The control is currently failing the test because the compensating transaction is not written atomically with the primary. A partial failure (e.g., the primary commits but the audit log write fails) leaves the ledger in a state that cannot be safely replayed.\n\nContext: The control test in /tests/ledger/control-003_test.go fails for the partial-failure case. The fix is to wrap the primary write + compensating transaction + audit log write in a single DB transaction with idempotency keys.\n\nAcceptance criteria:\n- [ ] /ledger/transfer writes primary + compensating + audit log in a single DB transaction\n- [ ] The compensating transaction row exists in the ledger even on success (no-op marker)\n- [ ] Idempotency keys are set on the primary write (per CONTROLLER-LEDGER-007)\n- [ ] Unit test covers the partial-failure case (primary commits, audit log fails → full rollback)\n- [ ] Integration test covers the concurrent transfer case (two transfers, same idempotency key → only one commits)\n- [ ] Manual test in staging: trigger a partial failure, verify full rollback, verify audit log is consistent\n- [ ] Shadow mode in production for 14 days per the standard regulated-flow window\n- [ ] Evidence attached to PR: control test output, audit log line references, shadow-mode dashboard link\n- [ ] Rollback plan attached: revert PR #1284, re-run reconciliation, notify on-call\n\nOut of scope:\n- Refactoring the ledger to use a new event-sourcing framework (separate ticket, separate CAB)\n- Adding a new control for the audit log retention (separate ticket)\n- Updating the API contract to expose the compensating transaction ID (separate ticket, separate product approval)",
+  "acceptanceCriteria": [
+    "Primary + compensating + audit log writes are atomic in a single DB transaction",
+    "Compensating transaction row is written even on success (no-op marker)",
+    "Idempotency keys are set on the primary write",
+    "Unit test covers the partial-failure rollback case",
+    "Integration test covers the concurrent idempotency-key case",
+    "Manual test in staging passes: partial failure → full rollback, audit log consistent",
+    "Shadow mode in production for 14 days",
+    "Evidence attached to PR: control test output, audit log line references, shadow-mode dashboard",
+    "Rollback plan attached to PR"
+  ],
+  "resources": [
+    "/services/ledger/transfer.go (the file with the missing compensating transaction)",
+    "/tests/ledger/control-003_test.go (the failing control test)",
+    "/docs/regulatory/rbi-master-direction-ledger.md (the RBI clause)",
+    "/docs/regulatory/dnb-ict-risk.md (the DNB clause)",
+    "/docs/design/ledger-recovery.md (the design doc for the recovery invariant)",
+    "/docs/runbooks/ledger-recovery.md (the runbook for the recovery procedure)",
+    "Internal audit finding IAD-2024-119 (the audit report that surfaced this)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "intern",
+  "background": "The /ledger/transfer endpoint (Go, in services/ledger/transfer.go) currently writes a single double-entry row pair to the ledger. The VaultX control CONTROLLER-LEDGER-003 requires that every ledger write has a paired compensating transaction in a separate DB transaction, even if the compensating transaction is a no-op. This is to preserve the recovery invariant in case of partial failure mid-write.\n\nContext: The control test in /tests/ledger/control-003_test.go fails for the partial-failure case. The fix is to wrap the primary write + compensating transaction + audit log write in a single DB transaction with idempotency keys.\n\nAcceptance criteria:\n- [ ] /ledger/transfer writes primary + compensating + audit log in a single DB transaction\n- [ ] The compensating transaction row exists in the ledger even on success (no-op marker)\n- [ ] Idempotency keys are set on the primary write (per CONTROLLER-LEDGER-007)\n- [ ] Unit test covers the partial-failure case (primary commits, audit log fails → full rollback)\n- [ ] Integration test covers the concurrent transfer case (two transfers, same idempotency key → only one commits)\n- [ ] Manual test in staging: trigger a partial failure, verify full rollback, verify audit log is consistent\n- [ ] Shadow mode in production for 14 days per the standard regulated-flow window\n- [ ] Evidence attached to PR: control test output, audit log line references, shadow-mode dashboard link\n- [ ] Rollback plan attached: revert PR #1284, re-run reconciliation, notify on-call\n\nOut of scope:\n- Refactoring the ledger to use a new event-sourcing framework (separate ticket, separate CAB)\n- Adding a new control for the audit log retention (separate ticket)\n- Updating the API contract to expose the compensating transaction ID (separate ticket, separate product approval)"
+}

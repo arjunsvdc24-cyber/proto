@@ -1,0 +1,92 @@
+{
+  "companySlug": "orbit-labs",
+  "exerciseTitle": "Experiment Translation Lab",
+  "intro": "The same research problem, said two ways. Read both, then write the experiment brief in your own words. The whole point of this exercise: real AI research labs write problems differently by PIs, tech leads, and compliance officers. You need to read all three voices and produce one clean experiment that the replication pod can replicate.",
+  "exercises": [
+    {
+      "id": "tx-1-heldout-test",
+      "voiceVersion": "Anika (EM) in #lab-weekly-update: \"experiment #214 reports F1 0.87 but it's on the train partition. that's not a result, that's a hypothesis. add a held-out test set, cite the baseline with 95% CI, fill in the model card, and the replication pod can start. blocking the paper submission until this is fixed.\"",
+      "ticketVersion": {
+        "title": "Add held-out test set to FlockNet experiment #214",
+        "type": "Research",
+        "priority": "P1",
+        "description": "FlockNet experiment #214 currently trains and evaluates on the same partition of CIFAR-10. The lab's rubric (per the Model Card Guide) requires a held-out test set the model has never seen, including OOD samples. The reported F1 0.87 is on a partition the model was trained on — it is not a valid result. The PI is blocking the paper submission; the replication pod is assigned but cannot start until this is fixed.\n\nFix: split CIFAR-10 into train/val/test (80/10/10), with the test set including 1,000 OOD samples from CIFAR-100, labeled as OOD. The held-out test set is the data the model will be evaluated on for the paper, the model card, and the replication. Report F1 on the held-out test set with 95% CI; cite the baseline F1 with 95% CI; compute the delta.",
+        "outOfScope": "Refactoring FlockNet to use a different dataset; adding a new baseline; optimising the F1 by changing the architecture."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "lab notebook daily entry + replication slot at next Lab Kickoff",
+        "risk": "research integrity (replicability is the lab's quality bar)",
+        "postMerge": "replication pod runs the experiment; result goes in the lab notebook within 5 days"
+      }
+    },
+    {
+      "id": "tx-2-model-card-rollout",
+      "voiceVersion": "Rashid (TL) in design-review: \"we need a model card template that the whole pod can fill in. sections: training data, eval data, eval metric, baseline, 95% CI, interpretability dashboard link, red-team report link, data residency clause, rollback plan, replication pod. ship behind a template flag in the lab notebook repo, default on for new experiments. don't conflate with the constitutional principles doc — that's a separate file.\"",
+      "ticketVersion": {
+        "title": "Add model card template to lab notebook repo",
+        "type": "Feature",
+        "priority": "P2",
+        "description": "Implement a model card template in the lab notebook repo. Sections: training data, eval data, eval metric, baseline, 95% CI, interpretability dashboard link, red-team report link, data residency clause, rollback plan, replication pod. Ship behind a template flag, default on for new experiments. Audit deadline: next model card review.\n\nOut of scope: constitutional principles doc (separate file, separate ticket); red-team report template (separate ticket); interpretability dashboard (separate ticket).",
+        "outOfScope": "Constitutional principles doc; red-team report template; interpretability dashboard."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "design review + replication slot at next Lab Kickoff",
+        "risk": "low (template, not a model)",
+        "postMerge": "roll out to pod via lab notebook repo; track adoption in async weekly update"
+      }
+    },
+    {
+      "id": "tx-3-constitutional-principles",
+      "voiceVersion": "Anika (EM) in 1:1: \"we have 3 production models and none of them have a constitutional principles doc. that's a research failure, not a nit. can you author the first one? make it actually useful — what does a regulator read first, what does a partner read first, what does a new lab member read first.\"",
+      "ticketVersion": {
+        "title": "Author constitutional principles doc for FlockNet-Edge-1.0",
+        "type": "Research",
+        "priority": "P1",
+        "description": "FlockNet-Edge-1.0 is in production on 1M+ devices. The lab's rubric requires a constitutional principles doc for every production model. The current doc is 2 years old and references a deprecated model. Goal: a doc that a regulator, a partner, and a new lab member can read end-to-end in 30 minutes and have a clear answer to 'what principles is this model aligned to and how is alignment verified'.\n\nAcceptance: link to a deployed principles doc that names the principles, the verification method, the data residency clause, the rollback plan, and the red-team schedule. Published to the lab wiki, linked from the model card.",
+        "outOfScope": "Refreshing the constitutional principles for non-FlockNet models; designing a new alignment methodology (separate research ticket); red-team report (separate ticket)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (paired with Aki for compliance review)",
+        "risk": "research integrity + partner + regulator exposure",
+        "postMerge": "publish to lab wiki; link from model card; present at next research seminar"
+      }
+    },
+    {
+      "id": "tx-4-pr-review-prompt",
+      "voiceVersion": "Rashid (TL) in PR review on experiment #214: \"nit: cite the seed in the script header. question: what's the OOD detection method? ECE? entropy? blocking: the held-out test set isn't partitioned — `replication:` the experiment is not replicable in its current form. otherwise the experimental design is sound.\"",
+      "ticketVersion": {
+        "title": "Address PR review feedback on experiment #214",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on PR #214 before re-requesting review. Four comment types were used: 1 nit, 1 question, 1 blocking, 1 replication. Resolving blocking + replication is required for merge. Nit can be addressed if quick, otherwise 'sort it before merge'.\n\nGoal: demonstrate the lab's review-voice conventions in your own commit messages and follow-up review replies. The lab is async — write things down in the lab notebook.",
+        "outOfScope": "Refactoring unrelated code in the same PR; adding a 4th commit that addresses an unrelated nit; requesting a re-review without addressing the blocking + replication comments first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a code review, not a chat message)",
+        "ceremony": "PR review cycle (asynchronous) + replication slot",
+        "risk": "low (experimental design is sound, fix is mechanical)",
+        "postMerge": "PR merge → replication pod runs the experiment → result in lab notebook within 5 days"
+      }
+    },
+    {
+      "id": "tx-5-fleet-drift-monitor",
+      "voiceVersion": "Anika (EM) in #research: \"drift detection latency on FlockNet-Edge-1.0 is at 36 hours. the lab's bar is 24 hours. this is a P0 — the model runs on 1M devices and stale models are a research failure. owner: the on-device pod. due: end of week. tracker: the lab notebook entry for FlockNet-Edge-1.0.\"",
+      "ticketVersion": {
+        "title": "Reduce drift detection latency on FlockNet-Edge-1.0 from 36h to 24h",
+        "type": "Research",
+        "priority": "P0",
+        "description": "FlockNet-Edge-1.0 is in production on 1M+ devices across 23 countries. The lab's rubric (per the Drift Detection Latency metric) requires median drift detection latency under 24 hours. Current median is 36 hours. The model is stale for 36 hours when distribution shifts occur — this is a research failure, not a nit. The P0 status reflects the production impact and the regulatory exposure.\n\nFix: tighten the drift detector's canary cohort sampling, reduce the canary aggregation window, add a synthetic-drift injection test to verify the fix. Measure the new median latency with a 7-day window. Update the model card with the new latency. Update the lab notebook entry for FlockNet-Edge-1.0.",
+        "outOfScope": "Replacing the drift detection algorithm; adding a second drift detection method; rolling out a new model version (separate ticket)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "P0 incident response (drop everything, no full Lab Kickoff)",
+        "risk": "production (1M+ devices, 23 countries)",
+        "postMerge": "canary 1% → 10% → 50% → 100% over 7 days; monitor drift latency hourly; update model card"
+      }
+    }
+  ]
+}

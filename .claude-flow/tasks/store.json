@@ -1,0 +1,695 @@
+{
+  "tasks": {
+    "task-1782238120207-ci5ayk": {
+      "taskId": "task-1782238120207-ci5ayk",
+      "type": "feature",
+      "description": "Add Channel, ChannelMember, Message, DMThread, DMThreadMember, Mail, CalendarEvent to packages/db/prisma/schema.prisma. Run prisma format + generate + db typecheck.",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [
+        "w5-builder"
+      ],
+      "tags": [
+        "W5.1A",
+        "prisma",
+        "schema"
+      ],
+      "createdAt": "2026-06-23T18:08:40.207Z",
+      "startedAt": "2026-06-23T20:27:04.098Z",
+      "completedAt": null
+    },
+    "task-1782238121662-jnvqkp": {
+      "taskId": "task-1782238121662-jnvqkp",
+      "type": "review",
+      "description": "Code review of W5.1A schema changes. Check cascades, indexes, naming, breaking changes. Run prisma validate.",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [
+        "w5-code-reviewer"
+      ],
+      "tags": [
+        "W5.1A",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T18:08:41.662Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782238122099-v72a0w": {
+      "taskId": "task-1782238122099-v72a0w",
+      "type": "review",
+      "description": "Security review of W5.1A schema. PII indexes, cross-tenant leak, private channel gating.",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [
+        "w5-security-reviewer"
+      ],
+      "tags": [
+        "W5.1A",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T18:08:42.099Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782238122968-c3sz10": {
+      "taskId": "task-1782238122968-c3sz10",
+      "type": "test",
+      "description": "Write vitest tests for channels, messages, mail, calendar routes. Test private channel gating.",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [
+        "w5-tester"
+      ],
+      "tags": [],
+      "createdAt": "2026-06-23T18:08:42.968Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782238123392-2ddv4p": {
+      "taskId": "task-1782238123392-2ddv4p",
+      "type": "feature",
+      "description": "Coordinator gates W5.1A merge on 3-of-4 PASS.",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [
+        "w5-coordinator"
+      ],
+      "tags": [],
+      "createdAt": "2026-06-23T18:08:43.392Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782247345552-9iq0qi": {
+      "taskId": "task-1782247345552-9iq0qi",
+      "type": "refactor",
+      "description": "Code review of W5.1B routes (channels/mail/calendar)",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1B",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T20:42:25.552Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782247345561-er1ad4": {
+      "taskId": "task-1782247345561-er1ad4",
+      "type": "refactor",
+      "description": "Security review of W5.1B routes",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1B",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T20:42:25.561Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782247345572-vzcsiw": {
+      "taskId": "task-1782247345572-vzcsiw",
+      "type": "refactor",
+      "description": "Coordinator gate for W5.1B",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1B",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T20:42:25.572Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782247592224-y3om1z": {
+      "taskId": "task-1782247592224-y3om1z",
+      "type": "refactor",
+      "description": "Code review of W5.1C scenario scheduler",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1C",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T20:46:32.224Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782247592578-nwrdic": {
+      "taskId": "task-1782247592578-nwrdic",
+      "type": "refactor",
+      "description": "Security review of W5.1C",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1C",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T20:46:32.578Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782247592927-iavroe": {
+      "taskId": "task-1782247592927-iavroe",
+      "type": "refactor",
+      "description": "Coordinator gate for W5.1C",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1C",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T20:46:32.927Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782248268063-p7gzyz": {
+      "taskId": "task-1782248268063-p7gzyz",
+      "type": "refactor",
+      "description": "Code review of W5.1D web UI",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1D",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T20:57:48.063Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782248268377-wictu7": {
+      "taskId": "task-1782248268377-wictu7",
+      "type": "refactor",
+      "description": "Security review of W5.1D web UI",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1D",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T20:57:48.377Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782248268510-2c3vlh": {
+      "taskId": "task-1782248268510-2c3vlh",
+      "type": "refactor",
+      "description": "Coordinator gate for W5.1D",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1D",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T20:57:48.510Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782248537889-b1da0e": {
+      "taskId": "task-1782248537889-b1da0e",
+      "type": "refactor",
+      "description": "Code review of W5.1E user onboarding",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1E",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T21:02:17.889Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782248538339-i7sbop": {
+      "taskId": "task-1782248538339-i7sbop",
+      "type": "refactor",
+      "description": "Security review of W5.1E",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1E",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T21:02:18.339Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782248538686-56adab": {
+      "taskId": "task-1782248538686-56adab",
+      "type": "refactor",
+      "description": "Coordinator gate for W5.1E",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W5.1E",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T21:02:18.686Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782249689794-nmk1v2": {
+      "taskId": "task-1782249689794-nmk1v2",
+      "type": "refactor",
+      "description": "W6.1A code review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.1A",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T21:21:29.794Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782249690273-591ef7": {
+      "taskId": "task-1782249690273-591ef7",
+      "type": "refactor",
+      "description": "W6.1A security review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.1A",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T21:21:30.273Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782249690413-cfn13e": {
+      "taskId": "task-1782249690413-cfn13e",
+      "type": "refactor",
+      "description": "W6.1A coordinator gate",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.1A",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T21:21:30.413Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782250062895-891ua7": {
+      "taskId": "task-1782250062895-891ua7",
+      "type": "refactor",
+      "description": "W6.1B code review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.1B",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T21:27:42.895Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782250063694-ikvgt5": {
+      "taskId": "task-1782250063694-ikvgt5",
+      "type": "refactor",
+      "description": "W6.1B security review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.1B",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T21:27:43.694Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782250063833-7ya8kp": {
+      "taskId": "task-1782250063833-7ya8kp",
+      "type": "refactor",
+      "description": "W6.1B coordinator gate",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.1B",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T21:27:43.833Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782250565304-6nqjdj": {
+      "taskId": "task-1782250565304-6nqjdj",
+      "type": "refactor",
+      "description": "W6.2A code review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2A",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T21:36:05.304Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782250565618-cz1y9q": {
+      "taskId": "task-1782250565618-cz1y9q",
+      "type": "refactor",
+      "description": "W6.2A security review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2A",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T21:36:05.618Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782250565727-68b1r0": {
+      "taskId": "task-1782250565727-68b1r0",
+      "type": "refactor",
+      "description": "W6.2A coordinator gate",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2A",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T21:36:05.727Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782251237084-u74i6x": {
+      "taskId": "task-1782251237084-u74i6x",
+      "type": "refactor",
+      "description": "W6.2B code review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2B",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T21:47:17.084Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782251237702-xc2et5": {
+      "taskId": "task-1782251237702-xc2et5",
+      "type": "refactor",
+      "description": "W6.2B security review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2B",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T21:47:17.702Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782251238075-dh1xma": {
+      "taskId": "task-1782251238075-dh1xma",
+      "type": "refactor",
+      "description": "W6.2B coordinator gate",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2B",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T21:47:18.075Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782251665729-9ym0ex": {
+      "taskId": "task-1782251665729-9ym0ex",
+      "type": "refactor",
+      "description": "W6.2C code review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2C",
+        "code-review"
+      ],
+      "createdAt": "2026-06-23T21:54:25.729Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782251666059-7kwthk": {
+      "taskId": "task-1782251666059-7kwthk",
+      "type": "refactor",
+      "description": "W6.2C security review",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2C",
+        "security-review"
+      ],
+      "createdAt": "2026-06-23T21:54:26.059Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782251666117-8qzs3g": {
+      "taskId": "task-1782251666117-8qzs3g",
+      "type": "refactor",
+      "description": "W6.2C coordinator gate",
+      "priority": "high",
+      "status": "completed",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W6.2C",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-23T21:54:26.117Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782281683525-d7yrsz": {
+      "taskId": "task-1782281683525-d7yrsz",
+      "type": "feature",
+      "description": "W7A: Add 8 ticket templates + scenarios.json to VaultX to match Nexara depth",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W7A",
+        "vaultx",
+        "builder"
+      ],
+      "createdAt": "2026-06-24T06:14:43.525Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782281684163-5dji3f": {
+      "taskId": "task-1782281684163-5dji3f",
+      "type": "refactor",
+      "description": "W7A code review",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W7A",
+        "code-review"
+      ],
+      "createdAt": "2026-06-24T06:14:44.163Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782281684739-zaf7ij": {
+      "taskId": "task-1782281684739-zaf7ij",
+      "type": "refactor",
+      "description": "W7A security review",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W7A",
+        "security-review"
+      ],
+      "createdAt": "2026-06-24T06:14:44.739Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782281685448-ot6k9w": {
+      "taskId": "task-1782281685448-ot6k9w",
+      "type": "refactor",
+      "description": "W7A coordinator gate",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "W7A",
+        "coordinator"
+      ],
+      "createdAt": "2026-06-24T06:14:45.448Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782283410658-ncd1jh": {
+      "taskId": "task-1782283410658-ncd1jh",
+      "type": "feature",
+      "description": "Ship the 4 coupled W7A drifts as one PR: (1) extend personaKind union with compliance_officer + policy_assistant, (2) replace __auto__ channelsBySlug with DB-resolution at register time, (3) extend defaultChannels() to read extras from company.json + add compliance/audit for vaultx, (4) add ticket.control_failure trigger to union OR drop scenario with disabledReason. Verify with pnpm -r typecheck + pnpm content:validate:all.",
+      "priority": "critical",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "w7a.1",
+        "runtime-wiring",
+        "drifts"
+      ],
+      "createdAt": "2026-06-24T06:43:30.658Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782283410663-w83xf9": {
+      "taskId": "task-1782283410663-w83xf9",
+      "type": "feature",
+      "description": "Bring Orbit Labs to depth parity with Nexara/VaultX: add +9 ticket templates (ml-research-intern-prompt-eval, ml-research-intern-dataset-card, hardware-intern-fpga-build, ml-research-junior-finetune, ml-research-junior-paper-replication, hardware-junior-pcb-rev-b, ml-research-senior-eval-harness, hardware-senior-em-bench, capstone-ml-mixed-signal-spectrogram). Write scenarios.json with 6 triggers, 5 personas, 9 channels. Add channel extras to company.json (e.g. #ml-ops, #hardware, #safety, #dataset-cards). Pass pnpm content:validate orbit-labs.",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "w7b",
+        "orbit-labs",
+        "depth"
+      ],
+      "createdAt": "2026-06-24T06:43:30.663Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782283410667-z8pd8w": {
+      "taskId": "task-1782283410667-z8pd8w",
+      "type": "feature",
+      "description": "Add 5 companies at depth parity with Nexara/VaultX: Helix (healthtech/FDA), Stride (logistics), Aequitas (legal), Prism (creator economy), Nimbus (climate/energy). Each: company.json (regulated flag where appropriate, defaultChannels extras), 6 wiki pages with frontmatter (pillar, level, track), voice/review-phrases, 4 personas, 9 ticket templates (mix of tracks/levels), scenarios.json (6 triggers). All pass pnpm content:validate.",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "w7c-g",
+        "helix",
+        "stride",
+        "aequitas",
+        "prism",
+        "nimbus"
+      ],
+      "createdAt": "2026-06-24T06:43:30.667Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782283410680-1ah25e": {
+      "taskId": "task-1782283410680-1ah25e",
+      "type": "feature",
+      "description": "Wire recruiter E2E (review application → schedule interview → write offer letter → candidate accepts) and admin E2E (review capstone → 3-person sign-off for regulated companies → sign cert → audit log entry). Surface under /recruiter and /admin routes. Use existing prisma models; minimal new routes. Add pnpm test:e2e:recruiter and pnpm test:e2e:admin.",
+      "priority": "high",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "recruiter",
+        "admin",
+        "e2e"
+      ],
+      "createdAt": "2026-06-24T06:43:30.680Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782283410712-xv8kzx": {
+      "taskId": "task-1782283410712-xv8kzx",
+      "type": "feature",
+      "description": "Ship W8A dogfood (infra/scripts/dogfood.ts — 1 candidate per company × 8 companies walking register → onboard → submit → review → XP → promotion → capstone → cert → verify, asserts at each step), W8B runbook (docs/LAUNCH.md operator go/no-go checklist + docs/RETRO.md W4.8 → W8C learnings), W8C testimonials (content/testimonials.ts — 5 real-feel candidate stories, companies, tracks, levels).",
+      "priority": "medium",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "w8a",
+        "w8b",
+        "w8c",
+        "dogfood",
+        "runbook",
+        "testimonials"
+      ],
+      "createdAt": "2026-06-24T06:43:30.712Z",
+      "startedAt": null,
+      "completedAt": null
+    },
+    "task-1782283410720-wdywr7": {
+      "taskId": "task-1782283410720-wdywr7",
+      "type": "research",
+      "description": "Production audit: live LLM walk (run candidate loop against opusmax vendor), typecheck across all packages, content:validate:all across all companies, e2e (w4-candidate-loop-full + e2e:keycloak), cert anchor mock + verify endpoint smoke, score against 10-point composite. Deliver final audit document.",
+      "priority": "critical",
+      "status": "pending",
+      "progress": 0,
+      "assignedTo": [],
+      "tags": [
+        "production-audit",
+        "final",
+        "10-10"
+      ],
+      "createdAt": "2026-06-24T06:43:30.720Z",
+      "startedAt": null,
+      "completedAt": null
+    }
+  },
+  "version": "3.0.0"
+}

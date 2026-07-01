@@ -1,0 +1,24 @@
+{
+  "title": "Retrain fraud_v3 on the new held-out eval dataset",
+  "type": "Improvement",
+  "priority": "P1",
+  "difficulty": 4,
+  "estimatedHours": 6,
+  "description": "The held-out eval dataset is now at /data/eval/fraud_v3_eval.parquet (built in the previous intern ticket). The current fraud_v3 model in /models/fraud_v3 was trained on a leaky train+test split. We need a clean retrain on the full training data, evaluated on the new held-out set, and registered to MLflow with a v4 tag.\n\nContext: Aditi (ML) raised the data leak in the model review on 2026-04-12. The current production model is fraud_v3. The retrain will produce fraud_v4. The eval dataset was sampled stratified by transaction type and amount quartile, so the v4 model should be evaluated on it as a single checkpoint (no k-fold on the eval set — it is held out).\n\nAcceptance criteria:\n- [ ] fraud_v4 trained in /models/fraud_v3 (same code path, new run)\n- [ ] Training data excludes /data/eval/fraud_v3_eval.parquet\n- [ ] Eval on held-out set: F1 ≥ 0.82, precision ≥ 0.85, recall ≥ 0.80\n- [ ] MLflow run registered with tag model_version=fraud_v4\n- [ ] Model card updated at /models/fraud_v3/MODEL_CARD.md with the new metrics\n- [ ] Confusion matrix saved to /models/fraud_v3/eval/confusion_matrix.png\n\nOut of scope:\n- Serving the new model (separate ticket, scheduled after the release window)\n- Drift monitoring (separate ticket, owned by SRE)\n- A/B test plan for the cutover (separate ticket)",
+  "acceptanceCriteria": [
+    "fraud_v4 trained, excluding the eval set from training",
+    "F1 ≥ 0.82, precision ≥ 0.85, recall ≥ 0.80 on held-out",
+    "MLflow run tagged model_version=fraud_v4",
+    "Model card updated with new metrics",
+    "Confusion matrix saved as PNG"
+  ],
+  "resources": [
+    "/models/fraud_v3 (training code)",
+    "/data/eval/fraud_v3_eval.parquet (held-out eval set)",
+    "/docs/runbooks/fraud-model.md (the model runbook)",
+    "Aditi (ML) on Slack for eval threshold review"
+  ],
+  "trackSlug": "aiml",
+  "levelName": "junior",
+  "background": "The held-out eval dataset is now at /data/eval/fraud_v3_eval.parquet (built in the previous intern ticket). The current fraud_v3 model in /models/fraud_v3 was trained on a leaky train+test split. We need a clean retrain on the full training data, evaluated on the new held-out set, and registered to MLflow with a v4 tag.\n\nContext: Aditi (ML) raised the data leak in the model review on 2026-04-12. The current production model is fraud_v3. The retrain will produce fraud_v4. The eval dataset was sampled stratified by transaction type and amount quartile, so the v4 model should be evaluated on it as a single checkpoint (no k-fold on the eval set — it is held out).\n\nAcceptance criteria:\n- [ ] fraud_v4 trained in /models/fraud_v3 (same code path, new run)\n- [ ] Training data excludes /data/eval/fraud_v3_eval.parquet\n- [ ] Eval on held-out set: F1 ≥ 0.82, precision ≥ 0.85, recall ≥ 0.80\n- [ ] MLflow run registered with tag model_version=fraud_v4\n- [ ] Model card updated at /models/fraud_v3/MODEL_CARD.md with the new metrics\n- [ ] Confusion matrix saved to /models/fraud_v3/eval/confusion_matrix.png\n\nOut of scope:\n- Serving the new model (separate ticket, scheduled after the release window)\n- Drift monitoring (separate ticket, owned by SRE)\n- A/B test plan for the cutover (separate ticket)"
+}

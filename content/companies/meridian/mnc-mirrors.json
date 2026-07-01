@@ -1,0 +1,27 @@
+[
+  {
+    "realMnc": "McKinsey & Company",
+    "role": "primary",
+    "notes": "Core reference for the pyramid principle, MECE structure, the 'answer first' synthesis, the 'so what' test, the steerco cadence, the 24-hour pre-read, the up-or-out pyramid, and the EM/partner/associate/analyst hierarchy. Founded 1926, similar global posture (NY + London + Singapore), similar Fortune 500 client base."
+  },
+  {
+    "realMnc": "BCG (Boston Consulting Group)",
+    "role": "primary",
+    "notes": "Reference for the case interview format, the 'framework-first' structuring instinct, the matrix/2x2 visual vocabulary, and the 'decent work for decent people' cultural frame. Reference for the data-and-analytics-as-differentiation positioning (the BCG Gamma / BCG Platinion lineage)."
+  },
+  {
+    "realMnc": "Bain & Company",
+    "role": "primary",
+    "notes": "Reference for the 'results, not deliverables' outcome framing, the NPS-as-loyalty-metric pattern, the 'a Bainie never lets another Bainie fail' team culture, and the 'one firm' (no profit centres at the case-team level) cultural commitment. Reference for the consulting-as-operating-partner model."
+  },
+  {
+    "realMnc": "Palantir",
+    "role": "secondary",
+    "notes": "Reference for the analytics-forward consulting posture (the 'forward-deployed engineer' model, the Foundry ontology-as-deliverable, the data-as-product positioning), and the 'show the work in the tool' aesthetic (every chart is a Foundry chart, every dataset is a Foundry table)."
+  },
+  {
+    "realMnc": "Deloitte Consulting",
+    "role": "secondary",
+    "notes": "Reference for the analytics-practice scale, the large-engagement operating model, the offshore-onshore split, and the audit-adjacent risk register. Reference for the 'deck + dashboard' dual deliverable that the modern consulting client expects."
+  }
+]

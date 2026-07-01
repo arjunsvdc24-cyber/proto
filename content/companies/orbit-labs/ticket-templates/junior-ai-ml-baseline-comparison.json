@@ -1,0 +1,27 @@
+{
+  "title": "Compare SentimentTrack v3.2 to the published BERT baseline",
+  "type": "Research",
+  "priority": "P2",
+  "difficulty": 3,
+  "estimatedHours": 6,
+  "description": "SentimentTrack v3.2 is being prepared for release. The lab rubric (per the Model Card Guide) requires an explicit comparison to a published baseline on the same held-out test set. The current model card lists the v3.2 F1 (0.91) but does not cite a baseline. Without a baseline, the F1 is not interpretable — 0.91 on its own tells you nothing. The PI has requested a baseline comparison before approving the release. The baseline is the published BERT-base sentiment classifier (Sun et al., 2019), run on the same held-out test set that SentimentTrack v3.2 is evaluated on. The result is written to /experiments/sentimenttrack/baselines/bert_base.md and linked from the model card.\n\nAcceptance criteria:\n- [ ] /experiments/sentimenttrack/baselines/bert_base.md exists with the baseline run, F1, 95% CI, and per-class breakdown\n- [ ] The BERT baseline is cited (Sun et al., 2019, EMNLP)\n- [ ] The baseline is run on the same held-out test set as SentimentTrack v3.2 (no data leakage)\n- [ ] The delta between v3.2 F1 and the BERT baseline F1 is reported with a paired bootstrap test\n- [ ] The model card for SentimentTrack v3.2 is updated with the baseline comparison\n- [ ] The lab notebook entry is updated: date, replicator, result, link\n- [ ] The PR is reviewed by the PI before the release is approved\n\nOut of scope:\n- Fine-tuning the BERT baseline (separate ticket)\n- Adding a second baseline (separate ticket)\n- Re-training SentimentTrack v3.2 (separate ticket)",
+  "acceptanceCriteria": [
+    "BERT baseline run saved to /experiments/sentimenttrack/baselines/bert_base.md",
+    "Baseline cited (Sun et al., 2019)",
+    "Baseline run on same held-out test set as v3.2",
+    "Delta reported with paired bootstrap test",
+    "Model card updated with baseline comparison",
+    "Lab notebook entry updated",
+    "PI sign-off in the PR"
+  ],
+  "resources": [
+    "/experiments/sentimenttrack/ (the model root)",
+    "/docs/handbook/model-card-guide.md (the baseline section)",
+    "/docs/handbook/replication-handbook.md (the paired bootstrap procedure)",
+    "The published BERT paper (Sun et al., 2019, EMNLP)",
+    "The PI (reviewer)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "junior",
+  "background": "SentimentTrack v3.2 is being prepared for release. The lab rubric (per the Model Card Guide) requires an explicit comparison to a published baseline on the same held-out test set. The current model card lists the v3.2 F1 (0.91) but does not cite a baseline. Without a baseline, the F1 is not interpretable — 0.91 on its own tells you nothing. The PI has requested a baseline comparison before approving the release. The baseline is the published BERT-base sentiment classifier (Sun et al., 2019), run on the same held-out test set that SentimentTrack v3.2 is evaluated on. The result is written to /experiments/sentimenttrack/baselines/bert_base.md and linked from the model card."
+}

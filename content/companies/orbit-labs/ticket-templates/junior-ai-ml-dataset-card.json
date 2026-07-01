@@ -1,0 +1,26 @@
+{
+  "title": "Write dataset card for the customer-feedback corpus (v3)",
+  "type": "Research",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 8,
+  "description": "The customer-feedback corpus (v3) is a 1.2M-row dataset of support tickets used by the SentimentTrack and IssueCluster models. It has been refreshed with 200K new rows since v2. The lab rubric (per the Model Card Guide) requires a dataset card before any model is trained on it. The dataset card is missing for v3, which means the v3-trained SentimentTrack model cannot be re-released, the model card for SentimentTrack v3.2 is blocked, and the compliance officer has flagged this in the last review. The junior ML engineer owns the dataset card for v3. The fix is to write the dataset card per the Model Card Guide template, save it to /datasets/customer_feedback_v3/dataset_card.md, and link it from the README.\n\nAcceptance criteria:\n- [ ] /datasets/customer_feedback_v3/dataset_card.md is written per the Model Card Guide template\n- [ ] Source, size, splits, curation rationale, OOD handling, PII handling, known biases are all present\n- [ ] The PII audit (regex + manual spot-check) finds no PII; the audit log is saved to /datasets/customer_feedback_v3/pii_audit.log\n- [ ] The known biases section explicitly calls out the under-representation of non-English tickets (English 94%, Spanish 3%, other 3%)\n- [ ] The dataset card is reviewed by the compliance officer (sign-off comment in the PR)\n- [ ] The dataset card is linked from the SentimentTrack model card and the IssueCluster model card\n- [ ] The lab notebook entry is updated: date, owner, link to dataset card\n\nOut of scope:\n- Re-balancing the language distribution (separate ticket, separate thrust)\n- Adding new languages (separate ticket, separate thrust)\n- Refreshing v4 (separate ticket)",
+  "acceptanceCriteria": [
+    "Dataset card written per Model Card Guide template",
+    "PII audit finds no PII, audit log saved",
+    "Known biases section calls out language distribution",
+    "Compliance officer sign-off in the PR",
+    "Dataset card linked from SentimentTrack + IssueCluster model cards",
+    "Lab notebook entry updated with date, owner, link"
+  ],
+  "resources": [
+    "/datasets/customer_feedback_v3/ (the dataset root)",
+    "/docs/handbook/model-card-guide.md (the dataset card template)",
+    "/docs/principles/constitutional-principles.md (PII + bias principles)",
+    "The compliance officer (reviewer)",
+    "The previous v2 dataset card (template for v3)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "junior",
+  "background": "The customer-feedback corpus (v3) is a 1.2M-row dataset of support tickets used by the SentimentTrack and IssueCluster models. It has been refreshed with 200K new rows since v2. The lab rubric (per the Model Card Guide) requires a dataset card before any model is trained on it. The dataset card is missing for v3, which means the v3-trained SentimentTrack model cannot be re-released, the model card for SentimentTrack v3.2 is blocked, and the compliance officer has flagged this in the last review. The junior ML engineer owns the dataset card for v3. The fix is to write the dataset card per the Model Card Guide template, save it to /datasets/customer_feedback_v3/dataset_card.md, and link it from the README."
+}

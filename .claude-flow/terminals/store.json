@@ -1,0 +1,15 @@
+{
+  "sessions": {
+    "term-1782489574084-dfkg4u": {
+      "id": "term-1782489574084-dfkg4u",
+      "name": "User Dashboard Plan Terminal",
+      "status": "active",
+      "createdAt": "2026-06-26T15:59:34.084Z",
+      "lastActivity": "2026-06-26T15:59:34.084Z",
+      "workingDir": "apps/web",
+      "history": [],
+      "env": {}
+    }
+  },
+  "version": "3.0.0"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Add unit tests for /api/refunds idempotency key",
+  "type": "Improvement",
+  "priority": "P2",
+  "difficulty": 2,
+  "estimatedHours": 3,
+  "description": "The /api/refunds endpoint accepts an idempotency key in the X-Idempotency-Key header. We don't have unit tests covering the dedup logic.\n\nContext: The endpoint was built in PR #1198. The dedup logic is in src/services/refunds.ts in the createRefund function. It checks Redis for an existing key, returns the cached result if found, otherwise processes the refund and caches the result for 24 hours.\n\nAcceptance criteria:\n- [ ] Unit test: same idempotency key, called twice — second call returns cached result, no double-charge\n- [ ] Unit test: different idempotency keys, called twice — both refunds process, two DB rows\n- [ ] Unit test: idempotency key expires after 24 hours — refund can be re-processed\n- [ ] Unit test: malformed idempotency key (empty string, >255 chars, special chars) — returns 400\n- [ ] All tests pass in CI\n- [ ] Test coverage on src/services/refunds.ts increases from 47% to >85%\n\nOut of scope:\n- Refactoring the createRefund function (separate ticket)\n- Adding metrics for idempotency cache hits (separate ticket)\n- E2E test for the full refund flow (covered by tests in /tests/e2e/)",
+  "acceptanceCriteria": [
+    "Same idempotency key called twice returns cached result",
+    "Different idempotency keys called twice processes both refunds",
+    "Idempotency key expires after 24 hours",
+    "Malformed idempotency key returns 400",
+    "All tests pass in CI",
+    "Coverage on src/services/refunds.ts >85%"
+  ],
+  "resources": [
+    "/src/services/refunds.ts (the service to test)",
+    "/src/routes/refunds.ts (the route handler)",
+    "PR #1198 (the introducing PR)",
+    "/docs/runbooks/refunds.md (the refunds runbook)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "junior",
+  "background": "The /api/refunds endpoint accepts an idempotency key in the X-Idempotency-Key header. We don't have unit tests covering the dedup logic.\n\nContext: The endpoint was built in PR #1198. The dedup logic is in src/services/refunds.ts in the createRefund function. It checks Redis for an existing key, returns the cached result if found, otherwise processes the refund and caches the result for 24 hours.\n\nAcceptance criteria:\n- [ ] Unit test: same idempotency key, called twice — second call returns cached result, no double-charge\n- [ ] Unit test: different idempotency keys, called twice — both refunds process, two DB rows\n- [ ] Unit test: idempotency key expires after 24 hours — refund can be re-processed\n- [ ] Unit test: malformed idempotency key (empty string, >255 chars, special chars) — returns 400\n- [ ] All tests pass in CI\n- [ ] Test coverage on src/services/refunds.ts increases from 47% to >85%\n\nOut of scope:\n- Refactoring the createRefund function (separate ticket)\n- Adding metrics for idempotency cache hits (separate ticket)\n- E2E test for the full refund flow (covered by tests in /tests/e2e/)"
+}

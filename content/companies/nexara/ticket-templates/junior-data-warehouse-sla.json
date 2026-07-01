@@ -1,0 +1,24 @@
+{
+  "title": "Add freshness + SLA monitoring to the merchant_events pipeline",
+  "type": "Feature",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 5,
+  "description": "The merchant_events dbt model in /dbt/models/marts/merchant_events.sql has no freshness check or SLA monitoring. Downstream consumers (the merchant funnel dashboard, the cohort analysis) have been running on stale data for 2 days without anyone noticing. We need a freshness check in dbt, a Slack alert on breach, and a Datadog dashboard.\n\nContext: This was raised by Arjun (PM) on 2026-05-03 after the merchant funnel dashboard showed zero new signups for 2 days (real: 4,200). The pipeline runs every 6 hours via Airflow DAG `merchant_events_elt`. The breach threshold is 12 hours.\n\nAcceptance criteria:\n- [ ] dbt source freshness check on `raw.merchant_events` with error_after = 12h\n- [ ] Airflow on_failure_callback posts to #data-alerts Slack channel\n- [ ] Datadog dashboard at /dashboards/merchant-events-freshness shows: last run, last success, p50/p95 lag, breaches in last 7d\n- [ ] Runbook entry at /docs/runbooks/merchant-events.md explains the on-call procedure\n- [ ] Test: force a 13-hour-old partition in dev, confirm alert fires within 5 min\n\nOut of scope:\n- Backfill for the 2-day gap (separate ticket, will be scheduled tonight)\n- Migrating the pipeline from Airflow to Dagster (separate ticket, v0.2)\n- Adding data quality tests for the consumer tables (separate ticket)",
+  "acceptanceCriteria": [
+    "dbt source freshness check with error_after = 12h",
+    "Airflow on_failure_callback posts to #data-alerts",
+    "Datadog dashboard with last run, lag, breaches",
+    "Runbook entry at /docs/runbooks/merchant-events.md",
+    "Test: 13h-old partition triggers alert in <5 min"
+  ],
+  "resources": [
+    "/dbt/models/marts/merchant_events.sql (the model)",
+    "/airflow/dags/merchant_events_elt.py (the Airflow DAG)",
+    "Arjun (PM) on Slack for the dashboard",
+    "/docs/runbooks/merchant-events.md (the runbook to update)"
+  ],
+  "trackSlug": "data",
+  "levelName": "junior",
+  "background": "The merchant_events dbt model in /dbt/models/marts/merchant_events.sql has no freshness check or SLA monitoring. Downstream consumers (the merchant funnel dashboard, the cohort analysis) have been running on stale data for 2 days without anyone noticing. We need a freshness check in dbt, a Slack alert on breach, and a Datadog dashboard.\n\nContext: This was raised by Arjun (PM) on 2026-05-03 after the merchant funnel dashboard showed zero new signups for 2 days (real: 4,200). The pipeline runs every 6 hours via Airflow DAG `merchant_events_elt`. The breach threshold is 12 hours.\n\nAcceptance criteria:\n- [ ] dbt source freshness check on `raw.merchant_events` with error_after = 12h\n- [ ] Airflow on_failure_callback posts to #data-alerts Slack channel\n- [ ] Datadog dashboard at /dashboards/merchant-events-freshness shows: last run, last success, p50/p95 lag, breaches in last 7d\n- [ ] Runbook entry at /docs/runbooks/merchant-events.md explains the on-call procedure\n- [ ] Test: force a 13-hour-old partition in dev, confirm alert fires within 5 min\n\nOut of scope:\n- Backfill for the 2-day gap (separate ticket, will be scheduled tonight)\n- Migrating the pipeline from Airflow to Dagster (separate ticket, v0.2)\n- Adding data quality tests for the consumer tables (separate ticket)"
+}

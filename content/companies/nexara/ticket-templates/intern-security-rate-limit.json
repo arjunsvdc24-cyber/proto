@@ -1,0 +1,26 @@
+{
+  "title": "Add rate limiting to /api/auth/login endpoint",
+  "type": "Security",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 5,
+  "description": "The /api/auth/login endpoint is currently unlimited. We're seeing credential-stuffing attempts in the logs (400k requests in 4 hours from a single IP block). We need a rate limiter — 5 attempts per minute per IP, with exponential backoff after 3 consecutive failures.\n\nContext: This is a follow-up to the security review on 2026-05-12 (see /docs/security/2026-05-12-review.md, item 7). The rate limiter middleware already exists at /src/middleware/rate-limit.ts — it just isn't applied to /api/auth/* yet.\n\nAcceptance criteria:\n- [ ] Rate limiter applied to /api/auth/login and /api/auth/register\n- [ ] 5 requests per minute per IP\n- [ ] Exponential backoff: 3 failures → 15s, 4 failures → 60s, 5+ failures → 1h\n- [ ] 429 response with Retry-After header\n- [ ] Bypass for the internal load balancer IP (set in env var INTERNAL_LB_IPS)\n- [ ] Unit tests for each tier\n- [ ] Integration test for the full flow\n- [ ] Logged metric: rate_limit_exceeded_total{path, tier}\n\nOut of scope:\n- Adding CAPTCHA (separate ticket, scheduled for Sprint 11)\n- Blocking the offending IPs at the WAF (separate ticket, owned by SecOps)\n- Adding the same rate limit to /api/auth/refresh (separate ticket, no credential stuffing there yet)",
+  "acceptanceCriteria": [
+    "Rate limiter applied to /api/auth/login and /api/auth/register",
+    "5 requests per minute per IP",
+    "Exponential backoff tiers: 3, 4, 5+ failures",
+    "429 response with Retry-After header",
+    "Bypass for INTERNAL_LB_IPS",
+    "Unit + integration tests",
+    "Metric rate_limit_exceeded_total{path, tier}"
+  ],
+  "resources": [
+    "/src/middleware/rate-limit.ts (the existing middleware)",
+    "/src/routes/auth.ts (the route handler)",
+    "/docs/security/2026-05-12-review.md (the security review)",
+    "SecOps on Slack for the WAF question"
+  ],
+  "trackSlug": "security",
+  "levelName": "intern",
+  "background": "The /api/auth/login endpoint is currently unlimited. We're seeing credential-stuffing attempts in the logs (400k requests in 4 hours from a single IP block). We need a rate limiter — 5 attempts per minute per IP, with exponential backoff after 3 consecutive failures.\n\nContext: This is a follow-up to the security review on 2026-05-12 (see /docs/security/2026-05-12-review.md, item 7). The rate limiter middleware already exists at /src/middleware/rate-limit.ts — it just isn't applied to /api/auth/* yet.\n\nAcceptance criteria:\n- [ ] Rate limiter applied to /api/auth/login and /api/auth/register\n- [ ] 5 requests per minute per IP\n- [ ] Exponential backoff: 3 failures → 15s, 4 failures → 60s, 5+ failures → 1h\n- [ ] 429 response with Retry-After header\n- [ ] Bypass for the internal load balancer IP (set in env var INTERNAL_LB_IPS)\n- [ ] Unit tests for each tier\n- [ ] Integration test for the full flow\n- [ ] Logged metric: rate_limit_exceeded_total{path, tier}\n\nOut of scope:\n- Adding CAPTCHA (separate ticket, scheduled for Sprint 11)\n- Blocking the offending IPs at the WAF (separate ticket, owned by SecOps)\n- Adding the same rate limit to /api/auth/refresh (separate ticket, no credential stuffing there yet)"
+}

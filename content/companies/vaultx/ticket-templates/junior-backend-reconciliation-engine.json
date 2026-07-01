@@ -1,0 +1,32 @@
+{
+  "title": "Build nightly reconciliation engine for ledger ↔ bank statements",
+  "type": "Feature",
+  "priority": "P0",
+  "difficulty": 4,
+  "estimatedHours": 16,
+  "description": "The reconciliation engine (Python, in jobs/reconciliation/nightly.py) is currently a hand-rolled shell script that pulls bank statements from 4 partner banks (HDFC, ICICI, Axis for India; ING for EU) and diffs them against the VaultX ledger. The current script is fragile, takes 4 hours to run, and has a 0.7% mismatch rate that the GRC team flags as a High-risk audit finding every quarter.\n\nCONTROLLER-LEDGER-031 (reconciliation mismatch ≤ 0.05%) was added in the 2025-Q1 control refresh. The current 0.7% rate fails the control by 14x. The fix is to rebuild the engine as a proper Python service with idempotent runs, structured error handling, structured audit logging, and a 30-minute target runtime.\n\nContext: The external RBI audit window opens 2025-09-01. The new engine must be in production by 2025-08-25 (7-day buffer) and must have 30 days of in-production reconciliation data (≤ 0.05% mismatch) attached as evidence.\n\nAcceptance criteria:\n- [ ] Python service in jobs/reconciliation/nightly.py (replaces the shell script)\n- [ ] Idempotent runs (running twice in one night produces the same reconciliation result, no duplicate audit log lines)\n- [ ] Structured error handling (each partner bank has its own error path, one bank's failure does not block the others)\n- [ ] Structured audit logging (every reconciliation line is logged with: bank, ledger-account, statement-amount, ledger-amount, match-status, mismatch-reason-if-any)\n- [ ] Target runtime: 30 minutes (down from 4 hours)\n- [ ] Mismatch rate: ≤ 0.05% over a 30-day production window (CONTROLLER-LEDGER-031)\n- [ ] Mismatches are auto-filed as audit tickets (with the reconciliation line + the partner bank statement + the ledger row + the proposed compensating transaction)\n- [ ] Control test covers the idempotent case (run twice → same result) and the per-bank error isolation case (one bank fails → others reconcile)\n- [ ] The 0.7% mismatch rate is explained in a control deviation memo (signed by compliance + risk, attached to the audit evidence)\n- [ ] Shadow mode in production for 14 days (runs alongside the shell script, compares results, no ledger action taken)\n- [ ] Evidence attached to PR: control test output, sample reconciliation line, sample audit ticket, control deviation memo\n- [ ] CAB approval: Critical-risk change → 3 approvers (engineering + compliance + risk), 7-day pre-deploy window\n- [ ] Rollback plan attached: shell script reinstated, new engine disabled, no ledger action taken during revert window\n\nOut of scope:\n- Migrating the partner bank integrations to a new protocol (separate ticket, separate CAB)\n- Building a real-time reconciliation path (separate ticket, separate CAB)\n- Customer notification about past mismatches (separate legal review)",
+  "acceptanceCriteria": [
+    "Python service in jobs/reconciliation/nightly.py",
+    "Idempotent runs (same result on re-run, no duplicate audit lines)",
+    "Structured error handling (per-bank isolation)",
+    "Structured audit logging (bank, ledger-account, amounts, match-status)",
+    "30-min target runtime, ≤ 0.05% mismatch rate over 30 days",
+    "Auto-file mismatch audit tickets with proposed compensating transactions",
+    "Control test covers idempotency + per-bank isolation",
+    "0.7% rate explained in control deviation memo (signed by compliance + risk)",
+    "Shadow mode 14 days (runs alongside shell script)",
+    "CAB approval: Critical-risk, 3 approvers, 7-day pre-deploy window",
+    "Rollback plan attached"
+  ],
+  "resources": [
+    "jobs/reconciliation/nightly.py (the new service)",
+    "jobs/reconciliation/shell/legacy.sh (the legacy shell script, to be retired)",
+    "lib/banks/hdfc.py, lib/banks/icici.py, lib/banks/axis.py, lib/banks/ing.py (the partner bank integrations)",
+    "tests/reconciliation/nightly_test.py (the test file)",
+    "docs/regulatory/ledger-controls.md (CONTROLLER-LEDGER-031)",
+    "docs/runbooks/reconciliation.md (the on-call runbook)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "junior",
+  "background": "The reconciliation engine is currently a hand-rolled shell script with a 0.7% mismatch rate. The fix is to rebuild it as a Python service with idempotent runs, structured error handling, structured audit logging, and a 30-minute target runtime."
+}

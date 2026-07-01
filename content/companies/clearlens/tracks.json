@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "reporting",
+    "name": "Investigative Reporting",
+    "description": "Reporting at ClearLens: write the long-form investigations, the short-form stories, the fact-checks, the corrections, the Pulitzer-grade series. Stack: Sanity, Contentful, Notion, Slack, Substack, Ghost, Chartbeat, Parse.ly.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the ClearLens stack: Reporting at ClearLens",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "video-media",
+    "name": "Video & Podcast Production",
+    "description": "Video & Podcast at ClearLens: produce the twice-weekly podcast, the short-form video series, the documentary series, the Pulitzer-grade audio storytelling. Stack: Riverside.fm, Descript, Adobe Audition, Final Cut Pro, Frame.io.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the ClearLens stack: Video & Podcast at ClearLens",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "social-media",
+    "name": "Social Media & Audience",
+    "description": "Social Media at ClearLens: run the daily newsletter distribution, the social channels, the community management, the reader-funded acquisition funnel, the 64-country audience strategy. Stack: Customer.io, Segment, Chartbeat, Parse.ly, Google Analytics 4, Buffer.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the ClearLens stack: Social Media at ClearLens",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "editorial",
+    "name": "Editorial & Fact-Checking",
+    "description": "Editorial at ClearLens: edit the long-form investigations, edit the short-form stories, edit the podcast episodes, fact-check every claim, write the corrections, write the retractions. Stack: Sanity, Contentful, Notion, Slack, Grammarly, Hemingway.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the ClearLens stack: Editorial at ClearLens",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  }
+]

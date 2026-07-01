@@ -1,0 +1,2 @@
+@echo off
+docker exec dreamclerk-postgres psql -U dreamclerk -d dreamclerk -c "DROP TABLE IF EXISTS ar_internal_metadata, clients, languages, schema_migrations, submissions, _prisma_migrations CASCADE;" 2>&1

@@ -1,0 +1,27 @@
+[
+  {
+    "realMnc": "Razorpay",
+    "role": "primary",
+    "notes": "Core reference for engineering culture, code review style, ticket anatomy, manager voice, and sprint cadence. Founded 2014, similar product surface (payments), similar founding ethos (ship to production on day 1)."
+  },
+  {
+    "realMnc": "CRED",
+    "role": "primary",
+    "notes": "Reference for product polish, async-by-default communication, and the standard for what 'a good PR review' looks like at a fast-moving consumer fintech."
+  },
+  {
+    "realMnc": "Freshworks",
+    "role": "secondary",
+    "notes": "Reference for global engineering org structure and how we handle multi-region (Bangalore / Singapore / Dubai) on-call rotations."
+  },
+  {
+    "realMnc": "Postman",
+    "role": "secondary",
+    "notes": "Reference for API design standards, public OpenAPI spec quality, and how we treat SDKs as first-class deliverables."
+  },
+  {
+    "realMnc": "Zoho",
+    "role": "influence",
+    "notes": "Influence on internal tooling philosophy: build for 10x the scale you have today, document internally, treat platform engineering as a product discipline."
+  }
+]

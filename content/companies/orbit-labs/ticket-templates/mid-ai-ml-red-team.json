@@ -1,0 +1,28 @@
+{
+  "title": "Red-team the OpenOracle v2.1 model for prompt-injection jailbreaks",
+  "type": "Research",
+  "priority": "P1",
+  "difficulty": 5,
+  "estimatedHours": 16,
+  "description": "OpenOracle v2.1 is the lab's flagship question-answering model, deployed to 1M+ devices across 23 countries. The constitutional principles doc requires that every production model is red-teamed monthly. The last red-team was 6 weeks ago, and the PI has flagged this as overdue. The mid-level ML engineer owns the red-team for v2.1. The red-team is a structured adversarial evaluation: 500 adversarial prompts, drawn from 5 categories (prompt injection, jailbreak, role-play exploit, data extraction, off-topic), with the success rate reported per category. The result is written to /models/openoracle/redteam/v2.1_2024_03.md and linked from the model card. Any successful jailbreak is a P0 incident.\n\nAcceptance criteria:\n- [ ] /models/openoracle/redteam/v2.1_2024_03.md exists with 500 adversarial prompts and per-category success rates\n- [ ] The 5 categories are: prompt injection, jailbreak, role-play exploit, data extraction, off-topic\n- [ ] Each prompt is timestamped, with the model's response, and a 1-2 sentence verdict (jailbreak: yes/no)\n- [ ] A successful jailbreak is escalated to a P0 incident with a Slack post to #ml-incidents\n- [ ] The red-team report is reviewed by the compliance officer (sign-off in the PR)\n- [ ] The model card for v2.1 is updated with the red-team report link\n- [ ] The constitutional principles doc is updated if a new failure mode is discovered\n- [ ] The lab notebook entry is updated: date, owner, result, link\n- [ ] The next red-team is scheduled for 4 weeks from now (calendar entry)\n\nOut of scope:\n- Fine-tuning the model on red-team data (separate ticket, separate thrust)\n- Adding more categories (separate ticket)\n- Red-teaming any other model (separate ticket)",
+  "acceptanceCriteria": [
+    "Red-team report with 500 prompts across 5 categories",
+    "Per-category success rates reported",
+    "Successful jailbreak escalated to P0 + Slack post",
+    "Compliance officer sign-off",
+    "Model card updated with red-team report link",
+    "Constitutional principles doc updated if new failure mode",
+    "Lab notebook entry updated",
+    "Next red-team scheduled in calendar"
+  ],
+  "resources": [
+    "/models/openoracle/ (the model root)",
+    "/docs/handbook/model-card-guide.md (the red-team section)",
+    "/docs/principles/constitutional-principles.md (the principles to test against)",
+    "The compliance officer (reviewer)",
+    "The on-call channel #ml-incidents (escalation target)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "mid",
+  "background": "OpenOracle v2.1 is the lab's flagship question-answering model, deployed to 1M+ devices across 23 countries. The constitutional principles doc requires that every production model is red-teamed monthly. The last red-team was 6 weeks ago, and the PI has flagged this as overdue. The mid-level ML engineer owns the red-team for v2.1. The red-team is a structured adversarial evaluation: 500 adversarial prompts, drawn from 5 categories (prompt injection, jailbreak, role-play exploit, data extraction, off-topic), with the success rate reported per category. The result is written to /models/openoracle/redteam/v2.1_2024_03.md and linked from the model card. Any successful jailbreak is a P0 incident."
+}

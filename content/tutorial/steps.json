@@ -1,0 +1,40 @@
+{
+  "$schema": "https://dreamclerk.dev/schemas/tutorial/v1.json",
+  "version": "1.0.0",
+  "description": "In-page spotlight overlay steps. Each step pins to a DOM target via the data-tutorial-id attribute. Steps are scoped to a route — they only fire when the user is on that route. The overlay opens automatically the first time a user lands on /dashboard (per-user localStorage flag), and is re-openable via ?tutorial=1.",
+  "tracks": {
+    "first-day": {
+      "label": "Your first day",
+      "routes": ["/dashboard"],
+      "steps": [
+        {
+          "id": "open-onboard",
+          "route": "/dashboard",
+          "target": "open-onboard",
+          "title": "Start with Day 1 onboarding",
+          "body": "Click here to meet your AI manager, read the wiki, and accept your role brief. Don't touch any code until you've done this — it's how you learn the company's voice.",
+          "position": "right",
+          "cta": { "label": "Open Day 1", "href": "/onboard" }
+        },
+        {
+          "id": "open-sprints",
+          "route": "/dashboard",
+          "target": "open-sprints",
+          "title": "Then jump into the Sprint Board",
+          "body": "Your first ticket is waiting here. Claim it, work it in the role workspace, submit, and your tech lead reviews.",
+          "position": "right",
+          "cta": { "label": "Open board", "href": "/sprint" }
+        },
+        {
+          "id": "ask-guide",
+          "route": "/dashboard",
+          "target": "ask-guide",
+          "title": "Stuck? Ask the Guide",
+          "body": "The guide is a deterministic FAQ — it can't hallucinate. If it can't answer, escalate to a real persona in /agent.",
+          "position": "right",
+          "cta": { "label": "Ask the guide", "href": "/agent/guide" }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,263 @@
+# ============================================================
+# DreamClerk — Docker Compose (Development)
+# ============================================================
+# Services: Postgres, Redis, Keycloak, MinIO, Judge0, persona-runtime, api, web
+#
+# Start: docker-compose up -d
+# Stop:  docker-compose down
+# Logs:  docker-compose logs -f <service>
+#
+# Profiles:
+#   default — all dev services
+#   prod    — production overrides (built images, restart: always, no bind mounts)
+# ============================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dreamclerk-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dreamclerk
+      POSTGRES_PASSWORD: dreamclerk_dev
+      POSTGRES_DB: dreamclerk
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dreamclerk"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: dreamclerk-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  persona-runtime:
+    build:
+      context: .
+      dockerfile: apps/persona-runtime/Dockerfile
+    image: dreamclerk/persona-runtime:dev
+    container_name: dreamclerk-persona-runtime
+    restart: unless-stopped
+    # env_file is loaded BEFORE the inline `environment:` block, so inline
+    # values win on collision. We also pin `LLM_*` and `*_API_KEY` env_file
+    # keys with explicit inline defaults so a stray shell value
+    # (ANTHROPIC_MODEL=…) can't leak into the container and replace the
+    # configured model with nonsense.
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      PERSONA_RUNTIME_PORT: 3001
+      DATABASE_URL: postgresql://dreamclerk:dreamclerk_dev@postgres:5432/dreamclerk
+      LLM_VENDOR: ${LLM_VENDOR:-anthropic}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-6}
+      # OpusMax (W4) — OpenAI-compatible gateway. Set OPUSMAX_API_KEY in .env
+      # and LLM_VENDOR=opusmax to route every persona through the gateway.
+      # We always pass the key so the vendor module can construct without
+      # throwing even when the active vendor is anthropic.
+      OPUSMAX_API_KEY: ${OPUSMAX_API_KEY:-}
+      OPUSMAX_BASE_URL: ${OPUSMAX_BASE_URL:-https://api.opusmax.pro/v1}
+      OPUSMAX_MODEL: ${OPUSMAX_MODEL:-opusmax-1}
+      LOG_LEVEL: info
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: dreamclerk/api:dev
+    container_name: dreamclerk-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      API_PORT: 4000
+      DATABASE_URL: postgresql://dreamclerk:dreamclerk_dev@postgres:5432/dreamclerk
+      KEYCLOAK_ISSUER: http://keycloak:8080/realms/dreamclerk
+      PERSONA_RUNTIME_URL: http://persona-runtime:3001
+      LOG_LEVEL: info
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      persona-runtime:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: dreamclerk/web:dev
+    container_name: dreamclerk-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: http://localhost:4000
+      VITE_KEYCLOAK_URL: http://localhost:8080
+    ports:
+      - "5173:5173"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5173/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      api:
+        condition: service_healthy
+
+  workspace-editor:
+    build:
+      context: .
+      dockerfile: apps/workspace-editor/Dockerfile
+    image: dreamclerk/workspace-editor:dev
+    container_name: dreamclerk-workspace-editor
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+    ports:
+      - "5174:5174"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5174/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    container_name: dreamclerk-keycloak
+    restart: unless-stopped
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: dev-mem
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./infra/docker/keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/8080 && echo -e 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  minio:
+    image: minio/minio:latest
+    container_name: dreamclerk-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  judge0:
+    image: judge0/judge0:1.13.1
+    container_name: dreamclerk-judge0
+    restart: unless-stopped
+    environment:
+      - REDIS_HOST=dreamclerk-redis
+      - REDIS_PORT=6379
+      - POSTGRES_HOST=dreamclerk-postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=dreamclerk
+      - POSTGRES_PASSWORD=dreamclerk_dev
+      - POSTGRES_DB=dreamclerk
+    ports:
+      - "2358:2358"
+      - "8081:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:2358/about"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ============================================================
+  # Production profile — built images, restart: always, no bind mounts.
+  # Bring up with: docker-compose --profile prod up -d
+  # ============================================================
+  api-prod:
+    profiles: ["prod"]
+    image: dreamclerk-api:latest
+    container_name: dreamclerk-api-prod
+    restart: always
+    environment:
+      NODE_ENV: production
+      API_PORT: 4000
+      DATABASE_URL: postgresql://dreamclerk:${DB_PASSWORD:-dreamclerk_prod}@postgres:5432/dreamclerk
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web-prod:
+    profiles: ["prod"]
+    image: dreamclerk-web:latest
+    container_name: dreamclerk-web-prod
+    restart: always
+    environment:
+      NODE_ENV: production
+      VITE_API_URL: http://api:4000
+      VITE_KEYCLOAK_URL: http://keycloak:8080
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api-prod
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:

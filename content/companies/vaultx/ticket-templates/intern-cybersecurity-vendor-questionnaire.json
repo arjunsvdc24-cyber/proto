@@ -1,0 +1,27 @@
+{
+  "title": "Triage weekly CVE feed and file 3 vendor security advisories",
+  "type": "Bug",
+  "priority": "P2",
+  "difficulty": 2,
+  "estimatedHours": 5,
+  "description": "The vendor security advisory feed (Python, in jobs/cve/triage.py) processes the weekly CVE feed from NVD + GitHub Security Advisories + the 12 third-party vendors in the vendor registry. The triage job is currently failing to file advisory tickets for CVEs that affect the 12 vendors (e.g., HashiCorp Vault, AWS, Stripe, Onfido, Twilio, etc.) — it only files tickets for CVEs that affect VaultX first-party services. This means we are missing 3-5 vendor advisories per week that need a vendor response within 7 days.\n\nContext: 14 vendor advisories were missed in the last 30 days. Of those, 3 were High or Critical CVSS (Stripe API CVE-2025-0142, Onfido SDK CVE-2025-0089, AWS RDS CVE-2025-0071). All 3 required vendor remediation within 7 days; we responded at day 12, day 9, and day 14 respectively. The 2 missed-by-7-days cases were caught by the audit and flagged in finding IAD-2024-187.\n\nAcceptance criteria:\n- [ ] Triage job files advisory tickets for CVEs that affect the 12 vendors in the vendor registry (not just first-party services)\n- [ ] Triage job correlates CVE CPE strings to vendor registry entries (uses the cpe_to_vendor_map table)\n- [ ] Advisory ticket has the CVE ID, CVSS score, affected vendor + version range, VaultX service(s) using the affected vendor, and the 7-day deadline\n- [ ] Vendor response template is auto-attached (includes: vendor advisory link, our affected version, our planned remediation, escalation contact)\n- [ ] Control test covers the correlation cases (CPE matches vendor → ticket filed; CPE matches no vendor → no ticket filed; ambiguous CPE → ticket filed with manual review flag)\n- [ ] Control test covers the 7-day deadline calculation (today + 7 days, with weekend awareness — deadline rolls to next Monday)\n- [ ] The 14 missed advisories are backfilled by manually filing them with the auto-template\n- [ ] Evidence attached to PR: control test output, sample advisory ticket, backfill list with CVE IDs\n- [ ] Rollback plan attached: revert PR, manual triage continues, no advisories missed during the revert window\n\nOut of scope:\n- Migrating the vendor registry to a new platform (separate ticket, separate CAB)\n- Adding vendor SLA tracking (separate ticket)\n- Customer notification about past advisories (separate legal review)",
+  "acceptanceCriteria": [
+    "Triage job files advisory tickets for vendor CVEs (12 vendors)",
+    "CPE-to-vendor correlation uses cpe_to_vendor_map",
+    "Advisory ticket has CVE ID, CVSS, vendor + version, VaultX service, 7-day deadline",
+    "Vendor response template auto-attached",
+    "Control test covers correlation + 7-day deadline (weekend-aware)",
+    "14 missed advisories backfilled",
+    "Evidence attached at PR (control test, sample ticket, backfill list)",
+    "Rollback plan attached"
+  ],
+  "resources": [
+    "jobs/cve/triage.py (the triage job)",
+    "lib/cve/correlate.py (the correlation library)",
+    "tests/cve/triage_test.py (the test file)",
+    "registry/vendors.json (the vendor registry)"
+  ],
+  "trackSlug": "cybersecurity",
+  "levelName": "intern",
+  "background": "The vendor security advisory feed (Python, in jobs/cve/triage.py) only files tickets for first-party service CVEs, missing 3-5 vendor CVEs per week. The fix is to extend the correlation to the 12 vendors in the vendor registry."
+}

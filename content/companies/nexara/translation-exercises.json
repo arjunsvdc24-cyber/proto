@@ -1,0 +1,92 @@
+{
+  "companySlug": "nexara",
+  "exerciseTitle": "Ticket Translation Lab",
+  "intro": "The same ticket, said two ways. Read both, then write the acceptance criteria in your own words. The whole point of this exercise: real MNC tickets are written differently by managers, tech leads, and PMs. You need to read all three voices and produce one clean ticket.",
+  "exercises": [
+    {
+      "id": "tx-1-jwt-loop",
+      "voiceVersion": "Priya (EM) in #eng-standup: \"the auth refresh is looping and 47 users have screamed at support. this is a P1, blocking the release. someone pick this up, ship it before 4 PM, and add a test so we don't regress.\"",
+      "ticketVersion": {
+        "title": "Fix JWT refresh loop on /api/auth/refresh",
+        "type": "Bug",
+        "priority": "P1",
+        "description": "The /api/auth/refresh endpoint is looping when the JWT is expired. The retry middleware (src/middleware/retry.ts) retries on 401 responses, but the refresh endpoint itself returns 401 when the token is expired. This causes an infinite loop in the client.\n\nContext: 47 users have reported this in the last 24 hours. The bug was introduced in PR #1284 (commit 9f4a2c1) when the retry helper was extracted from the auth service into a shared middleware. The status code check was dropped during the refactor.",
+        "outOfScope": "Refactoring the auth service to use a new token library; adding metrics for refresh failures; updating the client to handle the 401."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "incident response (47 users + P1 = drop everything, no full sprint ceremony)",
+        "risk": "production",
+        "postMerge": "PR review, then deploy in 4 PM release window"
+      }
+    },
+    {
+      "id": "tx-2-rate-limiter",
+      "voiceVersion": "Ravi (TL) in design-review channel: \"we need a per-user rate limiter on /api/login before the security audit next month. token bucket, in-memory, redis fallback. ship behind a feature flag, default off. PM has a follow-up ticket for the cross-region story — don't conflate them.\"",
+      "ticketVersion": {
+        "title": "Add per-user rate limiter to /api/login",
+        "type": "Feature",
+        "priority": "P2",
+        "description": "Implement a per-user rate limiter on /api/login. Use a token-bucket algorithm. Primary store: in-memory. Fallback: Redis. Ship behind a feature flag (rate_limiter_login, default false). Audit deadline: end of next month.\n\nOut of scope: cross-region rate limit state, customer-facing rate-limit dashboards, integration with the auth provider's rate-limit headers.",
+        "outOfScope": "Cross-region rate limit state; dashboards; integration with provider's headers."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "RFC review + design doc + runbook before merge",
+        "risk": "low (behind flag)",
+        "postMerge": "gradual ramp via flag dashboard, monitor error rate"
+      }
+    },
+    {
+      "id": "tx-3-onboarding-doc",
+      "voiceVersion": "Priya (EM) in 1:1: \"i'm hiring 3 interns in June and the onboarding doc is 2 years old. can you refresh it? make it actually useful. aim for what a new hire needs in their first week, not what you wished you'd known in hindsight.\"",
+      "ticketVersion": {
+        "title": "Refresh intern onboarding handbook",
+        "type": "Improvement",
+        "priority": "P3",
+        "description": "The current /docs/onboarding/interns.md is 2 years old and references the legacy Slack workspace. Goal: a handbook that a new hire can follow in week 1 without asking for help. Keep the voice — short, direct, no fluff. Include: day-by-day schedule, who to talk to on day 1, the shadow week flow, the shadow week memo template.\n\nAcceptance: link to a deployed handbook that an intern can read end-to-end in 30 minutes and have a clear answer to 'what do I do tomorrow'.",
+        "outOfScope": "Refreshing the full employee handbook; designing a new shadow week flow (separate ticket); updating the brand voice guide."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (solo doc work)",
+        "risk": "none (internal doc)",
+        "postMerge": "share in #eng-announce, ask 1 intern to read and report back"
+      }
+    },
+    {
+      "id": "tx-4-pr-review-prompt",
+      "voiceVersion": "Ravi (TL) in PR review on #1432: \"nit: rename this var. question: why is this not in the retry helper? blocking: please add a test for the empty-string case. otherwise LGTM.\"",
+      "ticketVersion": {
+        "title": "Address PR review feedback on #1432",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on PR #1432 before re-requesting review. Three comment types were used: 1 nit, 1 question, 1 blocking. Resolving blocking is required for merge. Nit can be addressed if quick, otherwise 'sort it before merge'.\n\nGoal: demonstrate the company's review-voice conventions in your own commit messages and follow-up review replies.",
+        "outOfScope": "Refactoring unrelated code in the same PR; adding a 4th commit that addresses an unrelated nit; requesting a re-review without addressing the blocking comment first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a code review, not a chat message)",
+        "ceremony": "PR review cycle (asynchronous)",
+        "risk": "low",
+        "postMerge": "PR merge → 4 PM release train → monitor in production"
+      }
+    },
+    {
+      "id": "tx-5-feature-flag-cleanup",
+      "voiceVersion": "Priya (EM) in #eng-announce: \"we have 34 feature flags over 90 days old. this is debt. drop the ones that are 100% on. rename the ones we kept. owner: each EM, due end of sprint. tracker: the flag dashboard.\"",
+      "ticketVersion": {
+        "title": "Clean up stale feature flags (90d+ dashboard)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "The feature flag dashboard shows 34 flags over 90 days old. Goal: each EM reviews their team's flags and either (a) removes flags at 100% rollout with no code references, (b) renames flags we plan to keep longer-term, or (c) documents the sunset date for flags that are intentional long-tail.\n\nThe flag dashboard is the source of truth. We don't accept 'I'll do it later' — that's how debt compounds.",
+        "outOfScope": "Refactoring the flag service itself; building a flag-debt dashboard; flag-ownership reassignment (separate people-ops ticket)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "tech-debt sprint slice (no full ceremony)",
+        "risk": "medium (a bad rename breaks production)",
+        "postMerge": "announce in #eng-announce, update the runbook with the new names"
+      }
+    }
+  ]
+}

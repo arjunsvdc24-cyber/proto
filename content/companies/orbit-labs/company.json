@@ -1,0 +1,13 @@
+{
+  "slug": "orbit-labs",
+  "name": "Orbit Labs",
+  "domain": "AI & ML Research Lab",
+  "tagline": "The research-first AI lab for on-device, open, and replicable machine learning",
+  "description": "Berkeley + Tokyo dual-headquartered AI research lab. Edge AI, federated learning, on-device inference, constitutional AI, and open-source model publishing. 38 people across Berkeley, Tokyo, and London. Open-source on Hugging Face, papers on arXiv, models on 5M+ devices across 23 countries. Founded 2020 by ex-Google Brain and ex-Anthropic researchers.",
+  "voice": "research-first",
+  "isPublished": true,
+  "culture": "We publish as we go. We replicate before we trust. We run the journal club weekly as the team ritual that keeps us honest. We write the lab notebook so the next person can replicate the result. We are the lab that publishes even when it's uncomfortable. We are the lab that replications matter to. We are the lab that ships replicable research.",
+  "techStack": ["PyTorch", "JAX", "Hugging Face Transformers", "MLflow", "Weights & Biases", "CodeCarbon", "SHAP", "Captum", "ONNX", "TensorRT", "FlockNet", "Docker", "Kubernetes", "GitHub Actions", "arXiv", "Hugging Face Hub"],
+  "brandColor": "#1F1F1F",
+  "historyMarkdown": "# Orbit Labs — A few words\n\nOrbit Labs is a Berkeley + Tokyo dual-headquartered AI research lab. We are not a startup. We are not a product team. We are a research lab that happens to ship models into production at scale.\n\nWe are 38 people across Berkeley, Tokyo, and London. Our models run on 5M+ devices across 23 countries. We publish 95% of what we do — papers on arXiv, code on GitHub, models on Hugging Face, datasets on the Hub. We are the lab that publishes even when it's uncomfortable.\n\nThe lab was founded in 2020 by an ex-Google Brain staff research scientist and an ex-Anthropic alignment researcher. The lab's identity is research-first: we run journal clubs, we write the lab notebook daily, we replicate before we trust, and we publish every Friday.\n\nThe lab has three thrusts: Edge AI (on-device inference under a 100ms latency budget), Federated Learning (FlockNet, our open-source federated learning framework), and Constitutional AI (the principles doc that every production model is aligned to).\n\nWe do not ship a model without a model card. We do not ship a model card without a baseline. We do not ship a result without a replication. We do not ship a model without a constitutional principles doc. We do not ship a model without a red-team report. We do not ship a model without a drift monitor. We do not ship a model without a rollback plan.\n\nYou will not be a '10x researcher' here. You will be a replicable one. That's the job."
+}

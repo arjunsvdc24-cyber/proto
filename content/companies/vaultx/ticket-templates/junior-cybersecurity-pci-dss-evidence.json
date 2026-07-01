@@ -1,0 +1,30 @@
+{
+  "title": "Collect Q2 PCI-DSS v4.0 evidence pack for 64 card-data controls",
+  "type": "Audit Finding",
+  "priority": "P0",
+  "difficulty": 4,
+  "estimatedHours": 16,
+  "description": "The external PCI-DSS v4.0 audit (QSA: Coalfire) opens 2025-07-15. The GRC team needs a Q2 evidence pack for 64 PCI-DSS v4.0 controls (across Requirements 1-12) demonstrating that the controls are designed, implemented, and operating effectively in the 2025-Q2 review period. The evidence must be packaged in the auditor-ready format (PDF + CSV + raw log references) and attached to the PCI-DSS compliance platform (Drata) by 2025-07-08.\n\nThis is a Critical-risk ticket per the four-tier risk rating. The 64 controls include:\n- Requirement 3 (Protect stored account data) — 14 controls covering PAN truncation, SAD (Sensitive Authentication Data) non-retention, cryptographic key management, key custodian evidence\n- Requirement 4 (Protect cardholder data with strong cryptography during transmission) — 4 controls covering TLS configuration, certificate pinning, certificate rotation evidence\n- Requirement 6 (Develop and maintain secure systems and software) — 16 controls covering secure SDLC, code review evidence, vulnerability remediation SLAs, security testing, change-management evidence (this is the most evidence-heavy requirement for VaultX)\n- Requirement 8 (Identify users and authenticate access) — 12 controls covering MFA, password policy, session timeout, account lockout, audit log review\n- Requirement 10 (Log and monitor all access) — 10 controls covering audit log coverage, retention (1 year online + 3 months immediate access per PCI-DSS v4.0 §10.5.1), log review cadence, log integrity\n- Requirement 11 (Test security of systems and networks regularly) — 8 controls covering quarterly vulnerability scans, annual penetration tests, IDS/IPS evidence, file integrity monitoring\n\nThe candidate will work with the Senior GRC Engineer (Renu) to collect the evidence. The evidence must be queryable, retrievable, and reproducible by the QSA in a single on-site session.\n\nAcceptance criteria:\n- [ ] Evidence collected for all 64 controls (PDF + CSV + raw log references per control)\n- [ ] Evidence uploaded to Drata by 2025-07-08 (7-day buffer before audit window opens)\n- [ ] Auditor-ready format: PDF (narrative), CSV (control-by-control matrix), raw log references (links to log lines in the SIEM, with retention date stamps)\n- [ ] Cross-references: each piece of evidence links to the control ID (e.g., 3.5.1), to the policy document, and to the evidence owner (named person + role)\n- [ ] Quarterly control test results attached for all P0 + P1 controls (control test = test that proves the control still works; quarterly re-test is a control of its own)\n- [ ] Card-data flow diagram attached (the data flow of card numbers through VaultX systems — entry points, processing points, storage points, deletion points, all annotated with the controls in scope)\n- [ ] QSA walk-through script: 60-minute scripted walk-through that the QSA can use to verify the evidence end-to-end\n- [ ] Evidence retained for 1 year online + 3 years offline (PCI-DSS v4.0 §10.5.1 — extended from v3.2.1's 1-year requirement)\n- [ ] Cardholder data is sanitised in all evidence per PCI-DSS v4.0 §3.4 (full PAN must never be stored post-authorization; evidence uses truncated PAN with first 6 + last 4)\n- [ ] Rollback plan: if the evidence is challenged by the QSA, the fallback is to re-collect from the source system (read-only access) within 24 hours\n- [ ] CAB approval: Critical-risk change → 3 approvers, 7-day pre-deploy window. CAB slot booked for 2025-07-02.\n\nOut of scope:\n- The actual PCI-DSS v4.0 certification process (handled by Coalfire, separate engagement)\n- The PCI-DSS Report on Compliance (ROC) itself (the ROC is the output; this ticket is the evidence)\n- Implementing new controls (a control gap that surfaces during evidence collection becomes a separate ticket)",
+  "acceptanceCriteria": [
+    "Evidence collected for all 64 controls (PDF + CSV + raw log references)",
+    "Evidence uploaded to Drata by 2025-07-08",
+    "Auditor-ready format: PDF narrative, CSV matrix, raw log references with retention stamps",
+    "Cross-references: control ID, policy doc, evidence owner",
+    "Quarterly control test results for all P0 + P1 controls",
+    "Card-data flow diagram (entry/processing/storage/deletion, controls annotated)",
+    "QSA walk-through script (60-min scripted)",
+    "1-year online + 3-year offline retention (PCI-DSS v4.0 §10.5.1)",
+    "Truncated PAN in all evidence (first 6 + last 4)",
+    "Rollback plan: re-collect from source within 24 hours",
+    "CAB: Critical-risk, 3 approvers, 7-day pre-deploy, CAB slot 2025-07-02"
+  ],
+  "resources": [
+    "lib/grc/pci_dss_v4.py (the PCI-DSS v4.0 control library)",
+    "registry/grc/owners.json (the evidence owner registry)",
+    "docs/regulatory/pci-dss-v4.0.md (the regulatory brief)",
+    "docs/runbooks/incident-response.md (the incident response runbook, needed for Requirement 12 evidence)"
+  ],
+  "trackSlug": "cybersecurity",
+  "levelName": "junior",
+  "background": "The external PCI-DSS v4.0 audit (QSA: Coalfire) opens 2025-07-15. The GRC team needs a Q2 evidence pack for 64 PCI-DSS v4.0 controls across Requirements 1-12. Evidence must be in Drata by 2025-07-08."
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Daily standup",
+    "frequency": "daily",
+    "cadence": "daily",
+    "duration": "15 min",
+    "attendees": [
+      "product team",
+      "growth team",
+      "brand team",
+      "data team"
+    ],
+    "formatMarkdown": "# Daily standup\n\n**When:** Every weekday, 10:00 GMT.\n**Where:** Studio main room (London), Zoom for remote.\n**Duration:** 15 minutes, no exceptions.\n**Attendees:** Product team, Growth team, Brand team, Data team.\n\n## Format\n\n1. Each person: 60 seconds. What did you ship yesterday, what are you shipping today, what's the kill date, what's the blocker.\n2. PM: name the falsifiable hypothesis for the day, the metric, the kill date.\n3. Designer: name the design decision for the day, the brand constraint, the data event.\n4. Engineer: name the ship candidate for the day, the LCP, the data event.\n5. Data: name the cohort, the sample size, the statistical power, the test duration.\n6. Founder: name the strategic decision for the day, the v1, the v2, the kill.\n\n## Decision rule\n\nThe standup is the contract. The standup is the cadence. The standup is 15 minutes. Anyone who goes over gets cut off. Anyone who is silent gets pinged. The standup ends with a ship-it / kill-it decision on every blocker.",
+    "purpose": "Each person names their falsifiable hypothesis for the day, the metric, the kill date. Each person names their blocker. The standup is the contract. The standup is the cadence. The standup is 15 minutes, no exceptions.",
+    "agendaTemplate": [
+      "Each person: what did you ship yesterday, what are you shipping today, what's the kill date, what's the blocker.",
+      "PM: name the falsifiable hypothesis for the day, the metric, the kill date.",
+      "Designer: name the design decision for the day, the brand constraint, the data event.",
+      "Engineer: name the ship candidate for the day, the LCP, the data event.",
+      "Data: name the cohort, the sample size, the statistical power, the test duration.",
+      "Founder: name the strategic decision for the day, the v1, the v2, the kill."
+    ]
+  },
+  {
+    "name": "v1 review",
+    "frequency": "biweekly",
+    "cadence": "biweekly",
+    "duration": "60 min",
+    "attendees": [
+      "product team",
+      "growth team",
+      "brand team",
+      "data team",
+      "founder"
+    ],
+    "formatMarkdown": "# v1 review\n\n**When:** Every other Wednesday, 14:00 GMT.\n**Where:** Studio main room (London), Zoom for remote.\n**Duration:** 60 minutes, no exceptions.\n**Attendees:** Product team, Growth team, Brand team, Data team, Founder.\n\n## Format\n\n1. v1 demo: the product team demos the v1 in 10 minutes.\n2. Falsifiable hypothesis: the PM restates the hypothesis, the metric, the lift, the CI.\n3. Cohort: the data team names the cohort, the sample size, the statistical power.\n4. Kill date: the PM names the kill date, the kill criteria, the kill decision.\n5. Data events: the engineer names the data events, the Mixpanel calls, the Segment calls.\n6. Brand: the designer names the brand fit, the design quality, the voice.\n7. Decision: ship-it or kill-it, with the metric, the lift, the CI, the cohort size.\n\n## Decision rule\n\nThe review is the contract enforcer. The review is 60 minutes. Anyone who goes over gets cut off. The review ends with a ship-it / kill-it decision. The decision is clean, fast, footnoted.",
+    "purpose": "Each v1 is reviewed against the falsifiable hypothesis, the metric, the baseline, the kill date. The review is the contract enforcer. The review is 60 minutes, no exceptions. The review ends with a ship-it / kill-it decision.",
+    "agendaTemplate": [
+      "v1 demo: the product team demos the v1 in 10 minutes.",
+      "Falsifiable hypothesis: the PM restates the hypothesis, the metric, the lift, the CI.",
+      "Cohort: the data team names the cohort, the sample size, the statistical power.",
+      "Kill date: the PM names the kill date, the kill criteria, the kill decision.",
+      "Data events: the engineer names the data events, the Mixpanel calls, the Segment calls.",
+      "Brand: the designer names the brand fit, the design quality, the voice.",
+      "Decision: ship-it or kill-it, with the metric, the lift, the CI, the cohort size."
+    ]
+  },
+  {
+    "name": "Experiment retrospective",
+    "frequency": "biweekly",
+    "cadence": "biweekly",
+    "duration": "45 min",
+    "attendees": [
+      "product team",
+      "growth team",
+      "data team",
+      "founder"
+    ],
+    "formatMarkdown": "# Experiment retrospective\n\n**When:** Every other Friday, 15:00 GMT, at the kill date.\n**Where:** Studio main room (London), Zoom for remote.\n**Duration:** 45 minutes, no exceptions.\n**Attendees:** Product team, Growth team, Data team, Founder.\n\n## Format\n\n1. Experiment: name the experiment, the hypothesis, the metric, the cohort, the kill date.\n2. Result: name the lift, the CI, the p-value, the cohort size, the test duration.\n3. Decision: ship-it or kill-it, with the rationale, the next experiment, the next cohort.\n4. Learnings: what worked, what did not, what we ship differently next time.\n5. Next experiment: name the next hypothesis, the next metric, the next cohort, the next kill date.\n\n## Decision rule\n\nThe retro is footnoted. The retro is the source of truth for the studio's playbook. The retro is published on the studio wiki. The retro is the contract enforcer.",
+    "purpose": "Each experiment is reviewed at the kill date. What worked. What did not. What we ship differently next time. The retro is footnoted. The retro is the source of truth for the studio's playbook.",
+    "agendaTemplate": [
+      "Experiment: name the experiment, the hypothesis, the metric, the cohort, the kill date.",
+      "Result: name the lift, the CI, the p-value, the cohort size, the test duration.",
+      "Decision: ship-it or kill-it, with the rationale, the next experiment, the next cohort.",
+      "Learnings: what worked, what did not, what we ship differently next time.",
+      "Next experiment: name the next hypothesis, the next metric, the next cohort, the next kill date."
+    ]
+  },
+  {
+    "name": "Studio all-hands",
+    "frequency": "weekly",
+    "cadence": "weekly",
+    "duration": "60 min",
+    "attendees": [
+      "product team",
+      "growth team",
+      "brand team",
+      "data team",
+      "founder"
+    ],
+    "formatMarkdown": "# Studio all-hands\n\n**When:** Every Monday, 11:00 GMT.\n**Where:** Studio main room (London), Zoom for remote.\n**Duration:** 60 minutes, no exceptions.\n**Attendees:** Product team, Growth team, Brand team, Data team, Founder.\n\n## Format\n\n1. v1 updates: each product team demos the v1 in 5 minutes.\n2. Experiment updates: each growth team names the experiment, the lift, the kill date.\n3. Brand updates: the brand team names the design decision, the brand constraint, the next campaign.\n4. Data updates: the data team names the cohort, the sample size, the statistical power.\n5. Hiring updates: the founder names the open roles, the hiring bar, the next hire.\n6. Funding updates: the founder names the runway, the next round, the next milestone.\n7. Open questions: any team member can ask, any team member can answer.\n\n## Decision rule\n\nThe all-hands is the studio's rhythm. The all-hands is on Zoom. The all-hands is recorded. The all-hands minutes are on the studio wiki.",
+    "purpose": "The studio's weekly cadence. The v1 reviews, the experiment retros, the brand updates, the hiring updates, the funding updates, the open questions. The all-hands is the studio's rhythm. The all-hands is on Zoom. The all-hands is recorded.",
+    "agendaTemplate": [
+      "v1 updates: each product team demos the v1 in 5 minutes.",
+      "Experiment updates: each growth team names the experiment, the lift, the kill date.",
+      "Brand updates: the brand team names the design decision, the brand constraint, the next campaign.",
+      "Data updates: the data team names the cohort, the sample size, the statistical power.",
+      "Hiring updates: the founder names the open roles, the hiring bar, the next hire.",
+      "Funding updates: the founder names the runway, the next round, the next milestone.",
+      "Open questions: any team member can ask, any team member can answer."
+    ]
+  },
+  {
+    "name": "Brand critique",
+    "frequency": "weekly",
+    "cadence": "weekly",
+    "duration": "45 min",
+    "attendees": [
+      "brand team",
+      "product team",
+      "founder"
+    ],
+    "formatMarkdown": "# Brand critique\n\n**When:** Every Thursday, 14:00 GMT.\n**Where:** Studio main room (London), Zoom for remote.\n**Duration:** 45 minutes, no exceptions.\n**Attendees:** Brand team, Product team, Founder.\n\n## Format\n\n1. v1 critique: each v1 is reviewed against the brand guidelines, the design system, the voice.\n2. Email critique: each email is reviewed against the voice, the subject line, the CTA.\n3. Page critique: each page is reviewed against the design system, the CTA, the LCP.\n4. Decision: ship-it or kill-it, with the rationale, the next iteration, the next design.\n\n## Decision rule\n\nThe critique is direct, sharp, on-brand. The critique is the brand's contract enforcer. The critique ends with a ship-it / kill-it decision.",
+    "purpose": "The brand team critiques the week's v1, experiments, emails, and pages. The critique is direct, sharp, on-brand. The critique is the brand's contract enforcer. The critique is 45 minutes, no exceptions.",
+    "agendaTemplate": [
+      "v1 critique: each v1 is reviewed against the brand guidelines, the design system, the voice.",
+      "Email critique: each email is reviewed against the voice, the subject line, the CTA.",
+      "Page critique: each page is reviewed against the design system, the CTA, the LCP.",
+      "Decision: ship-it or kill-it, with the rationale, the next iteration, the next design."
+    ]
+  }
+]

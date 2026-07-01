@@ -1,0 +1,39 @@
+{
+  "title": "Build the customer LTV model (cohort-based, 36-month horizon)",
+  "type": "Model",
+  "priority": "P0",
+  "difficulty": 4,
+  "estimatedHours": 16,
+  "description": "The case team needs the customer lifetime value (LTV) model to feed the segmentation scoring and the customer-acquisition-cost (CAC) payback analysis. The model is cohort-based: each customer is assigned to a cohort by signup month, and the cohort's revenue and retention are tracked over a 36-month horizon. The model outputs LTV per cohort, LTV per segment, and LTV/CAC ratio per segment. The model is the input to the steerco recommendation. The model is footnoted on every input. The model is sensitivity-tested on retention (±10%) and discount rate (±1%). The model is reproducible.\n\nAcceptance criteria:\n- [ ] Model is in `/cases/segmentation/analysis/02_ltv_model.md` with a cohort table and a segment table\n- [ ] Cohort table: rows = signup month (FY2023 cohorts), columns = cumulative revenue per customer at month 0, 3, 6, 12, 24, 36\n- [ ] Cohort table covers at least 12 monthly cohorts (FY2024)\n- [ ] Cohort table is deduplicated (each customer appears in exactly one cohort)\n- [ ] Cohort table is footnoted: source, date filter, dedup logic, cohort definition\n- [ ] Segment table: rows = segment (high-value, mid-value, low-value, churned), columns = LTV (36-month discounted), CAC (12-month average), LTV/CAC ratio\n- [ ] Segment table passes the MECE test (each customer is in exactly one segment)\n- [ ] LTV is calculated as: cumulative revenue × retention curve × discount factor (12% WACC)\n- [ ] CAC is calculated as: marketing spend / new customers acquired (12-month rolling)\n- [ ] LTV/CAC ratio is calculated per segment, with a 3x benchmark (healthy = > 3x)\n- [ ] Sensitivity: retention ±10%, discount rate ±1%\n- [ ] Model is reviewed by the associate for arithmetic (no formula errors)\n- [ ] Model is reviewed by the EM for source quality and MECE compliance\n- [ ] Model is reviewed by the partner at the partner review\n- [ ] Model is approved (LGTM) by the partner before it goes into the steerco deck\n- [ ] Model is reproducible: same inputs → same outputs\n\nOut of scope:\n- The data pull (separate ticket, completed)\n- The segmentation logic (separate ticket, separate workstream)\n- The steerco deck (separate ticket, synthesis workstream)\n- The CAC optimization (separate ticket, post-recommendation)",
+  "acceptanceCriteria": [
+    "Model is in /cases/segmentation/analysis/02_ltv_model.md",
+    "Cohort table: signup month × cumulative revenue at month 0, 3, 6, 12, 24, 36",
+    "Cohort table covers ≥ 12 monthly cohorts (FY2024)",
+    "Cohort table is deduplicated (each customer in exactly one cohort)",
+    "Cohort table is footnoted: source, filter, dedup, definition",
+    "Segment table: segment × LTV, CAC, LTV/CAC",
+    "Segment table passes MECE (each customer in exactly one segment)",
+    "LTV is calculated with retention curve and 12% discount rate",
+    "CAC is calculated as marketing spend / new customers (12-month)",
+    "LTV/CAC ratio per segment with 3x benchmark",
+    "Sensitivity: retention ±10%, discount ±1%",
+    "Model is reviewed by associate for arithmetic",
+    "Model is reviewed by EM for source quality and MECE",
+    "Model is reviewed by partner at partner review",
+    "Model is approved (LGTM) by partner",
+    "Model is reproducible"
+  ],
+  "resources": [
+    "/cases/segmentation/analysis/ (the analysis directory)",
+    "The cohort data: /cases/segmentation/data/customer_pull_2024_2025.parquet (from prior ticket)",
+    "The CAC data: /cases/segmentation/data/marketing_spend_2024_2025.parquet (from marketing team)",
+    "The LTV template: /handbook/templates/ltv-model.md",
+    "The discount rate policy: /handbook/wacc-policy.md (12% WACC for this client)",
+    "The associate (work-stream lead for the segmentation workstream)",
+    "The EM (case-team lead, approving the model)",
+    "The partner (final approver)"
+  ],
+  "trackSlug": "data-science",
+  "levelName": "junior",
+  "background": "The case team needs the customer LTV model to feed the segmentation scoring and the CAC payback analysis. The model is cohort-based, 36-month horizon. The model outputs LTV per cohort, LTV per segment, and LTV/CAC ratio per segment. The model is the input to the steerco recommendation."
+}

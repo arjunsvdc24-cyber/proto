@@ -1,0 +1,35 @@
+{
+  "title": "Write the Interpretability section of the OpenOracle model card",
+  "type": "Research",
+  "priority": "P1",
+  "difficulty": 4,
+  "estimatedHours": 10,
+  "description": "The OpenOracle model card (in /models/openoracle/MODEL_CARD.md) is missing the Interpretability section. The constitutional principles doc requires that every production model has an interpretability section, with the method (SHAP / integrated gradients / attention / saliency), the top features, and a link to a live interpretability dashboard. The current model card has Training Data, Evaluation Data, Metrics, Red-team, Deployment, and Constitutional Principles — but no Interpretability. A model without an Interpretability section is not deployable to a regulated region, and OpenOracle is deployed to 1M devices across 23 countries including the EU, UK, US, India, and Japan. The PI is blocking the next canary deploy until the Interpretability section is written. The replication pod has been assigned but cannot publish its result until the model card is complete.\n\nThe Interpretability section requires:\n- A run of SHAP on the deployed OpenOracle model, on a representative sample of 10,000 inputs\n- A list of the top 5 features, with the SHAP value for each feature\n- A live interpretability dashboard, deployed to the lab's Grafana instance, accessible to the regulator and the partner\n- A summary paragraph: 'The model is calibrated. The top features are interpretable. The model does not rely on protected attributes. The model is not a black box.'\n\nAcceptance criteria:\n- [ ] SHAP is run on OpenOracle, on 10,000 representative inputs from the held-out test set\n- [ ] The top 5 features are listed in the model card, with the SHAP value for each\n- [ ] A live interpretability dashboard is deployed to the lab's Grafana instance\n- [ ] The dashboard is accessible to the regulator, the partner, and the public (read-only)\n- [ ] The model card is updated with the Interpretability section, with link to the dashboard\n- [ ] The constitutional principles doc is referenced, with the 'Transparency' principle cited\n- [ ] The model card is peer-reviewed by 1 lab member not on the OpenOracle thrust\n- [ ] The model card is replicated by an independent pod: the SHAP run is repeated, the top 5 features are confirmed\n- [ ] The lab notebook entry is updated: date, SHAP seed, top 5 features, dashboard link\n- [ ] The paper section is updated: 'OpenOracle is interpretable. The top 5 features are X, Y, Z, with SHAP values 0.34, 0.22, 0.18...'\n- [ ] The PI signs off on the model card update before the canary deploy\n- [ ] The canary deploy proceeds: 1% → 10% → 50% → 100%, with drift monitoring hourly\n\nOut of scope:\n- Adding new interpretability methods (e.g., integrated gradients, attention rollout) (separate ticket)\n- Refactoring the SHAP run to use a different library (separate ticket)\n- Updating the constitutional principles doc itself (separate ticket, separate PI approval)",
+  "acceptanceCriteria": [
+    "SHAP run on OpenOracle, on 10,000 representative inputs from held-out test set",
+    "Top 5 features listed in model card with SHAP value for each",
+    "Live interpretability dashboard deployed to lab Grafana",
+    "Dashboard accessible to regulator, partner, public (read-only)",
+    "Model card updated with Interpretability section + dashboard link",
+    "Constitutional principles doc referenced (Transparency principle cited)",
+    "Model card peer-reviewed by 1 lab member not on OpenOracle thrust",
+    "SHAP run replicated by independent pod, top 5 features confirmed",
+    "Lab notebook entry updated: date, seed, top 5 features, dashboard link",
+    "Paper section updated with interpretability result",
+    "PI sign-off before canary deploy",
+    "Canary deploy proceeds 1% → 10% → 50% → 100% with drift monitoring"
+  ],
+  "resources": [
+    "/models/openoracle/MODEL_CARD.md (the model card with the missing Interpretability section)",
+    "/models/openoracle/ (the OpenOracle model directory)",
+    "/docs/handbook/model-card-guide.md (the model card template)",
+    "/docs/principles/constitutional-principles.md (the Transparency principle)",
+    "/experiments/openoracle/ (the OpenOracle experiment directory)",
+    "The lab's Grafana instance (for the interpretability dashboard)",
+    "The PI for the OpenOracle thrust (blocking the canary deploy)",
+    "The replication pod (assigned for the SHAP replication)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "junior",
+  "background": "The OpenOracle model card (in /models/openoracle/MODEL_CARD.md) is missing the Interpretability section. The constitutional principles doc requires that every production model has an interpretability section, with the method, the top features, and a link to a live interpretability dashboard. The current model card has 6 of the 7 required sections — but no Interpretability. A model without an Interpretability section is not deployable to a regulated region. The PI is blocking the canary deploy. The replication pod cannot publish its result.\n\nThe fix is to run SHAP on the deployed model, list the top 5 features, deploy a live interpretability dashboard, and update the model card. The dashboard is read-only and accessible to the regulator and the partner.\n\nAcceptance criteria:\n- [ ] SHAP is run on OpenOracle, on 10,000 representative inputs from the held-out test set\n- [ ] The top 5 features are listed in the model card\n- [ ] A live interpretability dashboard is deployed\n- [ ] The model card is peer-reviewed and replicated before the canary deploy\n- [ ] The PI signs off on the canary deploy\n- [ ] The canary proceeds with drift monitoring"
+}

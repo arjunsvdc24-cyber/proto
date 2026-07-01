@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Docker volumes
+docker/postgres/data/
+docker/redis/data/
+docker/minio/data/
+
+# Turborepo
+.turbo/
+
+# Generated files
+*.generated.ts
+
+# Monorepo
+.pnpm-store/
+*.tsbuildinfo
+.vite/
+
+# backend-mvp runtime data (deleted in Phase 2.7)
+backend-mvp/storage/certs/
+backend-mvp/storage/pdfs/
+backend-mvp/node_modules/
+
+# Test artifacts
+playwright-report/
+test-results/
+playwright/.cache/
+
+.vercel
+
+# Hardhat dev artifacts
+.hardhat-*.json
+.hardhat-*.html
+.hardhat-*.txt
+

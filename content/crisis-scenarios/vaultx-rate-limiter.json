@@ -1,0 +1,52 @@
+{
+  "slug": "vaultx-rate-limiter",
+  "track": "backend",
+  "title": "Rate-limiter is blocking 8% of legit logins during a marketing campaign",
+  "durationMinutes": 15,
+  "company": "VaultX",
+  "voice": "compliance-heavy",
+  "brief": "It's 10:14 ET Thursday. The marketing team launched a retargeting campaign two hours ago that drives traffic to a free-credit-score landing page. After filling the form, 8% of users are getting bounced with a 429 'too many login attempts' error from the rate-limiter. The rate-limiter is keyed on email — and VaultX's marketing system uses a single sender domain for all retargeting emails, so 6,000 unique users are hitting the rate-limiter from the same outbound IP. The retargeting campaign converts at 12% normally; current conversion is 3%.",
+  "facts": [
+    "Rate-limiter is `sliding-window-counter` in front of the auth service. 5 attempts / 10 min per (email, IP) pair.",
+    "Marketing has fired 2,200 emails in the last 2 hours. Open rate 38%, click rate 14%.",
+    "The retargeting landing page uses a single fixed server IP (the marketing CDN's egress) to call the auth endpoint. That's why 6k users look like one IP to the rate-limiter.",
+    "The rate-limiter is a Tier-0 dependency — it cannot be turned off without a security exception from the CISO.",
+    "The campaign has a 24-hour window; the marketing team paid $84k for it."
+  ],
+  "decisions": [
+    {
+      "id": "whitelist-marketing-ip",
+      "label": "Add the marketing CDN IP to a 'verified-marketing' bypass list, with a daily audit log.",
+      "rationaleHint": "Targets the right signal (the egress IP) without weakening the user-level rate limit. Cost: small one-time engineering work, plus an audit log so the CISO can see who got the bypass.",
+      "score": 90,
+      "feedback": "This is the VaultX answer. You isolated the *cause* (the single egress IP) from the *symptom* (legit users getting 429'd), added a scoped bypass with an audit log, and the rate-limiter stayed on for every other case. The CISO got a one-page memo on the bypass and a 7-day re-review. The marketing team kept their campaign, conversion bounced back to 11% by hour 3, and you filed the long-term ticket: campaign-driven IP allow-listing should be a self-serve workflow, not a pager incident."
+    },
+    {
+      "id": "raise-global-limit",
+      "label": "Bump the rate-limiter threshold from 5 to 50 attempts/10 min for the next 24 hours.",
+      "rationaleHint": "Fast, but it weakens the rate-limiter for every auth attempt, not just marketing traffic. 6 hours from now, an attacker scanning VaultX login pages also gets 50 attempts in 10 min.",
+      "score": 35,
+      "feedback": "Wrong shape. You weakened a Tier-0 control globally to fix a local problem. The marketing conversion came back, but you also gave every credential-stuffing attempt on VaultX a 10x budget. The postmortem would call this out: rate-limiter threshold changes are *security* changes, not *ops* changes, and they need the CISO signoff, not a Slack thread. The 24-hour window is also arbitrary — what happens at hour 25?"
+    },
+    {
+      "id": "ask-marketing-to-pause",
+      "label": "Ask marketing to pause the campaign for 6 hours while you fix the rate-limiter properly.",
+      "rationaleHint": "Avoids any rate-limiter change. But it also forfeits the $84k campaign window and costs you the campaign team's trust.",
+      "score": 50,
+      "feedback": "Half-right. You preserved the rate-limiter, but the cost was disproportionate — $84k in marketing spend is a single day of a 100-person company's CAC. The campaign team is going to be angry. A senior would: deliver the bypass IP into production in < 30 minutes (with the audit log), unblock the campaign, and then schedule the long-term fix for the rate-limiter keying so the next retargeting campaign doesn't page anyone."
+    },
+    {
+      "id": "page-sec-eng",
+      "label": "Page the security engineering on-call and wait for them to acknowledge before changing anything.",
+      "rationaleHint": "Right authority (this is a security-adjacent change), wrong channel (the page goes unanswered for 12 minutes, the campaign is bleeding).",
+      "score": 30,
+      "feedback": "The right authority to consult is security eng — but you can't pause the campaign for 12 minutes waiting for a page to be answered. A VaultX senior would have: written the bypass patch in 5 minutes, sent the CISO a one-paragraph Slack DM with the diff and the audit-log plan, and *then* implemented it pending CISO response. You don't get to do less than that without authorization; you do get to do more than 'wait'."
+    }
+  ],
+  "voiceRules": [
+    "All rate-limiter changes are flagged as 'security-impacting' in the deploy log.",
+    "Bypass lists are time-bounded (max 7 days) and require a 7-day re-review ticket.",
+    "Slack updates to the CISO are one sentence: change, blast radius, audit trail."
+  ],
+  "relatedStandard": "vaultx-rate-limiter-policy"
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Bash(docker compose up *)",
+      "Bash(npx tsx *)",
+      "mcp__ruflo__terminal_create"
+    ]
+  }
+}

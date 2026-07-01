@@ -1,0 +1,38 @@
+[
+  {
+    "metricName": "On-Time Delivery Rate",
+    "definition": "Percentage of sprint tasks delivered by their due date within the sprint window. Measured at the sprint close.",
+    "mnemonicEquivalent": "Sprint velocity proxy at Razorpay — used in performance reviews to track reliability.",
+    "order": 1
+  },
+  {
+    "metricName": "First-Pass Approval Rate",
+    "definition": "Percentage of submissions that are approved on the first AI Tech Lead review without a 'NeedsChanges' verdict. Captures the quality of work being submitted, not the willingness to revise.",
+    "mnemonicEquivalent": "PR merge rate at CRED — 'ship it on the first try' is the standard.",
+    "order": 2
+  },
+  {
+    "metricName": "AI Review Score Average",
+    "definition": "Mean of all AI review scores (0-100) across the certificate period. Captures code quality, completeness, and adherence to Nexara standards.",
+    "mnemonicEquivalent": "Code review average at Razorpay — surfaced in performance reviews.",
+    "order": 3
+  },
+  {
+    "metricName": "Sprint Velocity",
+    "definition": "Average story points completed per sprint across the certificate period. Standard DORA-style throughput metric.",
+    "mnemonicEquivalent": "Velocity tracked on the engineering dashboard at Nexara and Razorpay.",
+    "order": 4
+  },
+  {
+    "metricName": "Total Submissions",
+    "definition": "Total number of submissions (PRs, designs, docs) produced and reviewed during the certificate period. Captures output volume.",
+    "mnemonicEquivalent": "PR count at Atlassian — used as a leading indicator of throughput.",
+    "order": 5
+  },
+  {
+    "metricName": "Crisis Response Score",
+    "definition": "Average score on resolved Crisis Mode incidents (production emergencies). null if no crises encountered. Captures incident response quality.",
+    "mnemonicEquivalent": "On-call incident review score at Google SRE — surfaces calm-under-pressure.",
+    "order": 6
+  }
+]

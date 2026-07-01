@@ -1,0 +1,23 @@
+{
+  "title": "Fix flaky test in payments-api CI pipeline",
+  "type": "Bug",
+  "priority": "P2",
+  "difficulty": 2,
+  "estimatedHours": 3,
+  "description": "The payments-api test suite has a flaky test — test_refund_idempotency. It passes locally 100% of the time and fails on CI ~30% of the time. We have 5+ Slack threads from the last sprint with people re-running CI to get a green build.\n\nContext: The test was added in PR #1203. It uses a real Redis instance (RedisContainer from testcontainers). The flake is the Redis container not being ready when the test starts. The fix is either: (a) wait for the Redis container to be ready before the test starts, or (b) add a retry-with-backoff helper. We chose (a) in the retro — there is already a helper at /tests/helpers/waitFor.ts.\n\nAcceptance criteria:\n- [ ] test_refund_idempotency passes 50/50 runs on CI (use the rerun-fail-on-flake workflow)\n- [ ] The fix uses the existing /tests/helpers/waitFor.ts helper\n- [ ] The test no longer depends on timing assumptions\n- [ ] No new dependencies added\n- [ ] No other test regressions\n\nOut of scope:\n- Refactoring the testcontainers setup (separate ticket)\n- Adding retry-with-backoff to the test runner (separate ticket)\n- Investigating other flaky tests (separate ticket, scheduled for Sprint 11)",
+  "acceptanceCriteria": [
+    "test_refund_idempotency passes 50/50 runs on CI",
+    "Uses /tests/helpers/waitFor.ts helper",
+    "No new dependencies",
+    "No other test regressions"
+  ],
+  "resources": [
+    "/tests/integration/refunds.test.ts (the test file)",
+    "/tests/helpers/waitFor.ts (the helper)",
+    "PR #1203 (the introducing PR)",
+    "/docs/runbooks/ci-flake.md (the CI flake runbook)"
+  ],
+  "trackSlug": "devops",
+  "levelName": "intern",
+  "background": "The payments-api test suite has a flaky test — test_refund_idempotency. It passes locally 100% of the time and fails on CI ~30% of the time. We have 5+ Slack threads from the last sprint with people re-running CI to get a green build.\n\nContext: The test was added in PR #1203. It uses a real Redis instance (RedisContainer from testcontainers). The flake is the Redis container not being ready when the test starts. The fix is either: (a) wait for the Redis container to be ready before the test starts, or (b) add a retry-with-backoff helper. We chose (a) in the retro — there is already a helper at /tests/helpers/waitFor.ts.\n\nAcceptance criteria:\n- [ ] test_refund_idempotency passes 50/50 runs on CI (use the rerun-fail-on-flake workflow)\n- [ ] The fix uses the existing /tests/helpers/waitFor.ts helper\n- [ ] The test no longer depends on timing assumptions\n- [ ] No new dependencies added\n- [ ] No other test regressions\n\nOut of scope:\n- Refactoring the testcontainers setup (separate ticket)\n- Adding retry-with-backoff to the test runner (separate ticket)\n- Investigating other flaky tests (separate ticket, scheduled for Sprint 11)"
+}

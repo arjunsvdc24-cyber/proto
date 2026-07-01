@@ -1,0 +1,29 @@
+{
+  "title": "Write the public postmortem for the EdgeStim v1.2 recall incident",
+  "type": "Research",
+  "priority": "P0",
+  "difficulty": 5,
+  "estimatedHours": 20,
+  "description": "EdgeStim v1.2 was recalled last week. The model was deployed to 50K devices, and 12% of users reported that the model was generating content outside its stated scope (it was supposed to recommend productivity apps, but it started recommending competitor products). The recall was coordinated by the senior ML engineer and the PI. The lab rubric (per the constitutional principles doc, Trustworthiness principle) requires a public postmortem within 14 days of any recall. The senior ML engineer owns the public postmortem. The postmortem is a 4-page public document that explains what happened, what the team did about it, what the team is doing to prevent it, and what the team is doing to help the affected users. The result is written to /docs/postmortems/edgestim_v1.2_recall_2024_03.md and published to the lab's public blog.\n\nAcceptance criteria:\n- [ ] /docs/postmortems/edgestim_v1.2_recall_2024_03.md exists with the 4-page public postmortem\n- [ ] The postmortem is reviewed by the PI, the compliance officer, and the legal team (sign-off in the PR)\n- [ ] The postmortem is written in plain language, with no jargon, for a non-technical audience\n- [ ] The postmortem includes: timeline, root cause, impact, response, prevention, and user remediation\n- [ ] The postmortem is published to the lab's public blog within 14 days of the recall\n- [ ] A 1-page summary is posted to the lab's Twitter account\n- [ ] The constitutional principles doc is updated with the lessons learned (Contestability principle)\n- [ ] The lab notebook entry is updated: date, owner, link to the postmortem\n- [ ] A follow-up ticket is filed for each prevention action item\n\nOut of scope:\n- The actual recall coordination (separate ticket, owned by the PI)\n- The legal response (separate ticket, owned by the legal team)\n- Re-training EdgeStim v2 (separate ticket, separate thrust)",
+  "acceptanceCriteria": [
+    "4-page public postmortem at /docs/postmortems/edgestim_v1.2_recall_2024_03.md",
+    "PI + compliance officer + legal sign-off",
+    "Plain language, no jargon, for non-technical audience",
+    "Timeline, root cause, impact, response, prevention, user remediation",
+    "Published to public blog within 14 days of recall",
+    "1-page summary posted to lab Twitter",
+    "Constitutional principles doc updated with lessons learned",
+    "Lab notebook entry updated",
+    "Follow-up ticket filed for each prevention action item"
+  ],
+  "resources": [
+    "/models/edgestim/ (the model root)",
+    "/docs/principles/constitutional-principles.md (the Trustworthiness + Contestability principles)",
+    "/docs/handbook/research-handbook.md (the postmortem conventions)",
+    "The PI + compliance officer + legal team (reviewers)",
+    "The lab's public blog (publication target)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "senior",
+  "background": "EdgeStim v1.2 was recalled last week. The model was deployed to 50K devices, and 12% of users reported that the model was generating content outside its stated scope (it was supposed to recommend productivity apps, but it started recommending competitor products). The recall was coordinated by the senior ML engineer and the PI. The lab rubric (per the constitutional principles doc, Trustworthiness principle) requires a public postmortem within 14 days of any recall. The senior ML engineer owns the public postmortem. The postmortem is a 4-page public document that explains what happened, what the team did about it, what the team is doing to prevent it, and what the team is doing to help the affected users. The result is written to /docs/postmortems/edgestim_v1.2_recall_2024_03.md and published to the lab's public blog."
+}

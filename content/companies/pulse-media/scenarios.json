@@ -1,0 +1,110 @@
+{
+  "companySlug": "pulse-media",
+  "personasByKind": {
+    "manager": "founder-pm-alex",
+    "tech_lead": "tech-lead-mira",
+    "interviewer": "founder-interview-priya",
+    "brand_lead": "brand-lead-jules"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "experiments": "__auto__",
+    "growth": "__auto__",
+    "random": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Welcome to Pulse Media, {{trackSlug}}-{{levelName}}. I'm Alex, founder + PM. Three things before you start: (1) read the Pulse Handbook (wiki link in #general) — ship in 14, kill in 30, the metric is the user, (2) clone the Linear workspace, the v1 ticket is the source of truth, (3) your first action item is in #tickets — small, falsifiable, with a kill date. The 14-day ship cadence is the contract. The 30-day kill date is the contract enforcer."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "brand_lead",
+          "bodyTemplate": "Hi studio — please welcome our new {{levelName}} {{trackSlug}}. They'll be picking up their first action item in #tickets shortly. The bar for the first action item: a falsifiable hypothesis, a North Star metric, a baseline, a cohort, a kill date. Don't ship a 'research note' — ship a v1."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at Pulse Media — ship in 14",
+          "bodyTemplate": "Welcome to the studio. Your first action item is queued in #tickets. Three reads before you start: (1) the Pulse Handbook, (2) the Product Team Operating Model, (3) the Experiment Protocol. The metric is the verb. The cohort is the noun. The hypothesis is the test. The kill date is the contract. — Alex"
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 1440,
+          "durationMinutes": 45,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Day 1 onboarding 1:1 with Alex (Founder + PM)\n\nBring: laptop, the Pulse Handbook open, your first action item in #tickets, your falsifiable-hypothesis draft."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 4320,
+          "durationMinutes": 45,
+          "eventKind": "training",
+          "bodyTemplate": "Falsifiable-hypothesis + experiment-protocol walkthrough with Mira (TL)\n\nBring: 3 sample v1 tickets, your hypothesis draft, your Mixpanel / Amplitude / Posthog event taxonomy."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.created",
+      "trackSlugs": ["frontend", "product-management", "ui-ux-design", "marketing"],
+      "levelNames": ["intern"],
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Heads up {{trackSlug}}-{{levelName}}: your first action item is up. Read it carefully — it has all four fields (action + owner + deadline + done looks like) plus a North Star metric, a baseline, a cohort, a kill date. The bar is small: a falsifiable hypothesis, a v1 shipped, the metric moved (or not). Don't ship a v2 without a v1. Don't ship a v1 without a hypothesis. Don't ship a hypothesis without a kill date. Ping me when you have a draft."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "PR opened by {{userId}}. I'll review within 4 hours. Pulse's review prefixes are literal: `nit:`, `question:`, `blocking:`, `kudos:`. A `blocking:` comment must be addressed before merge — usually a missing metric, missing baseline, missing cohort, or a Lighthouse score that doesn't pass the gate (LCP < 2.5s, CLS < 0.1, TTI < 3.8s). Use `kudos:` freely — direct praise is part of the studio voice."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Shipped! {{userId}} just shipped their first v1. The bar at Pulse is a falsifiable claim, not a feature. Small, metric-moved, kill-dated. The first shipped v1 is the hardest; the rest get easier. Studio: please pick this up in the next experiment cycle."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 60,
+          "durationMinutes": 45,
+          "eventKind": "standup",
+          "bodyTemplate": "Studio kickoff (Sprint Planning)\n\n45 min. Walkthrough of the v1 candidates (10 min), hypothesis sketch (10 min), studio discussion (10 min), action-item allocation (10 min), kill dates (5 min). No 'what did you do yesterday' — the kickoff is forward-looking, not backward-looking. The retrospective happens at kill date."
+        }
+      ]
+    }
+  ]
+}

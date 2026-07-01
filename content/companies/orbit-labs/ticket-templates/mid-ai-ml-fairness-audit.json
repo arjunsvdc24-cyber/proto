@@ -1,0 +1,29 @@
+{
+  "title": "Run a fairness audit on IssueCluster v2 across ticket language",
+  "type": "Research",
+  "priority": "P1",
+  "difficulty": 4,
+  "estimatedHours": 12,
+  "description": "IssueCluster v2 is the issue-clustering model used to route customer tickets to the right support team. The customer-feedback corpus is 94% English, 3% Spanish, 3% other. The PI has flagged the concern that IssueCluster v2 may have higher F1 on English tickets than on non-English tickets, which would create a fairness gap. The mid-level ML engineer owns the fairness audit. The audit is a per-language F1 breakdown on the held-out test set, with a 95% CI, and a comparison to the v2 overall F1. The result is written to /experiments/issuecluster/fairness/audit_v2.md and linked from the model card. If the gap is greater than 0.05, the audit also proposes a remediation plan (separate ticket).\n\nAcceptance criteria:\n- [ ] /experiments/issuecluster/fairness/audit_v2.md exists with per-language F1 + 95% CI\n- [ ] The held-out test set is stratified by language (English, Spanish, Other) so the per-language F1 is reliable\n- [ ] The English-vs-Spanish gap is reported with a paired bootstrap test\n- [ ] The English-vs-Other gap is reported with a paired bootstrap test\n- [ ] The lab rubric for fairness audits (in the Model Card Guide) is followed\n- [ ] The model card for IssueCluster v2 is updated with the fairness audit link\n- [ ] The compliance officer reviews the audit (sign-off in the PR)\n- [ ] The lab notebook entry is updated: date, owner, result, link\n- [ ] If the gap is > 0.05, a remediation ticket is filed and linked from the audit\n\nOut of scope:\n- Re-balancing the dataset (separate ticket)\n- Re-training IssueCluster v3 (separate ticket)\n- Auditing any other model (separate ticket)",
+  "acceptanceCriteria": [
+    "Per-language F1 + 95% CI on held-out test set",
+    "Held-out set stratified by language",
+    "English-vs-Spanish gap with paired bootstrap test",
+    "English-vs-Other gap with paired bootstrap test",
+    "Audit follows Model Card Guide fairness section",
+    "Model card updated with audit link",
+    "Compliance officer sign-off",
+    "Lab notebook entry updated",
+    "Remediation ticket filed if gap > 0.05"
+  ],
+  "resources": [
+    "/experiments/issuecluster/ (the model root)",
+    "/docs/handbook/model-card-guide.md (the fairness audit section)",
+    "/docs/principles/constitutional-principles.md (fairness principle)",
+    "The PI (flagged the concern)",
+    "The compliance officer (reviewer)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "mid",
+  "background": "IssueCluster v2 is the issue-clustering model used to route customer tickets to the right support team. The customer-feedback corpus is 94% English, 3% Spanish, 3% other. The PI has flagged the concern that IssueCluster v2 may have higher F1 on English tickets than on non-English tickets, which would create a fairness gap. The mid-level ML engineer owns the fairness audit. The audit is a per-language F1 breakdown on the held-out test set, with a 95% CI, and a comparison to the v2 overall F1. The result is written to /experiments/issuecluster/fairness/audit_v2.md and linked from the model card. If the gap is greater than 0.05, the audit also proposes a remediation plan (separate ticket)."
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Editorial Planning",
+    "frequency": "weekly",
+    "formatMarkdown": "# Editorial Planning\n\n**Cadence:** Weekly, every Monday at 10:00 GMT.\n\n**Attendees:** editor-in-chief, managing editor, section editors, fact-check lead, audience lead.\n\n**Format (90 min):**\n- 0-15 min: Pulitzer-grade pipeline review from the prior week (fact-check status, source attribution, corroboration count)\n- 15-30 min: editor-in-chief proposes the 7-day deadline for the next investigations, the Pulitzer-grade series, the 64-country angle\n- 30-45 min: managing editor commits to the long-form investigations, the short-form stories, the podcast episodes\n- 45-60 min: fact-check lead commits to the 4 fact-check stations, the source attribution, the corroboration count\n- 60-75 min: audience lead commits to the reader-funded acquisition, the newsletter distribution, the social channels\n- 75-90 min: reader-funded steward confirms the no-ad-money promise, the 64-country strategy, the warmth tone\n\n**Output:** Linear tickets with Pulitzer-grade series, 7-day deadline, 30-day correction window, fact-check status.\n",
+    "attendees": [
+      "editor-in-chief",
+      "managing-editor",
+      "fact-check",
+      "audience"
+    ]
+  },
+  {
+    "name": "Newsroom Standup",
+    "frequency": "daily",
+    "formatMarkdown": "# Newsroom Standup\n\n**Cadence:** Daily, 09:30 GMT, 15 min, async-first via Notion + Slack.\n\n**Attendees:** editor-in-chief, managing editor, journalists, fact-checkers, audience.\n\n**Format (15 min):**\n- 0-5 min: round-robin — what shipped yesterday, what is shipping today, what is blocked\n- 5-10 min: Pulitzer-grade PR review queue — who needs a fact-check approval, who needs a managing-editor approval, who needs a reader-funded steward sign-off\n- 10-15 min: fact-check + 30-day correction window + reader-funded metric review\n\n**Output:** Notion standup page with the daily summary, the PR queue, the fact-check + correction + reader-funded updates.\n",
+    "attendees": [
+      "editor-in-chief",
+      "managing-editor",
+      "journalists",
+      "fact-check",
+      "audience"
+    ]
+  },
+  {
+    "name": "Fact-Check Review",
+    "frequency": "weekly",
+    "formatMarkdown": "# Fact-Check Review\n\n**Cadence:** Weekly, every Wednesday at 14:00 GMT.\n\n**Attendees:** fact-check lead, managing editor, journalists.\n\n**Format (90 min):**\n- 0-15 min: review the 4 fact-check stations (source attribution, primary documentation, secondary corroboration, claim-by-claim review)\n- 15-45 min: review the Pulitzer-grade standard, the George Polk standard, the Peabody standard\n- 45-75 min: review the 30-day correction window, the 7-day retraction window, the 60-day follow-up window\n- 75-90 min: review the reader-funded metric, the Pulitzer-grade metric, the 64-country audience metric\n\n**Output:** fact-check review note, Pulitzer-grade standard update, 30-day correction window status, reader-funded metric.\n",
+    "attendees": [
+      "fact-check",
+      "managing-editor",
+      "journalists"
+    ]
+  },
+  {
+    "name": "Reader-Funded Story Review",
+    "frequency": "monthly",
+    "formatMarkdown": "# Reader-Funded Story Review\n\n**Cadence:** Monthly, first Friday of the month at 16:00 GMT.\n\n**Attendees:** audience lead, editor-in-chief, managing editor, fact-check lead.\n\n**Format (60 min):**\n- 0-10 min: reader-funded metrics from the prior month (subscriptions, churn, lifetime value, referrals, $16M annual)\n- 10-25 min: reader-funded story presentation — one investigation, one reader-funded win, one Pulitzer-grade lesson\n- 25-40 min: audience team presents the next reader-funded acquisition campaign, the next newsletter distribution\n- 40-55 min: fact-check team confirms the Pulitzer-grade standard, the 30-day correction window\n- 55-60 min: reader-funded steward confirms the no-ad-money promise, the 64-country strategy\n\n**Output:** reader-funded story published, blog post live, newsletter scheduled, reader-funded metric updated.\n",
+    "attendees": [
+      "audience",
+      "editor-in-chief",
+      "managing-editor",
+      "fact-check"
+    ]
+  },
+  {
+    "name": "Pulitzer-Grade Annual Review",
+    "frequency": "quarterly",
+    "formatMarkdown": "# Pulitzer-Grade Annual Review\n\n**Cadence:** Quarterly, first Monday of the quarter at 11:00 GMT.\n\n**Attendees:** editor-in-chief, managing editor, fact-check lead, audience lead, reader-funded steward.\n\n**Format (120 min):**\n- 0-20 min: review the Pulitzer-grade metrics from the prior quarter (Pulitzer nominations, George Polk nominations, Peabody nominations)\n- 20-50 min: review the fact-check metrics (source attribution, primary documentation, secondary corroboration, claim-by-claim)\n- 50-80 min: review the reader-funded metrics (subscriptions, churn, lifetime value, referrals, annual revenue)\n- 80-100 min: review the 64-country audience metrics (country breakdown, language breakdown, timezone breakdown, cultural context)\n- 100-120 min: plan the Pulitzer-grade series for the next quarter, the reader-funded campaign, the no-ad-money promise\n\n**Output:** Pulitzer-grade annual review published, fact-check metrics updated, reader-funded metrics updated, 64-country strategy updated.\n",
+    "attendees": [
+      "editor-in-chief",
+      "managing-editor",
+      "fact-check",
+      "audience",
+      "reader-funded"
+    ]
+  }
+]

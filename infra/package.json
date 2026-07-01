@@ -1,0 +1,20 @@
+{
+  "name": "infra",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "tsx scripts/seed.ts",
+    "seed:user": "tsx scripts/seed-test-user.ts",
+    "seed:vaultx": "tsx scripts/seed-vaultx.ts",
+    "smoke": "tsx scripts/smoke-migration.ts",
+    "keycloak:bootstrap-test-user": "tsx scripts/bootstrap-keycloak-test-user.ts",
+    "validate-content": "tsx scripts/validate-content.ts",
+    "e2e:dogfood": "tsx scripts/e2e-dogfood.ts"
+  },
+  "dependencies": {
+    "db": "workspace:*",
+    "prompts": "workspace:*",
+    "shared": "workspace:*"
+  }
+}

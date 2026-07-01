@@ -1,0 +1,92 @@
+{
+  "companySlug": "clearlens",
+  "exerciseTitle": "Pulitzer-Grade Story Translation Lab",
+  "intro": "The same story, said two ways. Read both, then write the story pitch in your own words. The whole point of this exercise: real Pulitzer-grade newsrooms write stories differently by editors-in-chief, fact-check leads, and audience leads. You need to read all three voices and produce one story that survives a fact-check pass and a 30-day correction window.",
+  "exercises": [
+    {
+      "id": "tx-1-investigation-pitch",
+      "voiceVersion": "Elena (founder + editor-in-chief) in #newsroom-standup: \"a source has come forward with a 6-month investigation on a private-equity rollup in the US healthcare market. the Pulitzer-thesis is 'private-equity rollups are driving rural hospital closures'. fact-check pass required, footnoted sources, citation graph. this is a P1, the 7-day deadline is Friday, the 30-day correction window starts at publish. owner: the reporting pod. tracker: the newsroom repo.\"",
+      "ticketVersion": {
+        "title": "Pulitzer-grade investigation: PE rollups & rural hospital closures (7-day deadline)",
+        "type": "Investigation",
+        "priority": "P1",
+        "description": "A source has come forward with a 6-month investigation on a private-equity rollup in the US healthcare market. The Pulitzer-thesis is 'private-equity rollups are driving rural hospital closures'. Fact-check pass required, footnoted sources, citation graph, 64-country readership impact. Publish in 7 days. The 30-day correction window starts at publish.\n\nThe fix is to: (1) write the long-form investigation (4,000-6,000 words), (2) build the citation graph (every fact linked to a primary source, every primary source verified), (3) fact-check pass with Ama (fact-check lead), (4) editor review with Elena, (5) publish in the 7-day deadline window.\n\nOut of scope: the podcast episode (separate ticket); the short-form summary (separate ticket); the newsletter tease (separate ticket).",
+        "outOfScope": "The podcast episode; the short-form summary; the newsletter tease."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "newsroom kickoff + fact-check pass + editor review + 7-day publish + 30-day correction window",
+        "risk": "high (Pulitzer-grade; fact-check pass; 30-day correction window)",
+        "postMerge": "publish → 30-day correction window → fact-check audit → Pulitzer-grade review"
+      }
+    },
+    {
+      "id": "tx-2-fact-check-pass",
+      "voiceVersion": "James (co-founder + TL) in newsroom-review: \"we need a fact-check pass on the 3 long-form investigations publishing this week. 4-fact-checker desk, every fact linked to a primary source, every primary source verified, citation graph complete. ship behind a fact-check gate, default blocking publish if any fact is unverified. PM has a follow-up ticket for the podcast fact-check — don't conflate them.\"",
+      "ticketVersion": {
+        "title": "Run fact-check pass on 3 long-form investigations publishing this week",
+        "type": "Control",
+        "priority": "P1",
+        "description": "Run a fact-check pass on the 3 long-form investigations publishing this week. 4-fact-checker desk, every fact linked to a primary source, every primary source verified, citation graph complete. Ship behind a fact-check gate (default: blocking publish if any fact is unverified).\n\nAcceptance: 3 fact-check reports, each naming: the Pulitzer-thesis, the fact-check rubric (every fact, every source, every citation), the unverified facts (if any), the correction candidates (if any), the next fact-check date. Reports attached to each originating story ticket at close.\n\nOut of scope: podcast fact-check (separate change); short-form summary fact-check (separate change); newsletter tease fact-check (separate change).",
+        "outOfScope": "Podcast fact-check; short-form summary fact-check; newsletter tease fact-check."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "fact-check pass + editor review + 7-day publish",
+        "risk": "high (fact-check gate; Pulitzer-grade)",
+        "postMerge": "publish → 30-day correction window → fact-check audit → Pulitzer-grade review"
+      }
+    },
+    {
+      "id": "tx-3-correction-window",
+      "voiceVersion": "Elena (founder + editor-in-chief) in 1:1: \"we have 4 stories past the 7-day deadline without a correction-window review. that's a reader-fund breach, not a nit. can you run the correction-window review against all 4 and produce the correction report? aim for what the reader needs to see at minute 5, what the reader needs to see at minute 50.\"",
+      "ticketVersion": {
+        "title": "Run correction-window review against 4 stories past 7-day deadline",
+        "type": "Control",
+        "priority": "P2",
+        "description": "Four stories (ticket references in /newsroom/stories/2026-*) are past the standard 7-day deadline without a recorded correction-window review. This is a reader-fund breach per the ClearLens Correction Policy §3.2. Goal: a correction-window report the reader can read end-to-end and verify the story still holds.\n\nAcceptance: correction report per story (4 reports), each naming: the Pulitzer-thesis, the fact-check status, the correction candidates, the citation graph, the reader impact, the next correction-window date. Reports attached to each originating story ticket at close. Reader-facing correction published if needed.",
+        "outOfScope": "Redesigning the correction-window framework; promoting any of the 4 stories to the Pulitzer shortlist (separate change); adding new stories (separate change)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (paired with Ama for fact-check walkthrough)",
+        "risk": "medium (reader-fund breach remediation; Pulitzer exposure)",
+        "postMerge": "reader-facing correction published → 30-day correction window reset → Pulitzer-grade review"
+      }
+    },
+    {
+      "id": "tx-4-pr-review-prompt",
+      "voiceVersion": "James (co-founder + TL) in story review on draft v3: \"nit: tighten the headline. question: which primary source is this fact-check thread citing? blocking: please add a citation graph for the unverified facts. correction: a reader has flagged a fact-check error in paragraph 7 — `correction:` blocking until corrected. otherwise the Pulitzer-thesis is sharp.\"",
+      "ticketVersion": {
+        "title": "Address story review feedback on draft v3 (citation graph + fact-check + correction)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on draft v3 before the editor sign-off. Four comment types were used: 1 nit, 1 question, 1 blocking, 1 correction. Resolving blocking + correction is required for publish; both are second-line-routed (fact-check lead approver required).\n\nGoal: demonstrate the newsroom's review-voice conventions in your own draft comments and follow-up replies. The Pulitzer is the standard. The fact-check is the contract enforcer. The 30-day correction window is the discipline.",
+        "outOfScope": "Refactoring unrelated paragraphs in the same draft; adding a 4th paragraph that addresses an unrelated nit; requesting editor sign-off without addressing the blocking + correction comments first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a story review, not a chat message)",
+        "ceremony": "story review cycle (asynchronous) + 2-line review chain (fact-check + editor) + 7-day publish",
+        "risk": "high (correction comment; second-line approver required)",
+        "postMerge": "draft v4 → fact-check pass → editor sign-off → 7-day publish → 30-day correction window"
+      }
+    },
+    {
+      "id": "tx-5-source-protection",
+      "voiceVersion": "Elena (founder + editor-in-chief) in #newsroom-announce: \"a source has been identified by a state actor. source-protection protocol is in effect. the 30-day correction window is suspended for the affected story. this is a reader-fund breach and a Pulitzer-grade failure. owner: each co-founder, due immediate. tracker: the source-protection index.\"",
+      "ticketVersion": {
+        "title": "Activate source-protection protocol: identified source, suspended correction window (P0)",
+        "type": "Control",
+        "priority": "P0",
+        "description": "A source has been identified by a state actor. The source-protection protocol is in effect per the ClearLens Source-Protection Policy §2.1. The 30-day correction window is suspended for the affected story. This is a P0 — reader-fund breach, Pulitzer-grade failure, and source-safety risk. Goal: activate the source-protection protocol, suspend the correction window, publish a source-protection notice (without revealing the source's identity), notify the ClearLens legal counsel.\n\nAcceptance: source-protection notice published, correction window suspended, legal counsel notified, 2-line review chain (fact-check + editor) sign-off, Pulitzer-grade review scheduled.",
+        "outOfScope": "Source redaction pipeline (separate change); legal counsel engagement (separate change); Pulitzer-grade review (separate change)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "P0 incident response (drop everything, no full newsroom kickoff) + 2-line review chain",
+        "risk": "critical (source-safety; reader-fund breach; Pulitzer-grade failure)",
+        "postMerge": "source-protection notice published → 30-day correction window suspended → legal counsel engaged → Pulitzer-grade review"
+      }
+    }
+  ]
+}

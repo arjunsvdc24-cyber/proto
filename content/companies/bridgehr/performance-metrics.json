@@ -1,0 +1,26 @@
+[
+  {
+    "metricName": "Customer Satisfaction (NPS)",
+    "definition": "Net Promoter Score from 800+ customers across 23 jurisdictions. Target: 60+ by 2026-Q4. Tracked monthly via Customer.io."
+  },
+  {
+    "metricName": "B-Corp Score",
+    "definition": "Annual B-Corp impact assessment score. Floor: 118.4. Ceiling: 130. 2026 target: 132. Tracked quarterly via B-Corp assessment."
+  },
+  {
+    "metricName": "GDPR Data Subject Access Request Response Time",
+    "definition": "Average response time to GDPR data subject access requests. Target: 30 days or less. Tracked per sprint via the GDPR audit trail."
+  },
+  {
+    "metricName": "WCAG 2.1 AA Compliance Coverage",
+    "definition": "Percentage of dashboards passing WCAG 2.1 AA audit. Target: 100%. Tracked per sprint via the WCAG audit."
+  },
+  {
+    "metricName": "23-Jurisdiction Rule Set Coverage",
+    "definition": "Number of jurisdictions fully covered in the rule set. Target: 23 by 2026-Q4. Tracked monthly via the policy dashboard."
+  },
+  {
+    "metricName": "Pay Equity Gap",
+    "definition": "Percentage pay gap across gender, ethnicity, and seniority. Target: <2% across all dimensions. Tracked quarterly via the pay-equity analytics."
+  }
+]

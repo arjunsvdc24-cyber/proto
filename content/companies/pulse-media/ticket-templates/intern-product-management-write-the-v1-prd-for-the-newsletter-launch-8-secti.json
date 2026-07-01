@@ -1,0 +1,37 @@
+{
+  "trackSlug": "product-management",
+  "levelName": "intern",
+  "title": "Write the v1 PRD for the newsletter launch (8 sections, 14-day ship)",
+  "type": "PRD",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 8,
+  "description": "The product team needs the v1 PRD for the new newsletter. The PRD has 8 sections: Problem, Hypothesis, Metric, Cohort, Scope, v1 Spec, Risks, Kill Date. The PRD is the work product. The PRD ships in 14 days. The PRD is killed in 30 days if the metric does not move.\n\nAcceptance criteria:\n- [ ] PRD is in `/products/newsletter/prds/launch-v1.md`\n- [ ] PRD has 8 sections: Problem, Hypothesis, Metric, Cohort, Scope, v1 Spec, Risks, Kill Date\n- [ ] Problem is 1 sentence, the user pain, the cohort, the funnel stage\n- [ ] Hypothesis is 1 sentence, the falsifiable claim, the metric, the lift, the CI\n- [ ] Metric is 1 sentence, the North Star, the activation rate, the retention curve, the LTV/CAC\n- [ ] Cohort is 1 sentence, the target user, the signup date range, the segmentation\n- [ ] Scope is 5-10 bullets, in-scope, out-of-scope, MECE-checked\n- [ ] v1 Spec is 5-10 bullets, the user flow, the data events, the A/B test variant, the kill criteria\n- [ ] Risks are 3-5 risks, each with mitigation and owner\n- [ ] Kill Date is the date the bet is sunset, with the kill criteria, the cohort, the metric\n- [ ] PRD is reviewed by the PM for the falsifiable hypothesis, the metric, the kill date\n- [ ] PRD is reviewed by the data team for the cohort size, the statistical power, the test duration\n- [ ] PRD is approved (LGTM) by the founder before the engineer starts the build\n- [ ] PRD is the source of truth for the v1 build, the v1 build follows the PRD\n\nOut of scope:\n- The email signup confirmation flow (separate ticket, separate workstream)\n- The paywall (separate ticket, separate workstream)\n- The blog (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "PRD is in /products/newsletter/prds/launch-v1.md",
+    "PRD has 8 sections: Problem, Hypothesis, Metric, Cohort, Scope, v1 Spec, Risks, Kill Date",
+    "Problem is 1 sentence, user pain, cohort, funnel stage",
+    "Hypothesis is 1 sentence, falsifiable claim, metric, lift, CI",
+    "Metric is 1 sentence, North Star, activation, retention, LTV/CAC",
+    "Cohort is 1 sentence, target user, signup date range, segmentation",
+    "Scope is 5-10 bullets, in-scope, out-of-scope, MECE",
+    "v1 Spec is 5-10 bullets, user flow, data events, A/B test, kill criteria",
+    "Risks are 3-5 risks with mitigation and owner",
+    "Kill Date is set with kill criteria, cohort, metric",
+    "PRD is reviewed by PM for hypothesis, metric, kill date",
+    "PRD is reviewed by data team for cohort size, power, duration",
+    "PRD is approved (LGTM) by founder before build",
+    "PRD is source of truth for v1 build"
+  ],
+  "resources": [
+    "/products/newsletter/prds/ (the PRDs directory)",
+    "The Pulse PRD template: /handbook/templates/prd.md",
+    "The falsifiable hypothesis template: /handbook/templates/hypothesis.md",
+    "The cohort definition template: /handbook/templates/cohort.md",
+    "The kill date policy: /handbook/kill-date-policy.md",
+    "The PM (product lead, approving the PRD)",
+    "The data team (cohort and power review)",
+    "The founder (final approver)"
+  ],
+  "background": "The product team needs the v1 PRD for the new newsletter. The PRD has 8 sections: Problem, Hypothesis, Metric, Cohort, Scope, v1 Spec, Risks, Kill Date. The PRD ships in 14 days. The PRD is killed in 30 days if the metric does not move."
+}

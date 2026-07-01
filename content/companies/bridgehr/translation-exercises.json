@@ -1,0 +1,92 @@
+{
+  "companySlug": "bridgehr",
+  "exerciseTitle": "Policy + Warmth Translation Lab",
+  "intro": "The same HR/people-ops change, said two ways. Read both, then write the 21-day-release ticket in your own words. The whole point of this exercise: real people-first HR platforms write changes differently by founders, tech leads, and policy leads. You need to read all three voices and produce one ticket that survives a B-Corp steward sign-off.",
+  "exercises": [
+    {
+      "id": "tx-1-gdpr-pii-amend",
+      "voiceVersion": "Sanne (co-founder) in #people-standup: \"an employee has filed a GDPR Article 17 right-to-erasure on a closed account. the PII amendment is blocking the employee's record retention. this is a P1, regulator-impacting if we miss the 30-day window. someone pick this up, ship before the next 21-day release, attach evidence to the change ticket — GDPR Article 17 must be cited, and the audit log line for the PII deletion must be in the ticket at close.\"",
+      "ticketVersion": {
+        "title": "Process GDPR Article 17 right-to-erasure for closed employee account (PII amendment)",
+        "type": "Control",
+        "priority": "P1",
+        "description": "A former employee has filed a GDPR Article 17 right-to-erasure request for a closed employee account. The PII amendment is blocking the employee's record retention, which is required for 7 years per Dutch law (Burgerlijk Wetboek 7:454) for payroll records. The 30-day GDPR window closes on the date noted in /compliance/tickets/2026-GDPR-044. The employee has been notified; the request is verified.\n\nThe fix is to: (1) execute the PII deletion against the closed employee record per GDPR Article 17, except for the payroll records that fall under the 7-year legal-basis exemption, (2) write an audit log line to /var/log/bridgehr/audit.log citing the request ID, the employee hash, the deletion timestamp, and the GDPR Article reference, (3) trigger record retention re-validation, (4) attach the deletion evidence (anonymised log line, control-test output) to this change ticket at close, (5) trigger the 3-approver sign-off chain before merge.\n\nOut of scope: refactoring the PII deletion storage; cross-jurisdiction PII replication changes (separate change, separate sign-off chain); 23-jurisdiction rule-set refresh (separate change).",
+        "outOfScope": "Refactoring PII deletion storage; cross-jurisdiction PII replication; 23-jurisdiction rule-set refresh."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "3-approver sign-off chain (engineering + compliance + risk) + 21-day release",
+        "risk": "high (regulator-impacting; P1; audit log evidence required at close)",
+        "postMerge": "21-day release → 14-day shadow mode → control test by Compliance → quarterly control re-test"
+      }
+    },
+    {
+      "id": "tx-2-wcag-aa-dashboard",
+      "voiceVersion": "Mark (co-founder + TL) in design-review: \"we need a WCAG 2.1 AA compliance audit on the people-analytics dashboard. sections: keyboard navigation, screen-reader ARIA, color contrast 4.5:1, focus indicators, alt-text on all charts. ship behind a feature flag, default off in production for 14 days shadow mode. PM has a follow-up ticket for the DEI analytics story — don't conflate them.\"",
+      "ticketVersion": {
+        "title": "Run WCAG 2.1 AA compliance audit on people-analytics dashboard (keyboard + screen-reader + contrast)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Run a WCAG 2.1 AA compliance audit on the people-analytics dashboard. Sections: keyboard navigation (all interactive elements reachable via Tab), screen-reader ARIA (all charts have alt-text + ARIA labels), color contrast 4.5:1 for normal text and 3:1 for large text, visible focus indicators, alt-text on all charts. Ship behind a feature flag (wcag_aa_audit_v1, default false in production).\n\nShadow mode for 14 days: run the audit fixes in production with no user impact, only metrics. Compare daily against the incumbent. Promote to on after 14 days if the axe-core + pa11y CI checks pass.\n\nOut of scope: re-architecting the people-analytics dashboard; DEI analytics (separate change); 23-jurisdiction accessibility rule-set (separate change).",
+        "outOfScope": "Re-architecting the people-analytics dashboard; DEI analytics; 23-jurisdiction accessibility rule-set."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "design review + 3-approver sign-off + 21-day release + 14-day shadow mode",
+        "risk": "medium (touching accessibility; WCAG gate)",
+        "postMerge": "shadow mode 14 days → 3-approver sign-off → 21-day release → axe-core + pa11y CI green"
+      }
+    },
+    {
+      "id": "tx-3-jurisdiction-rule-set",
+      "voiceVersion": "Sanne (co-founder) in 1:1: \"we have 4 jurisdiction rule-sets sitting at the 21-day mark without a steward sign-off. that's a collective failure. can you run the steward review against all 4 and produce the steward report? aim for what the B-Corp auditor needs to see, not what you wished you'd recorded in hindsight.\"",
+      "ticketVersion": {
+        "title": "Run B-Corp steward review against 4 jurisdiction rule-sets past 21-day mark",
+        "type": "Control",
+        "priority": "P2",
+        "description": "Four jurisdiction rule-sets (ticket references in /compliance/jurisdiction/2026-*) are past the standard 21-day release mark without a recorded steward sign-off. This is a collective failure per the B-Corp steward policy (BridgeHR B-Corp Steward Policy §3.2). Goal: a steward report the B-Corp auditor can read end-to-end and verify the policy still holds.\n\nAcceptance: steward report per rule-set (4 reports), each naming: the GDPR Article reference, the WCAG 2.1 AA success criteria, the 23-jurisdiction rule-set check, the warmth review, the B-Corp impact assessment, the next steward review date. Reports attached to each originating ticket at close. B-Corp auditor walkthrough scheduled.",
+        "outOfScope": "Redesigning the jurisdiction rule-set framework; promoting any of the 4 rule-sets to the 23-jurisdiction standard (separate change); adding new jurisdiction rule-sets (separate change)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (paired with Mei for steward walkthrough)",
+        "risk": "medium (collective failure remediation; B-Corp exposure)",
+        "postMerge": "B-Corp auditor walkthrough → schedule next quarterly steward review → close the originating tickets"
+      }
+    },
+    {
+      "id": "tx-4-pr-review-prompt",
+      "voiceVersion": "Mark (co-founder + TL) in PR review on #1841: \"nit: rename this var. question: is the audit log line GDPR Article 17-compliant? blocking: please add a WCAG 2.1 AA audit for the new chart. control: the warmth review is missing — `control:` blocking until reviewed. otherwise LGTM.\"",
+      "ticketVersion": {
+        "title": "Address PR review feedback on #1841 (WCAG + GDPR audit log + warmth review)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on PR #1841 before re-requesting review. Four comment types were used: 1 nit, 1 question, 1 blocking, 1 control. Resolving blocking + control is required for merge; both are second-line-routed (policy lead approver required).\n\nGoal: demonstrate the collective's review-voice conventions in your own commit messages and follow-up review replies. The audit log line must cite the GDPR Article reference and the WCAG 2.1 AA success criteria, and the warmth review must be attached.",
+        "outOfScope": "Refactoring unrelated code in the same PR; adding a 4th commit that addresses an unrelated nit; requesting a re-review without addressing the blocking + control comments first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a code review, not a chat message)",
+        "ceremony": "PR review cycle (asynchronous) + 3-approver sign-off chain + 21-day release",
+        "risk": "high (control comment; second-line approver required)",
+        "postMerge": "PR merge → 21-day release → 3-approver sign-off → warmth review attached"
+      }
+    },
+    {
+      "id": "tx-5-payroll-evidence-prune",
+      "voiceVersion": "Sanne (co-founder) in #collective-announce: \"Dutch payroll law (Burgerlijk Wetboek 7:454) says we retain payroll evidence for 7 years online and 2 years archived. we have 9 years of evidence on the online store. this is debt and a collective failure. prune the 7-9 year window to cold storage, owner: each co-founder, due end of sprint. tracker: the evidence dashboard.\"",
+      "ticketVersion": {
+        "title": "Prune payroll evidence 7-9 year window to cold storage (Burgerlijk Wetboek 7:454)",
+        "type": "Control",
+        "priority": "P2",
+        "description": "Dutch payroll law (Burgerlijk Wetboek 7:454) mandates 7 years online + 2 years archived payroll evidence. The online evidence store currently holds 9 years of data — this is debt and a collective failure (over-retention increases PII exposure; under-retention violates Dutch law). Goal: prune the 7-9 year window to the cold-storage archive (AWS S3 Glacier, eu-west-1 for EU employee data, with no cross-region replication of employee PII).\n\nAcceptance: evidence dashboard shows 7 years online, 9+ years archived, prune script idempotent + reversible for 30 days (can be re-hydrated from cold storage), audit log line written for the prune operation citing Burgerlijk Wetboek 7:454 and the GDPR Article reference, 3-approver sign-off (engineering + compliance + risk), warmth review attached.",
+        "outOfScope": "Pruning beyond 9 years (separate change); redesigning the evidence storage tier (separate change); adding new audit log sources (separate change)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "3-approver sign-off chain + 21-day release + warmth review",
+        "risk": "medium (touching payroll evidence; cold storage migration)",
+        "postMerge": "21-day release → 14-day shadow mode → 3-approver sign-off → evidence dashboard verification → control test by Compliance"
+      }
+    }
+  ]
+}

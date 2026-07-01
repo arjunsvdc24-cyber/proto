@@ -1,0 +1,11 @@
+-- 2026-06-20: Add 'partner' to PersonaKind enum.
+--
+-- Needed for BridgeHR + Meridian "external partner" personas (e.g. an
+-- agency liaison or a customer stakeholder) that don't fit the
+-- colleague/peer/manager taxonomy. Discovered in W8-final bring-up when
+-- `pnpm db:seed` failed with Postgres 22P02 (invalid enum value
+-- "partner"). The sibling 20260620_brand_lead_persona_kind migration
+-- ran fine, but this one was never actually written to disk.
+--
+-- Safe to re-run: ADD VALUE IF NOT EXISTS is idempotent in Postgres.
+ALTER TYPE "PersonaKind" ADD VALUE IF NOT EXISTS 'partner';

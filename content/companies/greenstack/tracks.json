@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "full-stack",
+    "name": "Full Stack Engineering",
+    "description": "Full Stack at GreenStack: build the open-source carbon-accounting engine, the supply-chain emissions MRV API, the climate-finance underwriting dashboard, and the public-sector emissions disclosure portal. Stack: TypeScript, React, Next.js, FastAPI, Python, Polars, DuckDB, Postgres, TimescaleDB, Vercel, Fly.io, Cloudflare.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the GreenStack stack: Full Stack at GreenStack",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "data-science",
+    "name": "Data Science & Climate Analytics",
+    "description": "Data Science at GreenStack: build the IPCC AR6-aligned scenario analysis engine, the TCFD-aligned climate-risk model, the SBTi-aligned target-validation engine, the GHG Protocol-aligned scope 1/2/3 emissions calculation pipeline, the EU CBAM-aligned carbon-border cost calculator, and the supply-chain MRV data product. Stack: Python, Polars, Pandas, xarray, NetCDF, Zarr, DVC, MLflow, Prefect, dbt, Superset, Jupyter.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the GreenStack stack: Data Science at GreenStack",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "devops",
+    "name": "DevOps & Platform Engineering",
+    "description": "DevOps at GreenStack: build the open-source CI/CD, the multi-cloud (AWS, GCP, Cloudflare, Fly.io) infrastructure, the data pipeline orchestration (Prefect, Airflow, dbt), the observability stack (Grafana, Prometheus, OpenTelemetry), the cost optimisation for the open-source community, and the disaster-recovery for the EU Commission. Stack: Kubernetes, Terraform, Ansible, ArgoCD, GitHub Actions, Cloudflare, Vercel, Fly.io, AWS, GCP.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the GreenStack stack: DevOps at GreenStack",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "content",
+    "name": "Technical Writing & Climate Comms",
+    "description": "Content at GreenStack: write the open-source docs (the carbon-accounting engine, the MRV API, the climate-finance underwriting API, the SBTi target validation), the science blog (IPCC AR6, TCFD, SBTi, GHG Protocol, EU CSRD, EU CBAM), the policy briefs (UN SDG, EU Green Deal, Paris Agreement, NDCs), the public-sector playbooks, and the open-source contributor onboarding. Stack: GitBook, Notion, Markdown, Mermaid, LaTeX, Pandoc, MkDocs, Docusaurus, AsciiDoc.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the GreenStack stack: Content at GreenStack",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  }
+]

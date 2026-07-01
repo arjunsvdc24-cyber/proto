@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-[#f4f1ea] text-ink-900 antialiased;
+    font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+  /* Hairline rule used as the only separator (no shadows). */
+  hr {
+    @apply border-ink-200;
+  }
+  /* Native focus ring, monochrome. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ink-900 ring-offset-2 ring-offset-[#f4f1ea];
+  }
+}
+
+@layer components {
+  /* Button — mono, tighter radius, no-rounded-lg. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-mono font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none;
+  }
+  /* Primary: black on white. Inverts on hover for tactile feel. */
+  .btn-primary {
+    @apply btn bg-ink-900 text-white hover:bg-ink-700;
+  }
+  /* Secondary: white with hairline border. */
+  .btn-secondary {
+    @apply btn bg-white border border-ink-300 text-ink-900 hover:bg-ink-100;
+  }
+  /* Ghost: text-only. */
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+  /* Destructive: same shape, but with a label, not a hue. */
+  .btn-danger {
+    @apply btn border border-ink-900 bg-white text-ink-900 hover:bg-ink-900 hover:text-white;
+  }
+
+  /* Card — rounded-sm (not lg), no shadow, stronger border for paper bg contrast. */
+  .card {
+    @apply rounded-sm border border-ink-300 bg-white p-6;
+  }
+  .card-sunken {
+    @apply rounded-sm border border-ink-300 bg-[#eaddcf] p-6;
+  }
+  /* Inverted surface (used for hero, dashboard header, cert cover). */
+  .surface-inverse {
+    @apply bg-ink-900 text-white;
+  }
+
+  /* Pill — a small label. Tighter radius for terminal feel. */
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-sm border border-ink-200 bg-white px-2.5 py-0.5 text-xs font-mono font-medium text-ink-700;
+  }
+  .pill-inverse {
+    @apply inline-flex items-center gap-1 rounded-sm border border-ink-700 bg-ink-900 px-2.5 py-0.5 text-xs font-mono font-medium text-white;
+  }
+
+  /* Hairline divider. */
+  .hairline {
+    @apply h-px w-full bg-ink-200;
+  }
+
+  /* Monospace inline — already default, but explicit for emphasis. */
+  .mono {
+    @apply font-mono text-[0.9em] text-ink-800;
+  }
+
+  /* Status label: text + icon, no color. */
+  .status-ok    { @apply pill border-ink-900 text-ink-900; }
+  .status-warn  { @apply pill border-ink-700 text-ink-700; }
+  .status-error { @apply pill border-ink-900 bg-ink-900 text-white; }
+  .status-idle  { @apply pill border-ink-300 text-ink-500; }
+
+  /* === New terminal-native classes === */
+
+  /* Command-label — $ ls /companies style section headers. */
+  .cmd-label {
+    @apply font-mono text-xs text-ink-500 tracking-wider uppercase;
+  }
+
+  /* Prompt input — $ prefix with border-left and mono font. */
+  .prompt-input {
+    @apply font-mono text-sm bg-white border-l-2 border-ink-900 px-3 py-2 rounded-r-sm focus:outline-none;
+  }
+  .prompt-input::placeholder {
+    @apply text-ink-400;
+  }
+
+  /* Keycap button — ↵ Enter style. */
+  .keycap {
+    @apply inline-flex items-center justify-center rounded-sm border border-ink-300 bg-white px-2 py-0.5 text-xs font-mono text-ink-900 hover:bg-ink-50 hover:border-ink-400 transition-colors;
+  }
+  .keycap-active {
+    @apply keycap bg-ink-900 text-white border-ink-900 hover:bg-ink-800;
+  }
+
+  /* Unicode dot status badges — ◐ ○ ● — no color. */
+  .dot-ok {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-2 py-0.5 text-xs font-mono text-ink-700;
+  }
+  .dot-warn {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-2 py-0.5 text-xs font-mono text-ink-700;
+  }
+  .dot-error {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-2 py-0.5 text-xs font-mono text-ink-700;
+  }
+  .dot-idle {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-ink-200 bg-white px-2 py-0.5 text-xs font-mono text-ink-500;
+  }
+
+  /* Accent serif italic — for 'Job' in hero, '404', etc. */
+  .accent-serif {
+    @apply font-serif italic text-ink-900;
+  }
+
+  /* Wordmark — logo font (mono 800). */
+  .wordmark {
+    @apply font-logo font-extrabold tracking-tight text-ink-900;
+  }
+
+  /* Status-line — ● status text inline. */
+  .status-line {
+    @apply inline-flex items-center gap-2 text-sm font-mono text-ink-700;
+  }
+
+  /* === VS Code chrome classes === */
+
+  /* Outer VS Code window frame. */
+  .vscode-window {
+    @apply flex flex-col rounded-sm border border-ink-300 bg-white overflow-hidden;
+  }
+
+  /* Title bar — traffic lights + filename. */
+  .vscode-titlebar {
+    @apply flex items-center justify-between px-3 py-1.5 bg-ink-900 text-white text-xs font-mono;
+  }
+
+  /* Activity bar — left rail, icons only, 48px wide. */
+  .vscode-activitybar {
+    @apply w-[48px] bg-ink-900 flex flex-col items-start py-2 gap-4;
+  }
+  .vscode-activitybar-item {
+    @apply w-[48px] h-10 flex items-center justify-center text-ink-400 hover:text-white hover:bg-ink-800 cursor-pointer transition-colors;
+  }
+  .vscode-activitybar-item.active {
+    @apply text-white border-l-2 border-white bg-ink-800;
+  }
+
+  /* Sidebar — file tree, 200px wide. */
+  .vscode-sidebar {
+    @apply w-[200px] bg-ink-50 border-r border-ink-200 overflow-y-auto flex-shrink-0;
+  }
+  .vscode-sidebar-section {
+    @apply px-3 py-1 text-xs font-mono text-ink-500 uppercase tracking-wider;
+  }
+  .vscode-sidebar-item {
+    @apply flex items-center gap-2 px-3 py-1 text-sm font-mono text-ink-700 hover:bg-ink-200 cursor-pointer transition-colors;
+  }
+  .vscode-sidebar-item.active {
+    @apply bg-ink-200 text-ink-900;
+  }
+
+  /* Tab strip. */
+  .vscode-tabs {
+    @apply flex items-center gap-1 px-2 py-1 bg-white border-b border-ink-200;
+  }
+  .vscode-tab {
+    @apply px-3 py-1 text-xs font-mono text-ink-600 border-b-2 border-transparent hover:border-ink-300 cursor-pointer;
+  }
+  .vscode-tab.active {
+    @apply text-ink-900 border-ink-900;
+  }
+
+  /* Editor area — main content. */
+  .vscode-editor {
+    @apply flex-1 overflow-y-auto p-4;
+  }
+
+  /* Integrated terminal — bottom panel. */
+  .vscode-terminal {
+    @apply bg-ink-900 text-white text-xs font-mono px-3 py-2 border-t border-ink-700;
+  }
+
+  /* Generic terminal window (smaller than VS Code chrome). */
+  .terminal-window {
+    @apply rounded-sm border border-ink-300 bg-white overflow-hidden;
+  }
+  .terminal-header {
+    @apply flex items-center justify-between px-3 py-1.5 bg-ink-100 border-b border-ink-200 text-xs font-mono text-ink-600;
+  }
+  .terminal-body {
+    @apply p-4 text-sm font-mono text-ink-900;
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Phase 6A — Portfolio print styles.
+ *
+ * The Portfolio page exposes a "save as PDF" button that triggers
+ * `window.print()`. These rules hide chrome that is useless on
+ * paper (refresh, terminal headers) and bump spacing so the
+ * printed PDF is recruiter-readable: A4-friendly page breaks,
+ * black-on-white, no shadows, no rounded corners.
+ *
+ * We avoid print-color-adjust because some recruiters print in
+ * grayscale; we want the page to still scan cleanly.
+ * ----------------------------------------------------------------*/
+@media print {
+  /* Force background to white — printers often render tan as gray */
+  body { background: #ffffff !important; }
+
+  /* Hide nav, refresh, print buttons themselves */
+  header, nav, [data-testid="portfolio-print"],
+  button[aria-label="Refresh portfolio"] { display: none !important; }
+
+  /* Cards become flat blocks, no rounded corners */
+  .terminal-window {
+    border: 1px solid #444 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .terminal-header {
+    background: #f4f1ea !important;
+    color: #1f2937 !important;
+    border-bottom: 1px solid #444 !important;
+  }
+
+  /* Page breaks between groups so a recruiter can flip cleanly */
+  section, article { page-break-inside: avoid; }
+  h2, h3 { page-break-after: avoid; }
+
+  /* Reset link colors so URLs are readable when underlined */
+  a { color: #111827 !important; text-decoration: underline; }
+}

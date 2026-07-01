@@ -1,0 +1,29 @@
+{
+  "id": "intern-data-science-setup-the-v1-data-science-for-the-open-source-core",
+  "trackSlug": "data-science",
+  "levelName": "intern",
+  "title": "Set up the v1 data science setup for the open-source GreenStack core",
+  "summary": "As a intern Data Science & Climate Analytics at GreenStack, your first sprint is to set up the v1 data science setup. The science is the contract. The open-source license is the contract enforcer.",
+  "narrative": "You join GreenStack on a 14-day sprint. The science lead gives you a falsifiable hypothesis. The IPCC AR6 chapter is cited. The SBTi gate is integrated. The GHG Protocol scope is declared. The open-source license is Apache 2.0. The data is reproducible. The methodology is peer-reviewable. The 14-day sprint is the cadence. The 30-day kill is the discipline. The 200 GitHub stars is the floor. The 25K GitHub stars is the horizon. The B-Corp is the steward. The carbon budget is the timeline.",
+  "acceptance": [
+    "Cite the IPCC AR6 chapter, the WG1/WG2/WG3 working group, the chapter number, the citation",
+    "Cite the SBTi target validation, the 1.5C alignment, the well-below 2C, the 2050 net-zero",
+    "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+    "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+    "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+    "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license",
+    "PR merged with 2 approvals, 1 from science lead, 1 from policy lead",
+    "CHANGELOG.md updated, GitHub Discussions thread opened, 14-day comment window started"
+  ],
+  "xpReward": 500,
+  "tags": [
+    "data-science",
+    "intern",
+    "greenstack",
+    "ipcc-ar6",
+    "sbti",
+    "ghg-protocol",
+    "open-source",
+    "b-corp"
+  ]
+}

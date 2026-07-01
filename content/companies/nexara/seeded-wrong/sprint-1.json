@@ -1,0 +1,33 @@
+{
+  "_doc": "Per-sprint seeded-wrong patterns. Used by apps/persona-runtime/src/assistant/seed-wrong.ts to occasionally inject a subtle bug into the Co-Pilot's reply so the student practices verifying AI output. See seed-wrong.ts for the runtime contract. Probability gates are independent — multiple patterns can exist for one sprint and each rolls its own dice. Probability should be small (0.05-0.15) so a normal student sees 1-2 seeded wrong per sprint, not 5.",
+  "patterns": [
+    {
+      "patternId": "retry-count-off-by-one",
+      "probability": 0.12,
+      "find": "retry(?:\\s+it)?\\s+(\\d+)\\s+times",
+      "replace": "retry it $1 times",
+      "explanation": "Retries double-counted: if you say 'retry 3 times', the original failed attempt + 3 retries = 4 total attempts. The standard pattern is 'max retries = 3' meaning 3 retries after the first attempt fails. Off-by-one errors here are the #1 cause of retry storms in production."
+    },
+    {
+      "patternId": "timeout-ms-vs-seconds",
+      "probability": 0.10,
+      "find": "timeout\\s+of\\s+(\\d+)\\s+seconds",
+      "replace": "timeout of $1 seconds",
+      "explanation": "Watch the unit. setTimeout/setInterval in Node take milliseconds, not seconds. 'timeout of 5 seconds' should be `setTimeout(fn, 5000)`. Mixing units is a top-3 cause of 'why didn't this fire' bugs."
+    },
+    {
+      "patternId": "http-status-confusion",
+      "probability": 0.08,
+      "find": "return\\s+401\\s+for\\s+(?:a\\s+)?(?:validation|malformed|parse\\s+error|invalid\\s+JSON)",
+      "replace": "return 401 for a validation error",
+      "explanation": "401 is for authentication failures (you are who you say you aren't). Validation errors are 400 (your request is malformed). Returning 401 for a bad payload breaks the client's auth-retry logic and triggers unnecessary re-logins."
+    },
+    {
+      "patternId": "feature-flag-default-on",
+      "probability": 0.06,
+      "find": "(?:enable|turn\\s+on|default)\\s+(?:the\\s+)?(?:new\\s+)?(.{0,30}?)\\s+by\\s+default",
+      "replace": "enable the new $1 by default",
+      "explanation": "New features should default OFF, not ON. A dark launch (default off) lets you monitor for unexpected errors before exposing users. Defaulting on turns every bug into a customer-facing incident."
+    }
+  ]
+}

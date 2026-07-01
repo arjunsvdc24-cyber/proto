@@ -1,0 +1,35 @@
+{
+  "trackSlug": "frontend",
+  "levelName": "junior",
+  "title": "Ship the v2 A/B test variant (headline + CTA, 14-day test, kill date)",
+  "type": "Feature",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 12,
+  "description": "The product team is running the v2 A/B test on the newsletter landing page. The test is a 14-day test of the headline + CTA combination, with a 50/50 split, a sample size of 12K, a statistical power of 80%, a minimum detectable effect of 8%, a 95% CI, and a kill date. The test is the input to the v3 ship decision.\n\nAcceptance criteria:\n- [ ] A/B test is in `/products/newsletter/experiments/v2-headline-cta.md`\n- [ ] A/B test is a 50/50 split, with the control (v1 headline + CTA) and the treatment (v2 headline + CTA)\n- [ ] A/B test runs for 14 days (capture weekly seasonality)\n- [ ] A/B test has a sample size of 12K (calculated for 8% MDE at 80% power)\n- [ ] A/B test has a 95% CI on the lift, with the p-value, the cohort size, the test duration\n- [ ] A/B test has a single primary metric (signup conversion) and 2 guardrail metrics (LTV/CAC, bounce rate)\n- [ ] A/B test has a kill date (2026-08-05) and a kill criteria (signup conversion < 35% OR LTV/CAC < 2x)\n- [ ] A/B test is reviewed by the PM for the falsifiable hypothesis, the metric, the kill date\n- [ ] A/B test is reviewed by the data team for the cohort size, the statistical power, the test duration\n- [ ] A/B test is reviewed by the tech lead for the data events, the A/B test mechanics\n- [ ] A/B test is approved (LGTM) by the founder before the test starts\n- [ ] A/B test result is published at the kill date, with the lift, the CI, the p-value, the decision\n\nOut of scope:\n- The v1 landing page (separate ticket, shipped)\n- The v3 variant (separate ticket, post-kill-decision)\n- The paywall test (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "A/B test is in /products/newsletter/experiments/v2-headline-cta.md",
+    "A/B test is 50/50 split (control vs treatment)",
+    "A/B test runs for 14 days",
+    "A/B test has sample size 12K (8% MDE at 80% power)",
+    "A/B test has 95% CI on the lift",
+    "A/B test has single primary metric + 2 guardrail metrics",
+    "A/B test has kill date and kill criteria",
+    "A/B test is reviewed by PM for hypothesis, metric, kill date",
+    "A/B test is reviewed by data team for cohort size, power, duration",
+    "A/B test is reviewed by tech lead for data events, A/B test mechanics",
+    "A/B test is approved (LGTM) by founder before test starts",
+    "A/B test result is published at kill date with lift, CI, p-value, decision"
+  ],
+  "resources": [
+    "/products/newsletter/experiments/ (the experiments directory)",
+    "The A/B test template: /handbook/templates/ab-test.md",
+    "The statistical power calculator: /handbook/statistical-power.md",
+    "The kill date policy: /handbook/kill-date-policy.md",
+    "The PM (product lead, approving the test)",
+    "The data team (cohort and power review)",
+    "The tech lead (data events and A/B test mechanics review)",
+    "The founder (final approver)"
+  ],
+  "background": "The product team is running the v2 A/B test on the newsletter landing page. The test is a 14-day test of the headline + CTA combination, with a 50/50 split, a sample size of 12K, a statistical power of 80%, a minimum detectable effect of 8%, a 95% CI, and a kill date. The test is the input to the v3 ship decision."
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "data-science",
+    "name": "Data Science & Analytics",
+    "description": "Build the analytical bridge from data to decision. You will own the end-to-end analytics workstream: data extraction, data quality, exploratory analysis, statistical modelling, machine learning where appropriate, and the executive-ready slide that ships to the steerco. The output is a defensible recommendation, not a model. The model is the means. The recommendation is the end.",
+    "responsibilities": [
+      "Build the data pipeline from the client's source systems to the case team's analytical sandbox (typically Snowflake + dbt + Python)",
+      "Own the data quality workstream: missingness, outliers, schema drift, lineage, PII handling, retention policy",
+      "Run the exploratory analysis: univariate, bivariate, multivariate. Find the 3-5 findings that matter. Kill the 30 that don't.",
+      "Build the statistical model (regression, clustering, classification, time-series, causal inference) appropriate to the question",
+      "Validate the model: held-out test set, sensitivity analysis, out-of-distribution check, baseline comparison",
+      "Translate the model output into a steerco-ready slide: pyramid, takeaway title, 'so what', action verb, footnote",
+      "Present the analysis to the client in a working session, defend the methodology, accept the criticism",
+      "Hand off the model + data + slide to the client's analytics team for productionalization at case closeout"
+    ],
+    "requiredSkills": [
+      "Strong Python + SQL fundamentals — you can write a 50-line SQL query and a 200-line Python script without Stack Overflow",
+      "Working knowledge of statistical inference: hypothesis testing, confidence intervals, regression diagnostics, causal inference basics",
+      "Working knowledge of at least one ML library (scikit-learn, XGBoost, statsmodels) — you know when NOT to use ML",
+      "Comfort with at least one BI / viz tool (Tableau, Power BI, Looker) — the dashboard is a deliverable, not a side artifact",
+      "Familiarity with dbt, Snowflake / BigQuery / Redshift, Airflow or similar — the pipeline is the work product",
+      "Comfort with Git, PR-based workflows, peer review, and the consulting cadence (case team, daily working team, steerco)",
+      "Strong written and verbal communication — the slide is the unit of analysis, the verbal walk-through is the client deliverable"
+    ],
+    "techStack": ["Python", "R", "SQL", "dbt", "Snowflake", "Airflow", "Tableau", "Power BI", "scikit-learn", "statsmodels", "XGBoost", "Git", "Google Slides", "Excel"],
+    "workspaceType": "jupyterlite",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "business-analyst",
+    "name": "Business Analysis & Research",
+    "description": "Structure the ambiguous. Build the framework. Find the 3-5 findings that matter. You are the engine of the case team. You will work the problem from the diagnostic to the synthesis, slide by slide, footnote by footnote. The output is a defensible recommendation, defensible because the work is MECE, the pyramid holds, the 'so what' lands, and the action item has all four fields.",
+    "responsibilities": [
+      "Structure the ambiguous problem using the pyramid principle (top-down) and the MECE test (mutually exclusive, collectively exhaustive)",
+      "Build the analytical framework (the 3-5 buckets, the 2x2, the value chain) that the case team will execute against",
+      "Run the primary research: client interviews, expert calls, market scans, competitive teardowns",
+      "Run the secondary research: HBR, McKinsey Quarterly, BCG Henderson Institute, Bain Insights, industry reports",
+      "Synthesize the findings into the steerco deck: 30-40 slides, takeaway titles, footnoted sources, action items",
+      "Build the case-team working slides: the work-in-progress artifacts the case team uses to debate, refine, converge",
+      "Present the analysis to the client in a working session, defend the framework, accept the criticism",
+      "Hand off the framework + deck + research log to the client's strategy team at case closeout"
+    ],
+    "requiredSkills": [
+      "Strong structured-thinking fundamentals — pyramid principle, MECE test, hypothesis-driven analysis",
+      "Working knowledge of business frameworks: 2x2, value chain, Porter's Five Forces, 4Cs, 4Ps, BCG matrix, Ansoff",
+      "Comfort with primary research: interview scripts, expert-call briefs, market sizing, competitive teardowns",
+      "Comfort with secondary research: HBR, McKinsey Quarterly, BCG Henderick, Bain Insights, Gartner, Forrester",
+      "Working knowledge of Excel (pivot tables, v-lookups, basic macros) and Google Slides (the deck is the work product)",
+      "Comfort with Git, PR-based workflows, peer review, and the consulting cadence",
+      "Strong written and verbal communication — the slide is the unit of analysis, the verbal walk-through is the client deliverable"
+    ],
+    "techStack": ["Excel", "Google Slides", "PowerPoint", "Google Sheets", "Mermaid", "Affinity Mapper", "iManage", "Gartner", "Forrester", "Statista", "Pitchbook", "Crunchbase"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "consulting",
+    "name": "Strategy Consulting (Case Leadership)",
+    "description": "Lead the case. Own the steerco. You are the case-team lead, the partner's right hand, the client's counterpart. You will structure the problem, build the workplan, manage the case team, run the steerco, and present the recommendation. The output is a 6-week engagement, a 30-40 slide deck, a defensible recommendation, and a client who trusts the firm.",
+    "responsibilities": [
+      "Own the 6-week engagement end-to-end: kickoff, diagnostic, analysis, synthesis, steerco, closeout",
+      "Structure the problem using the pyramid principle, build the workplan, allocate the case team",
+      "Run the partner reviews (twice weekly), the steerco (weekly), the client working sessions (twice weekly)",
+      "Build the steerco deck: synthesis, analysis, ask, risk register, appendix. The deck is the work product.",
+      "Present the recommendation to the client at the final steerco. The recommendation is the deliverable.",
+      "Manage the case-team utilization, the client expectations, the partner's time, the 24-hour pre-read cadence",
+      "Hand off the engagement to the client team at case closeout: implementation roadmap, risk register, lessons learned",
+      "Coach and develop the case team: pyramid, MECE, 'so what', executive presence, client communication"
+    ],
+    "requiredSkills": [
+      "Strong structured-thinking fundamentals — pyramid principle, MECE test, hypothesis-driven analysis at the executive level",
+      "Working knowledge of business frameworks at the executive level: 2x2, value chain, Porter's Five Forces, 4Cs, 4Ps, BCG matrix, Ansoff",
+      "Comfort with the consulting cadence: kickoff, daily working team, partner review, steerco, closeout, retrospective",
+      "Working knowledge of Excel (advanced: pivot tables, v-lookups, macros, VBA) and Google Slides (advanced)",
+      "Comfort with primary research at the executive level: C-suite interviews, board presentations, steerco facilitation",
+      "Comfort with secondary research at the executive level: HBR, McKinsey Quarterly, BCG Henderson Institute, Bain Insights",
+      "Strong executive presence — the partner is the brand, the EM is the voice of the engagement, the associate is the engine"
+    ],
+    "techStack": ["Excel", "Google Slides", "PowerPoint", "Google Sheets", "Mermaid", "Affinity Mapper", "iManage", "Gartner", "Forrester", "Statista", "Pitchbook", "Crunchbase", "Salesforce"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "finance",
+    "name": "Corporate Finance & Valuation",
+    "description": "Build the financial model. Stress-test the recommendation. You will own the financial workstream: the 3-statement model, the DCF, the LBO, the M&A, the sensitivity analysis, the case for the recommendation in numbers. The output is a steerco-ready slide that says 'this is what the recommendation is worth, this is what the risk is, this is what the ask is.'",
+    "responsibilities": [
+      "Build the 3-statement model: income statement, balance sheet, cash flow statement. The model is footnoted.",
+      "Build the valuation model: DCF, comparable companies, precedent transactions, LBO, sum-of-the-parts",
+      "Run the sensitivity analysis: base case, upside case, downside case. The sensitivity is the risk register in numbers.",
+      "Build the case for the recommendation in numbers: NPV, IRR, payback period, ROIC, EVA, accretion-dilution",
+      "Validate the model: audit the formulas, audit the assumptions, audit the sources, audit the footnoted numbers",
+      "Translate the model output into a steerco-ready slide: pyramid, takeaway title, 'so what', action verb, footnote",
+      "Present the model to the client in a working session, defend the assumptions, accept the criticism",
+      "Hand off the model + assumptions + slide to the client's finance team at case closeout"
+    ],
+    "requiredSkills": [
+      "Strong Excel fundamentals: pivot tables, v-lookups, index-match, basic macros, named ranges, data tables, Goal Seek",
+      "Strong Excel advanced: VBA, Power Query, Power Pivot, sensitivity tables, Monte Carlo simulation",
+      "Working knowledge of corporate finance: 3-statement modeling, DCF, comparable companies, precedent transactions, LBO",
+      "Working knowledge of accounting: GAAP, IFRS, revenue recognition, deferred revenue, working capital, depreciation",
+      "Comfort with at least one BI / viz tool (Tableau, Power BI) — the valuation dashboard is a deliverable",
+      "Comfort with Git, PR-based workflows, peer review, and the consulting cadence",
+      "Strong written and verbal communication — the slide is the unit of analysis, the verbal walk-through is the client deliverable"
+    ],
+    "techStack": ["Excel", "Google Sheets", "VBA", "Power Query", "Power Pivot", "Tableau", "Power BI", "Capital IQ", "Bloomberg", "FactSet", "Pitchbook", "Crunchbase"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  }
+]

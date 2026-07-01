@@ -1,0 +1,34 @@
+{
+  "trackSlug": "ui-ux-design",
+  "levelName": "intern",
+  "title": "Design the v1 landing page (Figma, mobile-first, 14-day ship)",
+  "type": "Design",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 8,
+  "description": "The brand team needs the v1 design for the new newsletter landing page. The design is mobile-first, with a single CTA, a 50/50 A/B test variant, and a Lighthouse score ≥ 90. The design is the work product. The design ships in 14 days. The design is killed in 30 days if the signup conversion does not lift by ≥ 8%.\n\nAcceptance criteria:\n- [ ] Design is in `/products/newsletter/designs/landing-v1.fig`\n- [ ] Design has 3 frames: mobile (375px), tablet (768px), desktop (1440px)\n- [ ] Design has a single CTA ('Subscribe' button), with the click target ≥ 44px × 44px\n- [ ] Design has a 50/50 A/B test variant (headline: 'A newsletter for X' vs 'A newsletter for Y')\n- [ ] Design uses the Pulse color palette (Pulse Red #FF3366, Pulse Charcoal #1A1A1A, Pulse Cream #FAF7F2)\n- [ ] Design uses the Pulse typography (Inter for UI, Source Serif Pro for the headline)\n- [ ] Design follows the Pulse spacing scale (4px base unit, 8/12/16/24/32/48/64px)\n- [ ] Design has no emoji, no stock photos, no generic illustrations\n- [ ] Design is reviewed by the brand lead for the brand fit, the voice, the design system\n- [ ] Design is reviewed by the PM for the falsifiable hypothesis, the metric, the kill date\n- [ ] Design is approved (LGTM) by the founder before the engineer starts the build\n- [ ] Design is the source of truth for the v1 page, the v1 build follows the design pixel-perfect\n\nOut of scope:\n- The email signup confirmation flow (separate ticket, separate workstream)\n- The paywall (separate ticket, separate workstream)\n- The blog (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "Design is in /products/newsletter/designs/landing-v1.fig",
+    "Design has 3 frames: mobile, tablet, desktop",
+    "Design has a single CTA with click target ≥ 44px × 44px",
+    "Design has a 50/50 A/B test variant",
+    "Design uses Pulse color palette",
+    "Design uses Pulse typography",
+    "Design follows Pulse spacing scale",
+    "Design has no emoji, no stock photos, no generic illustrations",
+    "Design is reviewed by brand lead for brand fit, voice, design system",
+    "Design is reviewed by PM for hypothesis, metric, kill date",
+    "Design is approved (LGTM) by founder before build",
+    "Design is source of truth for v1 page"
+  ],
+  "resources": [
+    "/products/newsletter/designs/ (the designs directory)",
+    "The Pulse design system: /handbook/design-system.md",
+    "The Pulse brand voice: /brand/voice.md",
+    "The A/B test variant template: /handbook/templates/ab-test-variant.md",
+    "The brand lead (final approver for brand fit)",
+    "The PM (product lead, approving the v1)",
+    "The founder (final approver)"
+  ],
+  "background": "The brand team needs the v1 design for the new newsletter landing page. The design is mobile-first, with a single CTA, a 50/50 A/B test variant, and a Lighthouse score ≥ 90. The design is the work product. The design ships in 14 days. The design is killed in 30 days if the signup conversion does not lift by ≥ 8%."
+}

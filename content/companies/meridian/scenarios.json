@@ -1,0 +1,126 @@
+{
+  "companySlug": "meridian",
+  "personasByKind": {
+    "manager": "manager-priya",
+    "tech_lead": "tech-lead-david",
+    "interviewer": "interviewer-marcus",
+    "partner": "partner-james"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "steerco": "__auto__",
+    "case-team": "__auto__",
+    "random": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Welcome to Meridian, {{trackSlug}}-{{levelName}}. I'm Priya, your case-team manager. Three things before you start: (1) read the Consulting Handbook (wiki link in #general) — the pyramid is the work product, (2) clone the case-team deck template, every claim is a pyramid, (3) your first action item is in #tickets — small, scoped, MECE-checked. The 24-hour pre-read is the social contract. The steerco is the cadence. The partner is the editor. Direct is kind — that's how we review."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "pm",
+          "bodyTemplate": "Hi case team — please welcome our new {{levelName}} {{trackSlug}}. They'll be picking up their first action item in #tickets shortly. The bar for the first action item: a pyramid, a MECE taxonomy, footnoted numbers, an action item with all four fields (action + owner + deadline + done looks like). Don't ship a 'research note' — ship a defensible recommendation."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at Meridian — read the pyramid first",
+          "bodyTemplate": "Welcome to Meridian. Your first action item is queued in #tickets. Three reads before you start: (1) The Pyramid Principle (Minto), (2) the Consulting Handbook, (3) the Case Team Operating Model. The pyramid is the work product. The slide is the unit. The 24-hour pre-read is the social contract. — Priya"
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 1440,
+          "durationMinutes": 60,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Day 1 onboarding 1:1 with Priya (case-team manager)\n\nBring: laptop, the Consulting Handbook open, your first action item in #tickets, your pyramid draft."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 4320,
+          "durationMinutes": 60,
+          "eventKind": "training",
+          "bodyTemplate": "Pyramid + MECE walkthrough with Jordan (TL)\n\nBring: 3 sample slides from a past case, your pyramid draft, your MECE taxonomy."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 10080,
+          "durationMinutes": 30,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Week 1 1:1 with Priya (case-team manager)\n\nAgenda: how's the ramp? is the pyramid pattern holding? any blockers on the first steerco prep?"
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.created",
+      "trackSlugs": ["business-analyst", "consulting", "data-science", "finance"],
+      "levelNames": ["intern"],
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Heads up {{trackSlug}}-{{levelName}}: your first action item is up. Read the action item carefully — it has all four fields (action + owner + deadline + done looks like). The bar is small: a pyramid, a MECE taxonomy, footnoted numbers, a defensible recommendation. Don't ship a 'research note' — ship a slide. The 24-hour pre-read is the social contract. Ping me when you have a draft."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "PR opened by {{userId}}. I'll review within 4 hours. Meridian's review prefixes are literal: `content:`, `structure:`, `polish:`. A `content:` comment must be addressed before the steerco. A `structure:` comment should be addressed. A `polish:` comment is nice-to-have. Use `content:` sparingly — the partner makes the call on what is content vs. structure."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 240,
+          "durationMinutes": 30,
+          "eventKind": "training",
+          "bodyTemplate": "Slide review walkthrough (synchronous for first-timers)\n\nWalk through Jordan's review comments together. Goal: address the `content:` + `structure:` comments, footnote the numbers, then request a partner sign-off."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Shipped! {{userId}} just shipped their first action item. The bar at Meridian is a defensible recommendation, not a research note. Small, MECE, footnoted, with a 1-line 'so what'. The first defensible slide is the hardest; the rest get easier. Case team: please pick this up in the next steerco prep."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 60,
+          "durationMinutes": 60,
+          "eventKind": "standup",
+          "bodyTemplate": "Case-team kickoff (Sprint Planning)\n\n60 min. Partner walkthrough of the case question (15 min), pyramid sketch of the recommendation (15 min), case-team discussion (15 min), action-item allocation (10 min), risks (5 min). No 'what did you do yesterday' — the kickoff is forward-looking, not backward-looking. The retrospective happens at the next steerco."
+        }
+      ]
+    }
+  ]
+}

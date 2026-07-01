@@ -1,0 +1,32 @@
+[
+  {
+    "metricName": "Client Recommendation Acceptance Rate",
+    "definition": "Percentage of steerco asks that are approved by the client within 72 hours of the steerco. A steerco ask is approved if the client partner signs the action item or sends a written 'approved'. A steerco ask is rejected if the client partner sends a written 'rejected' or 'softer than that'. Steerco asks that are 'parked' or 'tabled' count as soft-rejects. A client recommendation acceptance rate below 70% is a P0 case-team escalation — the partner meets with the client partner within 48 hours.",
+    "mnemonicEquivalent": "McKinsey's reported client impact metric (the 'value delivered' figure in the firm's annual report), as published in the firm's transparency disclosures.",
+    "order": 1
+  },
+  {
+    "metricName": "Slide Acceptance Rate (First-Pass)",
+    "definition": "Percentage of slides that ship to the steerco without a 'content' or 'structure' comment from the partner in the partner review. A slide with a 'polish'-only comment counts as accepted. A slide with any 'content' or 'structure' comment counts as not-accepted. A slide acceptance rate below 60% on a case is a team-coaching trigger — the EM runs a 1-hour pyramid+MECE+'so what' workshop with the case team.",
+    "mnemonicEquivalent": "McKinsey's reported 'first-time-right' slide acceptance target, as documented in partner training materials (the Pyramid Principle certification programme).",
+    "order": 2
+  },
+  {
+    "metricName": "Pre-Read Compliance",
+    "definition": "Percentage of steerco pre-reads that ship to the client exactly 24 hours before the steerco (not 23, not 22, not 25). A pre-read that ships 23:30 ET counts as compliant. A pre-read that ships 23:31 ET counts as not-compliant. A pre-read compliance below 90% in a quarter triggers a firm-wide reminder from the managing partner. A pre-read compliance below 80% in a quarter triggers a partner-level review.",
+    "mnemonicEquivalent": "BCG's reported pre-read discipline, as documented in BCG's 'The Decoded Company' (2014) and the BCG Henderson Institute publications on consulting operations.",
+    "order": 3
+  },
+  {
+    "metricName": "Risk Register Action-Item Closure",
+    "definition": "Percentage of risk register action items that close on or before their committed date. A risk register action item is closed when the owner submits the closure evidence (the updated slide, the validated dataset, the completed sensitivity) and the partner marks the action item as 'closed' in the risk register. A risk register action-item closure rate below 80% is a P1 case-team escalation. A risk register action-item closure rate below 60% is a P0 escalation — the partner joins the next two case working sessions.",
+    "mnemonicEquivalent": "Bain's reported 'results, not deliverables' outcome metric, as published in Bain's annual 'Bain & Company: The Win Brief' and the firm's client-impact reports.",
+    "order": 4
+  },
+  {
+    "metricName": "Case NPS (Client-Side)",
+    "definition": "Net Promoter Score from the client partner at the end of every 6-week case. The NPS question is a single item: 'On a scale of 0-10, how likely are you to recommend Meridian to a peer in your industry?' Followed by an open-text 'why'. The NPS is collected in the case closeout. A case NPS below 7 is a firm-level escalation — the managing partner reviews the case within 48 hours. A case NPS below 5 is a P0 — the partner is removed from the account within 30 days.",
+    "mnemonicEquivalent": "Bain & Company's founding use of NPS as a loyalty metric (the 'Net Promoter' framework, Fred Reichheld, 2003), and Bain's subsequent adoption as the firm's primary client-health metric.",
+    "order": 5
+  }
+]

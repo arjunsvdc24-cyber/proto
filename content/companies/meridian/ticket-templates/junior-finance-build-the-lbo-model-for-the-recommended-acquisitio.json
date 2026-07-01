@@ -1,0 +1,38 @@
+{
+  "title": "Build the LBO model for the recommended acquisition (5-year hold, 3 leverage scenarios)",
+  "type": "Model",
+  "priority": "P0",
+  "difficulty": 4,
+  "estimatedHours": 16,
+  "description": "The case team has narrowed the acquisition universe to 1 recommended target. The deliverable is an LBO model with a 5-year hold, 3 leverage scenarios (4x, 5x, 6x net debt / EBITDA), and 2 exit scenarios (strategic sale, IPO). The model outputs IRR to the sponsor, IRR to the management team, MOIC, and the management equity stake at exit. The model is the input to the deal structure recommendation. The model is footnoted on every input. The model is sensitivity-tested on the 3 most-uncertain assumptions.\n\nAcceptance criteria:\n- [ ] Model is in `/cases/market-entry/analysis/04_lbo_model.md`\n- [ ] 5-year hold: 2026 entry, 2031 exit\n- [ ] 3 leverage scenarios: 4x, 5x, 6x net debt / EBITDA at entry\n- [ ] 2 exit scenarios: strategic sale, IPO\n- [ ] Combined: 6 scenarios (3 leverage × 2 exit)\n- [ ] Each scenario has: entry EV, entry equity check, debt schedule (5-year), interest schedule, mandatory amortization, cash sweep\n- [ ] Each scenario has: exit EV (with exit multiple assumption), exit equity value, management rollover, sponsor proceeds\n- [ ] Each scenario outputs: IRR (sponsor), IRR (management), MOIC (sponsor), MOIC (management), management equity % at exit\n- [ ] Sensitivity: entry multiple (±1x), exit multiple (±1x), EBITDA growth (±200 bps)\n- [ ] Every input is footnoted: source, document, page, date, dataset version\n- [ ] Every assumption is explicit: vintage, geography, leverage definition, exit multiple rationale\n- [ ] Model is reviewed by the associate for arithmetic (no formula errors)\n- [ ] Model is reviewed by the EM for source quality and MECE compliance\n- [ ] Model is reviewed by the partner at the partner review\n- [ ] Model is approved (LGTM) by the partner before it goes into the steerco deck\n- [ ] Model is reproducible: same inputs → same outputs\n\nOut of scope:\n- The DCF model (separate ticket, completed)\n- The competitive landscape (separate ticket, completed)\n- The steerco deck (separate ticket, synthesis workstream)\n- The deal documentation (separate ticket, post-recommendation)",
+  "acceptanceCriteria": [
+    "Model is in /cases/market-entry/analysis/04_lbo_model.md",
+    "5-year hold: 2026 entry, 2031 exit",
+    "3 leverage scenarios: 4x, 5x, 6x",
+    "2 exit scenarios: strategic, IPO",
+    "6 combined scenarios",
+    "Each scenario has entry EV, equity check, debt schedule, interest, sweep",
+    "Each scenario has exit EV, equity, management rollover, sponsor proceeds",
+    "Each scenario outputs IRR, MOIC (sponsor and management), management equity %",
+    "Sensitivity: entry multiple ±1x, exit multiple ±1x, EBITDA growth ±200bps",
+    "Every input is footnoted",
+    "Every assumption is explicit",
+    "Model is reviewed by associate for arithmetic",
+    "Model is reviewed by EM for source quality and MECE",
+    "Model is reviewed by partner at partner review",
+    "Model is approved (LGTM) by partner",
+    "Model is reproducible"
+  ],
+  "resources": [
+    "/cases/market-entry/analysis/ (the analysis directory)",
+    "The recommended target's audited financials and projections\n- The recent LBO precedents: PitchBook, Preqin, Mergermarket (subscriptions via /handbook/sources.md)",
+    "The debt market data: Leveraged Finance data, LCD (subscription via /handbook/sources.md)",
+    "The LBO template: /handbook/templates/lbo-model.md",
+    "The associate (work-stream lead for the finance workstream)",
+    "The EM (case-team lead, approving the model)",
+    "The partner (final approver)"
+  ],
+  "trackSlug": "finance",
+  "levelName": "junior",
+  "background": "The case team has narrowed the acquisition universe to 1 recommended target. The deliverable is an LBO model with a 5-year hold, 3 leverage scenarios, and 2 exit scenarios. The model outputs IRR and MOIC to the sponsor and the management team. The model is the input to the deal structure recommendation."
+}

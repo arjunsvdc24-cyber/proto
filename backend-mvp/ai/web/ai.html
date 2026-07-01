@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamClerk MVP - AI/ML Intern at Orbit Labs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #fafafa;
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+    header { border-bottom: 1px solid #262626; padding-bottom: 1rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end; }
+    h1 { font-size: 1.5rem; font-weight: 600; }
+    .subtitle { color: #a3a3a3; font-size: 0.875rem; margin-top: 0.25rem; }
+    .back-link { color: #a3a3a3; font-size: 0.875rem; text-decoration: none; }
+    .back-link:hover { color: #fafafa; }
+    .jobs-list { display: grid; gap: 1rem; margin-bottom: 2rem; }
+    .job-card {
+      background: #171717;
+      border: 1px solid #262626;
+      border-left: 3px solid #0a0a0a;
+      padding: 1.25rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .job-card:hover { background: #1f1f1f; border-left-color: #fafafa; }
+    .job-card.active { background: #1f1f1f; border-left-color: #fafafa; }
+    .job-card h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+    .job-card .meta { color: #a3a3a3; font-size: 0.8125rem; }
+    .job-card .status { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 2px; font-size: 0.75rem; font-weight: 500; margin-left: 0.5rem; }
+    .status-pending { background: #262626; color: #a3a3a3; }
+    .status-passed { background: #fafafa; color: #0a0a0a; }
+    .status-failed { background: #525252; color: #fafafa; }
+    .job-detail { display: none; }
+    .job-detail.active { display: block; }
+    .problem-spec {
+      background: #171717;
+      border: 1px solid #262626;
+      padding: 1.25rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+    .editor-container {
+      background: #171717;
+      border: 1px solid #262626;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .editor-header {
+      background: #1f1f1f;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid #262626;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+      color: #a3a3a3;
+    }
+    .editor-header .char-count { font-family: monospace; }
+    #code-editor {
+      width: 100%;
+      min-height: 400px;
+      background: #0a0a0a;
+      color: #fafafa;
+      border: none;
+      padding: 1rem;
+      font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+    .actions { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
+    button {
+      background: #fafafa;
+      color: #0a0a0a;
+      border: none;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.85; }
+    button:disabled { background: #525252; color: #a3a3a3; cursor: not-allowed; opacity: 1; }
+    .btn-secondary { background: #262626; color: #fafafa; }
+    .results { display: none; }
+    .results.active { display: block; }
+    .score-card {
+      background: #171717;
+      border: 1px solid #262626;
+      border-left: 3px solid #fafafa;
+      padding: 1.25rem;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .score-card.failed { border-left-color: #525252; }
+    .score-text { font-size: 1.5rem; font-weight: 600; }
+    .score-subtitle { color: #a3a3a3; font-size: 0.875rem; margin-top: 0.25rem; }
+    .test-results { background: #171717; border: 1px solid #262626; border-radius: 2px; }
+    .test-item {
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid #262626;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+    }
+    .test-item:last-child { border-bottom: none; }
+    .test-status {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .test-pass { background: #fafafa; }
+    .test-fail { background: #525252; }
+    .test-desc { flex-grow: 1; }
+    .test-error {
+      color: #a3a3a3;
+      font-family: 'Menlo', 'Monaco', monospace;
+      font-size: 0.8125rem;
+      margin-top: 0.25rem;
+      padding: 0.5rem;
+      background: #0a0a0a;
+      border-radius: 2px;
+    }
+    .hint {
+      background: #171717;
+      border: 1px solid #262626;
+      padding: 0.75rem 1rem;
+      border-radius: 2px;
+      font-size: 0.8125rem;
+      color: #a3a3a3;
+      margin-bottom: 1rem;
+    }
+    .hint code { color: #fafafa; background: #0a0a0a; padding: 0.125rem 0.375rem; border-radius: 2px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>DreamClerk — AI/ML Intern at Orbit Labs</h1>
+        <div class="subtitle">Research-driven AI company · 4 sprints · 20 hidden tests · verified certificate</div>
+      </div>
+      <a href="/" class="back-link">← Back to tracks</a>
+    </header>
+
+    <div class="hint">
+      You are an <strong>intern ML engineer at Orbit Labs</strong>. Each card below is a broken Python function. Read the spec, fix the bug, click Submit. Pass all 4 to get your certificate. <strong>Note:</strong> first test run takes ~10s (Pyodide cold start).
+    </div>
+
+    <div class="jobs-list" id="jobs-list"></div>
+    <div class="job-detail" id="job-detail">
+      <div class="problem-spec" id="problem-spec"></div>
+      <div class="editor-container">
+        <div class="editor-header">
+          <span>Python code</span>
+          <span class="char-count" id="char-count">0 chars</span>
+        </div>
+        <textarea id="code-editor" spellcheck="false"></textarea>
+      </div>
+      <div class="actions">
+        <button id="submit-btn" onclick="submitCode()">Submit</button>
+        <button id="reset-btn" class="btn-secondary" onclick="resetCode()">Reset to broken</button>
+        <button id="cert-btn" class="btn-secondary" onclick="issueCertificate()">Get Certificate</button>
+      </div>
+      <div class="results" id="results">
+        <div class="score-card" id="score-card">
+          <div class="score-text" id="score-text"></div>
+          <div class="score-subtitle" id="score-subtitle"></div>
+        </div>
+        <div class="test-results" id="test-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentJob = null;
+    let jobResults = {};
+    let brokenCodeByJob = {};
+
+    async function loadJobs() {
+      const r = await fetch('/ai/jobs').then(r => r.json());
+      const list = document.getElementById('jobs-list');
+      list.innerHTML = '';
+      r.jobs.forEach(job => {
+        const div = document.createElement('div');
+        div.className = 'job-card';
+        div.id = 'card-' + job.id;
+        div.innerHTML = '<h3>' + escapeHtml(job.title) + '</h3><div class="meta">AI/ML Intern · 5 hidden tests</div>';
+        div.onclick = () => selectJob(job.id);
+        list.appendChild(div);
+      });
+      if (r.jobs.length > 0) selectJob(r.jobs[0].id);
+    }
+
+    async function selectJob(jobId) {
+      currentJob = jobId;
+      document.querySelectorAll('.job-card').forEach(c => c.classList.remove('active'));
+      const card = document.getElementById('card-' + jobId);
+      if (card) card.classList.add('active');
+      const detail = await fetch('/ai/jobs/' + jobId).then(r => r.json());
+      document.getElementById('problem-spec').textContent = detail.spec;
+      const editor = document.getElementById('code-editor');
+      editor.value = detail.brokenCode || '';
+      brokenCodeByJob[jobId] = detail.brokenCode;
+      updateCharCount();
+      document.getElementById('job-detail').classList.add('active');
+      document.getElementById('results').classList.remove('active');
+      updateCardStatus();
+    }
+
+    function updateCardStatus() {
+      const r = jobResults[currentJob];
+      const card = document.getElementById('card-' + currentJob);
+      if (!card) return;
+      const existing = card.querySelector('.status');
+      if (existing) existing.remove();
+      if (!r) return;
+      const status = document.createElement('span');
+      const allPass = r.score && r.score.passed === r.score.total;
+      status.className = 'status ' + (allPass ? 'status-passed' : 'status-failed');
+      status.textContent = r.score.passed + '/' + r.score.total;
+      card.querySelector('h3').appendChild(status);
+    }
+
+    function resetCode() {
+      if (brokenCodeByJob[currentJob]) {
+        document.getElementById('code-editor').value = brokenCodeByJob[currentJob];
+        updateCharCount();
+      }
+    }
+
+    function updateCharCount() {
+      const len = document.getElementById('code-editor').value.length;
+      document.getElementById('char-count').textContent = len + ' chars';
+    }
+
+    document.getElementById('code-editor').addEventListener('input', updateCharCount);
+
+    async function submitCode() {
+      const code = document.getElementById('code-editor').value;
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Loading Pyodide + running tests (10-20s on first run)...';
+      try {
+        const r = await fetch('/ai/submit/' + currentJob, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        const result = await r.json();
+        showResults(result);
+        jobResults[currentJob] = result;
+        updateCardStatus();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit';
+      }
+    }
+
+    function showResults(result) {
+      const results = document.getElementById('results');
+      results.classList.add('active');
+      const score = result.score || { passed: 0, total: 5 };
+      document.getElementById('score-text').textContent = score.passed + ' / ' + score.total;
+      const allPassed = score.passed === score.total;
+      document.getElementById('score-subtitle').textContent = allPassed ? 'All tests passed! You can get a certificate.' : (score.total - score.passed) + ' test(s) failed';
+      const scoreCard = document.getElementById('score-card');
+      scoreCard.classList.toggle('failed', !allPassed);
+      const testResults = document.getElementById('test-results');
+      testResults.innerHTML = '';
+      if (result.results) {
+        result.results.forEach(t => {
+          const div = document.createElement('div');
+          div.className = 'test-item';
+          const status = t.passed ? 'test-pass' : 'test-fail';
+          const error = t.error ? '<div class="test-error">' + escapeHtml(t.error) + '</div>' : '';
+          div.innerHTML = '<span class="test-status ' + status + '"></span><span class="test-desc">' + escapeHtml(t.description) + ' (' + t.timeMs + 'ms)</span>' + error;
+          testResults.appendChild(div);
+        });
+      } else {
+        testResults.innerHTML = '<div class="test-item"><span class="test-desc">Error: ' + escapeHtml(result.error || 'Unknown error') + '</span></div>';
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    }
+
+    async function issueCertificate() {
+      const name = prompt('Enter your full name for the certificate:');
+      if (!name) return;
+      try {
+        const r = await fetch('/ai/certificate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userName: name, jobResults })
+        });
+        const cert = await r.json();
+        if (cert.error) {
+          alert('Error: ' + cert.error);
+          return;
+        }
+        const verifyUrl = window.location.origin + '/verify/' + cert.id;
+        const html = '<div style="background:#171717;border:1px solid #262626;border-left:3px solid #fafafa;padding:1.5rem;margin-top:1.5rem;border-radius:2px;">' +
+          '<h3 style="margin-bottom:0.5rem;">Certificate Issued</h3>' +
+          '<p style="color:#a3a3a3;font-size:0.875rem;margin-bottom:1rem;">Your certificate has been signed and stored. Share this link with anyone to verify:</p>' +
+          '<p style="font-family:monospace;font-size:0.8125rem;background:#0a0a0a;padding:0.75rem;border-radius:2px;word-break:break-all;">' + verifyUrl + '</p>' +
+          '<p style="margin-top:1rem;font-size:0.875rem;color:#a3a3a3;">Certificate ID: ' + cert.id + '</p>' +
+          '<p style="font-size:0.8125rem;color:#a3a3a3;font-family:monospace;word-break:break-all;">Hash: ' + cert.hash + '</p>' +
+          '<div style="margin-top:1rem;display:flex;gap:0.75rem;">' +
+            '<a href="' + verifyUrl + '" target="_blank"><button>Open Verify Page</button></a>' +
+            '<a href="' + (cert.pdfUrl || '/certificate/' + cert.id + '/pdf') + '" target="_blank"><button>Download PDF</button></a>' +
+          '</div>' +
+        '</div>';
+        const results = document.getElementById('results');
+        const existing = results.querySelector('div[style*="margin-top:1.5rem"]');
+        if (existing) existing.remove();
+        results.insertAdjacentHTML('beforeend', html);
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    loadJobs();
+  </script>
+</body>
+</html>

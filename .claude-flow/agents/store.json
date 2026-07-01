@@ -1,0 +1,89 @@
+{
+  "agents": {
+    "feat-1-builder": {
+      "agentId": "feat-1-builder",
+      "agentType": "builder",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 1,
+      "config": {
+        "model": "sonnet"
+      },
+      "createdAt": "2026-06-22T19:32:39.282Z",
+      "domain": "ai-assistant",
+      "model": "sonnet",
+      "modelRoutedBy": "explicit"
+    },
+    "w5-builder": {
+      "agentId": "w5-builder",
+      "agentType": "builder",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "model": "sonnet"
+      },
+      "createdAt": "2026-06-23T18:08:18.699Z",
+      "domain": "platform-shell",
+      "model": "sonnet",
+      "modelRoutedBy": "explicit"
+    },
+    "w5-code-reviewer": {
+      "agentId": "w5-code-reviewer",
+      "agentType": "code-reviewer",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "model": "sonnet"
+      },
+      "createdAt": "2026-06-23T18:08:21.589Z",
+      "domain": "platform-shell",
+      "model": "sonnet",
+      "modelRoutedBy": "explicit"
+    },
+    "w5-security-reviewer": {
+      "agentId": "w5-security-reviewer",
+      "agentType": "security-reviewer",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "model": "opus"
+      },
+      "createdAt": "2026-06-23T18:08:24.781Z",
+      "domain": "platform-shell",
+      "model": "opus",
+      "modelRoutedBy": "explicit"
+    },
+    "w5-tester": {
+      "agentId": "w5-tester",
+      "agentType": "tester",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "model": "haiku"
+      },
+      "createdAt": "2026-06-23T18:08:29.000Z",
+      "domain": "platform-shell",
+      "model": "haiku",
+      "modelRoutedBy": "explicit"
+    },
+    "w5-coordinator": {
+      "agentId": "w5-coordinator",
+      "agentType": "coordinator",
+      "status": "idle",
+      "health": 1,
+      "taskCount": 0,
+      "config": {
+        "model": "sonnet"
+      },
+      "createdAt": "2026-06-23T18:08:30.887Z",
+      "domain": "platform-shell",
+      "model": "sonnet",
+      "modelRoutedBy": "explicit"
+    }
+  },
+  "version": "3.0.0"
+}

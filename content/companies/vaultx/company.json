@@ -1,0 +1,29 @@
+{
+  "slug": "vaultx",
+  "name": "VaultX",
+  "domain": "Fintech — Neobank & Core Banking",
+  "tagline": "The compliance-first neobank for India and the EU",
+  "description": "Mumbai + Amsterdam dual-headquartered neobank. Retail + SME current accounts, savings, FDs, cross-border remittance, and a regulated crypto-custody rail licensed by DNB (Netherlands) and RBI (India). 4M customers. RBI Digital Lending License, DNB Crypto Custody License, SEBI RIA License in progress. 420 people across Mumbai, Bangalore, Amsterdam, London. Founded 2019 by ex-HSBC and ex-Revolut compliance engineers.",
+  "voice": "compliance-first",
+  "regulated": true,
+  "isPublished": true,
+  "quarantineNote": "Re-published in v0.1.1 once Standards Map gates 6-8 (3-person sign-off, compliance_officer persona, regulatory pillar coverage) landed. See content/companies/vaultx/QUARANTINE.md for the original quarantine rationale.",
+  "culture": "Compliance is the product. Reliability is the product. We ship slowly so the customer never has a problem. We write audit logs before we write features. We read the regulation before we write the spec. Every change to a regulated flow goes through a 3-person sign-off (engineering + compliance + risk). Every quarter we re-test our controls with the internal audit team. We do not move fast and break things. We move deliberately and prove it.",
+  "techStack": ["Go", "Python", "PostgreSQL", "Kafka", "HashiCorp Vault", "OpenPolicyAgent", "AWS", "Kubernetes", "Terraform", "Grafana", "OpenTelemetry", "Snyk", "HashiCorp Boundary"],
+  "brandColor": "#1F3A5F",
+  "defaultChannelExtras": [
+    {
+      "slug": "compliance",
+      "name": "#compliance",
+      "kind": "security",
+      "description": "RBI / DNB / PSD2 control discussions; sign-off threads (compliance-first voice)"
+    },
+    {
+      "slug": "audit",
+      "name": "#audit",
+      "kind": "security",
+      "description": "internal-audit threads, control-test results, regulatory-finding triage"
+    }
+  ],
+  "historyMarkdown": "# VaultX — A few words\n\nVaultX is a Mumbai + Amsterdam dual-headquartered neobank. We are not a startup. We are a regulated financial institution that happens to ship software. We hold four regulated licences: RBI Digital Lending (India), DNB Crypto Custody (Netherlands), PSD2 e-money (EU), and SEBI RIA (in progress).\n\nThe company was founded in 2019 by an ex-HSBC head of compliance and an ex-Revolut staff engineer. We are 420 people across Mumbai, Bangalore, Amsterdam, and London. We serve 4M retail and SME customers. Every product surface we ship is auditable, reproducible, and recoverable.\n\nThe engineering team writes Go for the core ledger, Python for the data and ML services, and runs everything on AWS in two segregated regions (ap-south-1 for Indian customer data, eu-west-1 for EU customer data — there is no cross-region replication of customer PII).\n\nWe do not ship on Friday. We do not ship to a regulated flow without a feature flag. We do not deploy without a rollback plan and a runbook. We do not write to the ledger without a compensating-transaction partner. We do not let a customer-facing change leave the building without a control test.\n\nYou will not be a '10x engineer' here. You will be a careful one. That's the job."
+}

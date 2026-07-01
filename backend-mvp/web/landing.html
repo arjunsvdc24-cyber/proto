@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamClerk — Live the Job Before You Land It</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #fafafa;
+      line-height: 1.5;
+    }
+    .hero { max-width: 800px; margin: 0 auto; padding: 4rem 1rem 3rem; text-align: center; }
+    h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .tagline { font-size: 1.25rem; color: #a3a3a3; margin-bottom: 2rem; }
+    .promise { display: inline-block; padding: 1rem 2rem; background: #171717; border: 1px solid #262626; border-radius: 2px; font-size: 1rem; }
+    .promise strong { color: #fafafa; }
+    .tracks { max-width: 900px; margin: 3rem auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.5rem; }
+    .track { background: #171717; border: 1px solid #262626; padding: 2rem; border-radius: 2px; text-decoration: none; color: inherit; display: block; transition: all 0.15s; }
+    .track:hover { border-color: #525252; transform: translateY(-2px); }
+    .track h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .track .company { color: #a3a3a3; font-size: 0.875rem; margin-bottom: 1rem; }
+    .track .topics { color: #d4d4d4; font-size: 0.9375rem; margin-bottom: 1.5rem; }
+    .track .meta { display: flex; gap: 1.5rem; color: #a3a3a3; font-size: 0.8125rem; }
+    .track .arrow { color: #fafafa; font-weight: 600; }
+    .features { max-width: 900px; margin: 3rem auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .feature { background: #171717; border: 1px solid #262626; padding: 1.5rem; border-radius: 2px; }
+    .feature h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .feature p { color: #a3a3a3; font-size: 0.875rem; }
+    .proof { max-width: 700px; margin: 3rem auto; padding: 2rem; background: #171717; border: 1px solid #262626; border-left: 3px solid #fafafa; border-radius: 2px; }
+    .proof h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+    .proof ul { list-style: none; padding: 0; }
+    .proof li { padding: 0.5rem 0; color: #d4d4d4; font-size: 0.9375rem; padding-left: 1.5rem; position: relative; }
+    .proof li::before { content: "✓"; position: absolute; left: 0; color: #fafafa; font-weight: 600; }
+    .proof.cross li::before { content: "×"; color: #525252; }
+    footer { text-align: center; padding: 3rem 1rem 2rem; color: #525252; font-size: 0.8125rem; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>DreamClerk</h1>
+    <p class="tagline">Live the job before you land it.</p>
+    <div class="promise">
+      Not a course. Not a tutorial. <strong>A real job — inside a simulated company.</strong>
+    </div>
+  </div>
+
+  <div class="tracks">
+    <a class="track" href="/app">
+      <h2>Backend Engineering</h2>
+      <div class="company">Intern at Nexara · SaaS Startup</div>
+      <div class="topics">JWT refresh · rate limiter · SQL index · idempotency</div>
+      <div class="meta">
+        <span>4 problems</span>
+        <span>20 tests</span>
+        <span class="arrow">Start &rarr;</span>
+      </div>
+    </a>
+    <a class="track" href="/fe/app">
+      <h2>Frontend Engineering</h2>
+      <div class="company">Intern at Nexara · SaaS Startup</div>
+      <div class="topics">TodoList · SearchBar debounce · form validation · useEffect</div>
+      <div class="meta">
+        <span>4 problems</span>
+        <span>20 tests</span>
+        <span class="arrow">Start &rarr;</span>
+      </div>
+    </a>
+    <a class="track" href="/ai/app">
+      <h2>AI / ML Engineering</h2>
+      <div class="company">Intern at Orbit Labs · Research-driven AI</div>
+      <div class="topics">data cleaning · one-hot encode · train/test split · accuracy metrics</div>
+      <div class="meta">
+        <span>4 problems</span>
+        <span>20 tests</span>
+        <span class="arrow">Start &rarr;</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <h3>12 Real Coding Problems</h3>
+      <p>Hand-written, realistic fintech + SaaS + AI scenarios. Real bugs, real code, real fix.</p>
+    </div>
+    <div class="feature">
+      <h3>60 Hidden Tests</h3>
+      <p>Each problem has 5 tests. Pass them all, get a real cert. Can't game the system.</p>
+    </div>
+    <div class="feature">
+      <h3>Three Stacks, Same Cert</h3>
+      <p>Node.js, React, and Python (Pyodide). One cert module. SHA-256 hash, tamper detection.</p>
+    </div>
+    <div class="feature">
+      <h3>Three Tracks</h3>
+      <p>Backend, Frontend, and AI/ML. All running real code, all with verified certificates.</p>
+    </div>
+  </div>
+
+  <div class="proof">
+    <h2>What's real</h2>
+    <ul>
+      <li>12 problems, hand-written with realistic backend + frontend + ML scenarios</li>
+      <li>60 test cases, hand-written to check correctness, edge cases, race conditions</li>
+      <li>Backend code runs in a real Node.js sandbox via Web Workers</li>
+      <li>Frontend code runs in real React 18, real JSDOM, real DOM assertions</li>
+      <li>AI/ML code runs in real Python 3.11 (Pyodide) with real numpy</li>
+      <li>Pass/fail scores are real, not fudged</li>
+      <li>Certificate hash uses SHA-256, computed from canonical JSON</li>
+      <li>Verify page recomputes the hash and shows whether it matches</li>
+      <li>Tampering with the certificate data breaks verification</li>
+    </ul>
+  </div>
+
+  <div class="proof cross">
+    <h2>What's NOT here yet</h2>
+    <ul>
+      <li>Polygon blockchain anchor (post-MVP)</li>
+      <li>User accounts (just name + cert for now)</li>
+      <li>AI review on submissions (we use real tests, not LLM vibes)</li>
+      <li>Polished design / animations (function over form)</li>
+    </ul>
+  </div>
+
+  <footer>
+    DreamClerk MVP · Honest build, honest cut
+  </footer>
+</body>
+</html>

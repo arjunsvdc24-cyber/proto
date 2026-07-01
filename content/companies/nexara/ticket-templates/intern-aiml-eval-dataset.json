@@ -1,0 +1,25 @@
+{
+  "title": "Build evaluation dataset for fraud detection model",
+  "type": "Improvement",
+  "priority": "P2",
+  "difficulty": 2,
+  "estimatedHours": 4,
+  "description": "The fraud detection model in /models/fraud_v3 has no held-out evaluation dataset. We're reporting accuracy on the training set, which is misleading. We need a labeled eval dataset of 2,000 transactions (1,000 fraud, 1,000 legit) sampled from the last 6 months of production data.\n\nContext: The current eval is in /notebooks/eval_fraud_v3.ipynb and uses the same train+test split from training. Aditi (ML) raised this in the model review on 2026-04-12. The data is in the warehouse table `payments.transactions`.\n\nAcceptance criteria:\n- [ ] Eval dataset saved to /data/eval/fraud_v3_eval.parquet\n- [ ] 2,000 rows: 1,000 fraud (label=1), 1,000 legit (label=0)\n- [ ] Stratified by transaction type and amount quartile\n- [ ] Held out from training (no overlap with the training set)\n- [ ] Notebook at /notebooks/build_fraud_eval.ipynb runs end-to-end in <2 min\n- [ ] README at /data/eval/README.md explains the sampling logic\n\nOut of scope:\n- Re-training the fraud model (separate ticket, will be scheduled after this)\n- Building the eval pipeline via a scheduled Airflow DAG (separate ticket)\n- Adding drift monitoring on the eval set (separate ticket, will be part of the v4 model)",
+  "acceptanceCriteria": [
+    "Eval dataset at /data/eval/fraud_v3_eval.parquet",
+    "2,000 rows, 1,000 fraud + 1,000 legit",
+    "Stratified by type and amount quartile",
+    "No overlap with training set",
+    "Notebook runs end-to-end in <2 min",
+    "README explains sampling logic"
+  ],
+  "resources": [
+    "/models/fraud_v3 (the model)",
+    "/notebooks/eval_fraud_v3.ipynb (the current eval)",
+    "Aditi (ML) on Slack for sampling strategy",
+    "/docs/runbooks/fraud-model.md (the model runbook)"
+  ],
+  "trackSlug": "aiml",
+  "levelName": "intern",
+  "background": "The fraud detection model in /models/fraud_v3 has no held-out evaluation dataset. We're reporting accuracy on the training set, which is misleading. We need a labeled eval dataset of 2,000 transactions (1,000 fraud, 1,000 legit) sampled from the last 6 months of production data.\n\nContext: The current eval is in /notebooks/eval_fraud_v3.ipynb and uses the same train+test split from training. Aditi (ML) raised this in the model review on 2026-04-12. The data is in the warehouse table `payments.transactions`.\n\nAcceptance criteria:\n- [ ] Eval dataset saved to /data/eval/fraud_v3_eval.parquet\n- [ ] 2,000 rows: 1,000 fraud (label=1), 1,000 legit (label=0)\n- [ ] Stratified by transaction type and amount quartile\n- [ ] Held out from training (no overlap with the training set)\n- [ ] Notebook at /notebooks/build_fraud_eval.ipynb runs end-to-end in <2 min\n- [ ] README at /data/eval/README.md explains the sampling logic\n\nOut of scope:\n- Re-training the fraud model (separate ticket, will be scheduled after this)\n- Building the eval pipeline via a scheduled Airflow DAG (separate ticket)\n- Adding drift monitoring on the eval set (separate ticket, will be part of the v4 model)"
+}

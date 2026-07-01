@@ -1,0 +1,453 @@
+{
+  "outcomes": [
+    {
+      "task": "W5.1A Prisma schema for chat/mail/calendar",
+      "agent": "w5-builder",
+      "success": true,
+      "quality": 0.85,
+      "keywords": [
+        "prisma",
+        "schema",
+        "chat",
+        "mail",
+        "calendar"
+      ],
+      "timestamp": "2026-06-23T20:27:06.236Z"
+    },
+    {
+      "task": "W5.1A code review",
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.78,
+      "keywords": [
+        "code",
+        "review"
+      ],
+      "timestamp": "2026-06-23T20:27:40.822Z"
+    },
+    {
+      "task": "W5.1A security review",
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.82,
+      "keywords": [
+        "security",
+        "review"
+      ],
+      "timestamp": "2026-06-23T20:27:53.146Z"
+    },
+    {
+      "task": "W5.1A coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, Tester deferred to W5.1B)",
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "coordinator",
+        "gate",
+        "builder",
+        "reviewer",
+        "security",
+        "3-of-3",
+        "pass",
+        "tester",
+        "deferred"
+      ],
+      "timestamp": "2026-06-23T20:28:22.485Z"
+    },
+    {
+      "task": "W5.1B code review (channels/mail/calendar) — 13/13 PASS",
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.92,
+      "keywords": [
+        "code",
+        "review",
+        "channels",
+        "mail",
+        "calendar",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T20:42:38.585Z"
+    },
+    {
+      "task": "W5.1B security review — PASS w/ 3 W6 followups (11 company-wide events, 16 rate-limit, 17 attendee validation)",
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.85,
+      "keywords": [
+        "security",
+        "review",
+        "pass",
+        "followups",
+        "company-wide",
+        "events",
+        "rate-limit",
+        "attendee",
+        "validation"
+      ],
+      "timestamp": "2026-06-23T20:42:56.583Z"
+    },
+    {
+      "task": "W5.1B coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean)",
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.92,
+      "keywords": [
+        "coordinator",
+        "gate",
+        "builder",
+        "reviewer",
+        "security",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean"
+      ],
+      "timestamp": "2026-06-23T20:43:18.856Z"
+    },
+    {
+      "task": "W5.1C code review — 12/12 PASS",
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "code",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T20:46:49.895Z"
+    },
+    {
+      "task": "W5.1C security review — PASS w/ 1 W6 must-fix (system mail sender)",
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.85,
+      "keywords": [
+        "security",
+        "review",
+        "pass",
+        "must-fix",
+        "system",
+        "mail",
+        "sender"
+      ],
+      "timestamp": "2026-06-23T20:47:09.328Z"
+    },
+    {
+      "task": "W5.1C coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean)",
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "coordinator",
+        "gate",
+        "builder",
+        "reviewer",
+        "security",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean"
+      ],
+      "timestamp": "2026-06-23T20:47:21.820Z"
+    },
+    {
+      "task": "W5.1D code review — 15/15 PASS",
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "code",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T20:58:02.476Z"
+    },
+    {
+      "task": "W5.1D security review — 15/15 PASS, no blockers",
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "security",
+        "review",
+        "pass",
+        "blockers"
+      ],
+      "timestamp": "2026-06-23T20:58:21.194Z"
+    },
+    {
+      "task": "W5.1D coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean)",
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "coordinator",
+        "gate",
+        "builder",
+        "reviewer",
+        "security",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean"
+      ],
+      "timestamp": "2026-06-23T20:58:35.920Z"
+    },
+    {
+      "task": "W5.1E code review — 11/11 PASS",
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "code",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:02:33.676Z"
+    },
+    {
+      "task": "W5.1E security review — PASS w/ 1 minor (race on parallel onboard, P2002 surfaces)",
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.85,
+      "keywords": [
+        "security",
+        "review",
+        "pass",
+        "minor",
+        "race",
+        "parallel",
+        "onboard",
+        "p2002",
+        "surfaces"
+      ],
+      "timestamp": "2026-06-23T21:03:13.833Z"
+    },
+    {
+      "task": "W5.1E coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean)",
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "coordinator",
+        "gate",
+        "builder",
+        "reviewer",
+        "security",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean"
+      ],
+      "timestamp": "2026-06-23T21:03:39.734Z"
+    },
+    {
+      "task": "W6.1A code review — 7/7 PASS",
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "code",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:21:45.468Z"
+    },
+    {
+      "task": "W6.1A security review — 7/7 PASS",
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "security",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:21:57.633Z"
+    },
+    {
+      "task": "W6.1A coordinator (Builder+Reviewer+Security 3-of-3 PASS, tsc clean)",
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "coordinator",
+        "builder",
+        "reviewer",
+        "security",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean"
+      ],
+      "timestamp": "2026-06-23T21:22:08.517Z"
+    },
+    {
+      "task": "W6.1B code review — 7/7 PASS",
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "code",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:28:06.111Z"
+    },
+    {
+      "task": "W6.1B security review — 7/7 PASS",
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "security",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:28:27.990Z"
+    },
+    {
+      "task": "W6.1B coordinator (3-of-3 PASS, tsc clean)",
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "coordinator",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean"
+      ],
+      "timestamp": "2026-06-23T21:28:48.519Z"
+    },
+    {
+      "task": "W6.2A code review — 10/10 PASS",
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "code",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:36:26.567Z"
+    },
+    {
+      "task": "W6.2A security review — PASS w/ 2 notes (notes future-sanitize in W6.2B)",
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.88,
+      "keywords": [
+        "security",
+        "review",
+        "pass",
+        "notes",
+        "notes",
+        "future-sanitize"
+      ],
+      "timestamp": "2026-06-23T21:36:49.292Z"
+    },
+    {
+      "task": "W6.2A coordinator (3-of-3 PASS, tsc clean, prisma generate clean)",
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "coordinator",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean",
+        "prisma",
+        "generate",
+        "clean"
+      ],
+      "timestamp": "2026-06-23T21:37:08.125Z"
+    },
+    {
+      "task": "W6.2B code review — 11/11 PASS",
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "code",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:47:38.933Z"
+    },
+    {
+      "task": "W6.2B security review — 8/8 PASS",
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "security",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:48:07.294Z"
+    },
+    {
+      "task": "W6.2B coordinator (3-of-3 PASS, tsc clean 7/7 projects)",
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "coordinator",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean",
+        "projects"
+      ],
+      "timestamp": "2026-06-23T21:48:34.852Z"
+    },
+    {
+      "task": "W6.2C code review — 9/9 PASS (note: pdf-lib > Puppeteer for cert artifact)",
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.92,
+      "keywords": [
+        "code",
+        "review",
+        "pass",
+        "note",
+        "pdf-lib",
+        "puppeteer",
+        "cert",
+        "artifact"
+      ],
+      "timestamp": "2026-06-23T21:54:56.310Z"
+    },
+    {
+      "task": "W6.2C security review — 9/9 PASS",
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.9,
+      "keywords": [
+        "security",
+        "review",
+        "pass"
+      ],
+      "timestamp": "2026-06-23T21:55:18.538Z"
+    },
+    {
+      "task": "W6.2C coordinator (3-of-3 PASS, tsc clean 7/7, real PDF)",
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.92,
+      "keywords": [
+        "coordinator",
+        "3-of-3",
+        "pass",
+        "tsc",
+        "clean",
+        "real",
+        "pdf"
+      ],
+      "timestamp": "2026-06-23T21:55:38.307Z"
+    }
+  ]
+}

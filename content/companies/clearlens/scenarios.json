@@ -1,0 +1,119 @@
+{
+  "companySlug": "clearlens",
+  "personasByKind": {
+    "manager": "founder-elena",
+    "tech_lead": "cofounder-james",
+    "interviewer": "factcheck-lead-ama",
+    "editor": "audience-lead-rafael"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "newsroom": "__auto__",
+    "fact-check": "__auto__",
+    "corrections": "__auto__",
+    "random": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Welcome to ClearLens, {{trackSlug}}-{{levelName}}. I'm Elena, founder + editor-in-chief. Three things before you start: (1) read the Newsroom Org handbook (wiki link in #general) — the reader is the contract, the fact-check is the contract enforcer, the Pulitzer is the standard, (2) clone the newsroom repo, the 7-day deadline is the cadence, (3) your first story pitch is in #tickets — small, fact-checked, with a citation. The 30-day correction window is the discipline. Reader-funded means reader-first."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "interviewer",
+          "bodyTemplate": "Hi newsroom — please welcome our new {{levelName}} {{trackSlug}}. They'll be pitching their first story in #tickets shortly. The bar for the first story: a Pulitzer-grade thesis, a fact-check pass, footnoted sources, a citation graph, a 7-day deadline. Don't ship a headline without a fact-check. Don't ship a fact-check without a source. Don't ship a source without a citation."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at ClearLens — the reader is the editor",
+          "bodyTemplate": "Welcome to the newsroom. Your first story pitch is queued in #tickets. Three reads before you start: (1) the Newsroom Org handbook, (2) the Fact-Check page, (3) the Correction page. The reader is the contract. The fact-check is the contract enforcer. The Pulitzer is the standard. The 7-day deadline is the cadence. The 30-day correction window is the discipline. — Elena"
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 1440,
+          "durationMinutes": 60,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Day 1 onboarding 1:1 with Elena (founder + editor-in-chief)\n\nBring: laptop, the Newsroom Org handbook open, your first story pitch in #tickets, your Pulitzer-thesis draft."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 4320,
+          "durationMinutes": 60,
+          "eventKind": "training",
+          "bodyTemplate": "Fact-check + citation-graph walkthrough with James (co-founder + TL)\n\nBring: 3 sample fact-check threads, your citation graph, your Pulitzer-thesis draft."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "interviewer",
+          "minutesFromNow": 8640,
+          "durationMinutes": 60,
+          "eventKind": "training",
+          "bodyTemplate": "Fact-check + Pulitzer-grade walkthrough with Ama (fact-check lead)\n\nBring: the Pulitzer thesis index, the fact-check rubric, the citation graph."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.created",
+      "trackSlugs": ["reporting", "editorial", "social-media", "video-media"],
+      "levelNames": ["intern"],
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Heads up {{trackSlug}}-{{levelName}}: your first story pitch is up. Read the pitch carefully — it has all four fields (thesis + owner + deadline + done looks like) plus a Pulitzer-grade thesis, a fact-check pass, footnoted sources, a citation graph. The 7-day deadline is the cadence. The 30-day correction window is the discipline. Don't ship a headline without a fact-check. Don't ship a fact-check without a source. Ping me when you have a draft."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Story pitch opened by {{userId}}. I'll review within 4 hours. ClearLens's review prefixes are literal: `nit:`, `question:`, `blocking:`, `correction:`. A `correction:` comment must be addressed before publish, AND must be reviewed by the second-line approver (fact-check lead). A `correction:` comment on a fact-touching, source-touching, or headline-touching change means the second line of defence (Fact-Check) must comment approving the resolution before publish. The Pulitzer is the standard."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Published! {{userId}} just published their first story. The bar at ClearLens is a Pulitzer-grade thesis, not a click. Small, fact-checked, footnoted, with a citation graph. The first published story is the hardest; the rest get easier. Fact-check: please sign off in the second-line review before the 7-day publish."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 60,
+          "durationMinutes": 60,
+          "eventKind": "standup",
+          "bodyTemplate": "Newsroom kickoff (Story Planning)\n\n60 min. Walkthrough of the 7-day story candidates (15 min), Pulitzer-thesis sketch (10 min), fact-check discussion (10 min), action-item allocation (15 min), 2-line review chain (10 min). No 'what did you publish last week' — we are a newsroom, the kickoff is forward-looking, not backward-looking. The retrospective happens at the Pulitzer-grade review."
+        }
+      ]
+    }
+  ]
+}

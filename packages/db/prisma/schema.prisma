@@ -1,0 +1,70 @@
+// ============================================================
+// ID & timestamp mixins (used implicitly via base types)
+// ============================================================
+
+// --- NEW ADDITIONS FOR TICKET FACTORY ---
+
+enum TicketEventKind {
+  created
+  committed
+  review_requested
+  approved
+  changes_requested
+  merged
+  completed
+  reopened
+  note
+}
+
+model TicketHistory {
+  id        String           @id @default(cuid())
+  taskId    String
+  task      SprintTask       @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      TicketEventKind
+  actorId   String?
+  note      String?          @db.Text
+  metaJson  Json?            // Arbitrary JSON blob for event metadata (e.g., review comments, change reasons)
+  createdAt DateTime         @default(now())
+
+  @@index([taskId, createdAt])
+  @@index([userId, createdAt])
+  @@map("ticket_history")
+}
+
+
+model ActiveTicketInstance {
+  id           String       @id @default(cuid())
+  companyId    String
+  company      Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  slug         String // The slug for the ticket/job (e.g., 'data-audit-v1')
+  ticketTemplateId String
+  template     TicketTemplate @relation(fields: [ticketTemplateId], references: [id])
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status       String // e.g., "Pending", "In Review"
+  progress     Float @default(0.0) // 0-100% complete
+  lastUpdated  DateTime @updatedAt
+  createdAt    DateTime @default(now())
+
+  // Tracks which specific tickets have been assigned to a user/company combination
+  @@unique([companyId, slug, userId])
+  @@map("active_ticket_instances")
+}
+
+model SubmissionAssistLog {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionId  String?
+  sprintOrdinal Int?
+  prompt        String   @db.Text // The prompt that triggered the assist feature
+  response      String   @db.Text // The generated AI response
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@unique([userId, submissionId?, sprintOrdinal?])
+  @@map("submission_assist_logs")
+}
+// --- END NEW ADDITIONS ---

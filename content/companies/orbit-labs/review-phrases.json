@@ -1,0 +1,130 @@
+[
+  {
+    "phrase": "nit: add a docstring to the public methods",
+    "context": "nit"
+  },
+  {
+    "phrase": "nit: the variable name is too generic. call it `flocknet_logits` not `x`",
+    "context": "nit"
+  },
+  {
+    "phrase": "nit: the seed isn't set in this script. set it explicitly",
+    "context": "nit"
+  },
+  {
+    "phrase": "nit: the function signature doesn't match the type hint",
+    "context": "nit"
+  },
+  {
+    "phrase": "nit: cite the source of the dataset, not just the URL",
+    "context": "nit"
+  },
+  {
+    "phrase": "question: which ablation are we comparing against? I see F1 0.87 but I don't see the baseline",
+    "context": "question"
+  },
+  {
+    "phrase": "question: what's the inference cost on a Pixel 7? we should always cite edge cost",
+    "context": "question"
+  },
+  {
+    "phrase": "question: which constitutional principle is this model aligned to? link the principles doc",
+    "context": "question"
+  },
+  {
+    "phrase": "question: how was the dataset split? I want to make sure there's no leakage",
+    "context": "question"
+  },
+  {
+    "phrase": "question: what's the OOD detection method? ECE? entropy?",
+    "context": "question"
+  },
+  {
+    "phrase": "blocking: this experiment doesn't have a held-out test set. can't ship without it",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: the metric is reported without confidence interval. add 95% CI",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: the model card is missing the interpretability section",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: drift detection is not enabled. can't deploy to 1M devices without it",
+    "context": "blocking"
+  },
+  {
+    "phrase": "blocking: the carbon cost isn't measured. add CodeCarbon output",
+    "context": "blocking"
+  },
+  {
+    "phrase": "control: the constitutional principles doc isn't linked. blocking until linked",
+    "context": "control"
+  },
+  {
+    "phrase": "control: the model is deployed without a red-team report. blocking until red-team completes",
+    "context": "control"
+  },
+  {
+    "phrase": "control: the data residency clause isn't in the deployment doc. blocking until added",
+    "context": "control"
+  },
+  {
+    "phrase": "control: the rollback plan isn't rehearsed. blocking until rehearsed",
+    "context": "control"
+  },
+  {
+    "phrase": "replication: the result needs an independent replication pod. blocking until replicated",
+    "context": "replication"
+  },
+  {
+    "phrase": "replication: the ablation wasn't replicated. blocking until replicated",
+    "context": "replication"
+  },
+  {
+    "phrase": "replication: the OOD detection rate isn't replicated. blocking until replicated",
+    "context": "replication"
+  },
+  {
+    "phrase": "LGTM. replication by independent pod complete. model card complete. interpretability dashboard live. approved for canary 1%",
+    "context": "approval"
+  },
+  {
+    "phrase": "approved. constitutional principles doc referenced. red-team report attached. drift monitoring enabled. approved for canary 10%",
+    "context": "approval"
+  },
+  {
+    "phrase": "approved. replication by 2 independent pods. peer review by 3 lab members. approved for full deploy",
+    "context": "approval"
+  },
+  {
+    "phrase": "nice: the interpretability dashboard is the cleanest I've seen. sharing the template with the lab",
+    "context": "compliment"
+  },
+  {
+    "phrase": "nice: the replication package is complete. seed, env, dataset, model, code, results. exactly the standard",
+    "context": "compliment"
+  },
+  {
+    "phrase": "escalation: this model is shipping without an interpretability check. needs PI approval before continuing",
+    "context": "escalation"
+  },
+  {
+    "phrase": "escalation: the constitutional principles doc hasn't been updated for the new model. needs legal review",
+    "context": "escalation"
+  },
+  {
+    "phrase": "escalation: the data residency violation is a P0. needs immediate PI + legal review",
+    "context": "escalation"
+  },
+  {
+    "phrase": "PI sign-off: approved for canary deploy. replication, interpretability, red-team, model card all complete",
+    "context": "sign_off"
+  },
+  {
+    "phrase": "lab notebook entry written. paper draft to arXiv. GitHub release tagged v1.0.0. closed",
+    "context": "sign_off"
+  }
+]

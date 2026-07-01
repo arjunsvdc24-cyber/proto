@@ -1,0 +1,4 @@
+# Prisma migration lock
+# Generated 2026-06-16 as part of v0.2 10.5.10 (Phase 1.1 fix).
+# Tells prisma migrate deploy which provider the SQL in this directory targets.
+provider = "postgresql"

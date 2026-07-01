@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --filter api typecheck)",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"const QR = require\\('qrcode'\\); QR.toBuffer\\('https://example.com'\\).then\\(b => console.log\\('QR ok:', b.length, 'bytes'\\)\\);\")",
+      "Bash(node -e \"const PDF = require\\('pdfkit'\\); const doc = new PDF\\(\\); console.log\\('PDF ok'\\);\")",
+      "Bash(netstat -ano)",
+      "Bash(curl -sS -m 2 http://localhost:3001/jobs)",
+      "Bash(pnpm --filter web typecheck)",
+      "Bash(ls apps/api/test/)",
+      "Bash(find apps *)",
+      "Bash(pnpm --filter infra typecheck)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('keys:', list\\(d.keys\\(\\)\\)\\)\")",
+      "Bash(pnpm content:validate)",
+      "Bash(pnpm content:validate meridian)",
+      "Bash(pnpm --filter @dreamclerk/api typecheck)",
+      "Bash(grep -E '\\\\.env\\(\\\\.|$|/\\)')",
+      "Bash(node -e \"const p = require\\('./package.json'\\); console.log\\('valid JSON, scripts:', Object.keys\\(p.scripts\\).join\\(', '\\)\\)\")",
+      "Bash(pnpm --version)",
+      "Bash(awk '/^  return \\\\\\(/{f=NR; print \"RETURN at \"NR} /^  \\\\}$/{print \"FNEND at \"NR}' /c/Users/arjun/Downloads/dreamclerkv2/apps/web/src/pages/SprintPage.tsx)",
+      "Bash(yarn --cwd /c/Users/arjun/Downloads/dreamclerkv2 tsc -p apps/web/tsconfig.json --noEmit)",
+      "Bash(vercel --version)",
+      "Bash(vercel whoami *)",
+      "Bash(git config *)"
+    ]
+  }
+}

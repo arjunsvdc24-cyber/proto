@@ -1,0 +1,24 @@
+{
+  "title": "Fix checkout button broken on mobile Safari",
+  "type": "Bug",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 5,
+  "description": "The 'Pay Now' button on the checkout page is unresponsive on mobile Safari (iOS 17+). The button renders, but tapping it does not submit the form. Reproduces 100% on iPhone 13+ with iOS 17.4+. We have 14 customer complaints in the last 48 hours.\n\nContext: The bug was introduced in PR #1302 (commit a3f8b21) when we refactored the checkout form to use the new design system Button. The new Button uses `onClick` instead of `onSubmit` for the form, but the form was using `onSubmit` on the parent `<form>` element. When the parent form's onSubmit handler runs, it calls preventDefault, which prevents the button's onClick from firing. This is a known iOS Safari quirk with synthetic event ordering.\n\nAcceptance criteria:\n- [ ] Button submits the form on iOS Safari 17+ (iPhone 13+)\n- [ ] No regression on Chrome, Firefox, or Android Chrome\n- [ ] Playwright test added for the iOS Safari path (use the iPhone 13 + iOS 17 device profile)\n- [ ] Form submission analytics event fires (`checkout_submitted`)\n- [ ] No new bundle size impact (delta <2 KB)\n\nOut of scope:\n- Refactoring the form to use a different submission library (separate ticket)\n- Updating the E2E test suite to cover all browsers (separate ticket)\n- Adding a `data-testid` to the button (separate ticket)",
+  "acceptanceCriteria": [
+    "Button submits the form on iOS Safari 17+",
+    "No regression on Chrome, Firefox, Android Chrome",
+    "Playwright test for iPhone 13 + iOS 17",
+    "checkout_submitted analytics event fires",
+    "Bundle size delta <2 KB"
+  ],
+  "resources": [
+    "/src/components/checkout/CheckoutForm.tsx (the form)",
+    "/src/design-system/Button.tsx (the new Button)",
+    "PR #1302 (the introducing PR)",
+    "Aditi (designer) on Slack for visual regression review"
+  ],
+  "trackSlug": "frontend",
+  "levelName": "junior",
+  "background": "The 'Pay Now' button on the checkout page is unresponsive on mobile Safari (iOS 17+). The button renders, but tapping it does not submit the form. Reproduces 100% on iPhone 13+ with iOS 17.4+. We have 14 customer complaints in the last 48 hours.\n\nContext: The bug was introduced in PR #1302 (commit a3f8b21) when we refactored the checkout form to use the new design system Button. The new Button uses `onClick` instead of `onSubmit` for the form, but the form was using `onSubmit` on the parent `<form>` element. When the parent form's onSubmit handler runs, it calls preventDefault, which prevents the button's onClick from firing. This is a known iOS Safari quirk with synthetic event ordering.\n\nAcceptance criteria:\n- [ ] Button submits the form on iOS Safari 17+ (iPhone 13+)\n- [ ] No regression on Chrome, Firefox, or Android Chrome\n- [ ] Playwright test added for the iOS Safari path (use the iPhone 13 + iOS 17 device profile)\n- [ ] Form submission analytics event fires (`checkout_submitted`)\n- [ ] No new bundle size impact (delta <2 KB)\n\nOut of scope:\n- Refactoring the form to use a different submission library (separate ticket)\n- Updating the E2E test suite to cover all browsers (separate ticket)\n- Adding a `data-testid` to the button (separate ticket)"
+}

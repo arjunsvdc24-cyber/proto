@@ -1,0 +1,168 @@
+{
+  "companySlug": "orbit-labs",
+  "personasByKind": {
+    "manager": "manager-anika",
+    "tech_lead": "tech-lead-rashid",
+    "interviewer": "interviewer-mei",
+    "compliance_officer": "compliance-aki"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "research": "__auto__",
+    "lab-notebook": "__auto__",
+    "random": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Welcome to Orbit Labs, {{trackSlug}}-{{levelName}}. I'm Anika, EM for the Edge AI Pod. Three things before you start: (1) read the Research Handbook (wiki link in #general) — it's short and it's the source of truth, (2) clone the lab notebook repo, the daily entry is the audit trail, (3) your first ticket will be a small, contained experiment in #tickets — read the model card guide before picking it up. If anything blocks you, ping me here. The lab is async — write things down, don't wait for the meeting."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Hi lab — please welcome our new {{levelName}} {{trackSlug}}. They'll be picking up their first ticket in #tickets shortly. The bar for the first ticket is small: a held-out test set is added, a baseline is cited, the model card is filled in. Don't try to ship a 13% F1 lift on day 1 — ship a clean experiment that the replication pod can replicate."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at Orbit Labs — read before you pick up a ticket",
+          "bodyTemplate": "Welcome to the lab. Your first ticket is queued in #tickets. Three reads before you start: (1) the Research Handbook, (2) the Model Card Guide, (3) the Replication Handbook. The lab is async — write things down, the lab notebook is the audit trail. — Anika"
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 1440,
+          "durationMinutes": 60,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Day 1 onboarding 1:1 with Anika (EM)\n\nBring: laptop, the Research Handbook open, your first ticket in #tickets, questions about the lab cadence (journal club, lab notebook, replication)."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 4320,
+          "durationMinutes": 45,
+          "eventKind": "training",
+          "bodyTemplate": "Model card + replication walkthrough with Rashid (TL)\n\nBring: the first ticket's experiment, the baseline paper, the model card template filled in as far as you can."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 10080,
+          "durationMinutes": 30,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Week 1 1:1 with Anika (EM)\n\nAgenda: how's the ramp? is the lab notebook getting daily entries? any blockers on compute / data / replication?"
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.created",
+      "trackSlugs": ["ai-ml"],
+      "levelNames": ["intern"],
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Heads up {{trackSlug}}-{{levelName}}: your first ticket is up. Read the acceptance criteria carefully. The bar is small: held-out test set, baseline cited with 95% CI, model card filled in, replication package committed. Don't try to ship a 13% F1 lift on day 1 — ship a clean experiment that the replication pod can replicate. Ping me when you have a draft PR. The lab is async — write things down in the lab notebook."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "PR opened by {{userId}}. I'll review within 4 hours. The lab's review prefixes are literal: `nit:`, `question:`, `blocking:`, `replication:`. A `replication:` comment is a research failure if not addressed — the PR cannot merge until an independent pod has replicated the result. Use blocking + replication sparingly, prefer question + nit."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 240,
+          "durationMinutes": 30,
+          "eventKind": "training",
+          "bodyTemplate": "PR review walkthrough (synchronous for first-timers)\n\nWalk through Rashid's review comments together. Goal: address the blocking + replication comments, fill in the model card, then request a replication pod review."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Shipped! {{userId}} just merged their first experiment. The bar at the lab is replication, not novelty — small, replicable, model-carded. The first replicable experiment is the hardest; the rest get easier. Replication pod: please pick this up within 5 days."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "lab-notebook",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Lab notebook entry: {{userId}} merged the first experiment. Replication pod: please sign up in the replication slot of the next Lab Kickoff. F1 on the held-out test set, baseline F1, 95% CI, link to model card. The replication result goes in the lab notebook within 5 days."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 60,
+          "durationMinutes": 90,
+          "eventKind": "standup",
+          "bodyTemplate": "Lab Kickoff (Sprint Planning)\n\n90 min. PI walkthrough (30 min), pod discussion (20 min), replication slot (20 min), allocation (15 min), risks (5 min). No standup-style 'what did you do yesterday' — we are a research lab, the kickoff is forward-looking, not backward-looking. The retrospective happens in the journal club."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "research",
+          "personaKind": "manager",
+          "bodyTemplate": "Lab Kickoff today at 10:00 PT. The replication slot is the most important 20 min — every experiment needs an independent replicator signed up. If you are NOT on a thrust this cycle, please sign up to replicate. Replication is the lab's quality bar."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.interpretability_review_requested",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "compliance_officer",
+          "bodyTemplate": "Interpretability review requested by {{userId}}. The lab's bar: SHAP / Captum summary attached, top features named, ECE / calibration cited, OOD detection method named, constitutional principles doc linked. `control:` the interpretability section is missing — `blocking:` until the dashboard is live."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "compliance_officer",
+          "minutesFromNow": 1440,
+          "durationMinutes": 45,
+          "eventKind": "training",
+          "bodyTemplate": "Interpretability + red-team walkthrough with Aki (AI Ethics)\n\nBring: the model card, the SHAP dashboard, the constitutional principles doc, the data residency clause, the rollback plan."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.replication_requested",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "research",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Replication pod requested for {{userId}}'s experiment. The bar: an independent pod re-runs the experiment with the same seed + hardware + dataset, and reports the F1 + 95% CI. If the result is within the 95% CI of the original, the experiment is `replicated`. If not, it is a research failure — the model card is updated, the paper section is updated, and the v2 is published. Replication pod, please sign up in #research within 5 days."
+        }
+      ]
+    }
+  ]
+}

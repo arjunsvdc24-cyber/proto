@@ -1,0 +1,98 @@
+[
+  {
+    "id": "what-is-dreamclerk",
+    "topic": "what is DreamClerk",
+    "keywords": ["what", "what is", "dreamclerk", "platform", "about"],
+    "what": "DreamClerk is an online employment simulation platform. You get hired by a mock company (Nexara, VaultX, Orbit Labs, …), work in a real role-specific workspace (Monaco / Penpot / Jupyter), get reviewed by an AI manager and tech lead, earn XP, get promoted, and finish with a blockchain-verified experience certificate.",
+    "why": "Most students graduate having read about engineering jobs but never actually done one. The first month at a new job is overwhelming because the gaps between 'I wrote code in class' and 'I shipped a feature in a real codebase with reviews, tests, and on-call' are invisible until you're inside. DreamClerk closes that gap — you walk into your first real job already knowing what 'ship it' means, what a blameless postmortem looks like, and what 'release window' blocks.",
+    "how": "Three steps. (1) Pick a company on /companies and click 'Apply'. (2) The AI recruiter interviews you; if you pass, you get hired. (3) Open the workspace, finish the first ticket, click Submit. Your AI tech lead reviews it in MNC voice. Every action earns XP; ~2 hours of work = enough for an intern → junior promotion.",
+    "links": [
+      { "label": "Browse companies", "href": "/companies" },
+      { "label": "My profile", "href": "/profile" }
+    ]
+  },
+  {
+    "id": "how-companies-differ",
+    "topic": "how are the mock companies different",
+    "keywords": ["companies", "nexara", "vaultx", "orbit", "difference", "compare"],
+    "what": "Each company is a full role-simulation with its own product, tech stack, voice, and culture. Nexara is a fintech — fast-pacing, regulated, on-call heavy. VaultX is a security tools co — paranoid about secrets and CVEs. Orbit Labs is a space-data startup — async, lots of notebooks. Every company has its own manager, tech lead, ticket backlog, voice preset, and review phrases.",
+    "why": "A single 'mock Google' would teach you one voice. The point is to experience how the *same job* feels at different companies — fintech vs. security vs. research — so you can pick the kind of place you actually want to work at.",
+    "how": "Open /companies, read each company's standard (the 5-gate validator's voice + behavior), pick the one whose voice you want to learn. You can work at as many as you want; each gets its own ticket queue and certificate.",
+    "links": [{ "label": "Browse companies", "href": "/companies" }]
+  },
+  {
+    "id": "what-is-standards-map",
+    "topic": "what is the Standards Map",
+    "keywords": ["standards map", "validator", "5 gates", "five gates"],
+    "what": "The Standards Map is a 5-gate content validator. Every company content set must pass all 5 gates before it ships: (1) company.json + mnc-mirrors.json exist, (2) voice standard has 6 required signals (ship it, sort it before merge, release window, blameless, async, on-call), (3) ≥15 review phrases covering nit/question/blocking/approval/sign_off, (4) ≥3 personas + ≥1 ticket per (track, shipped level), (5) ≥4 sprint ceremonies + ≥5 performance metrics + ≥4 wiki pages.",
+    "why": "Without the Standards Map, every mock company would feel like the same generic 'workplace simulator'. The gates force each company to *be* a real place — the voice has to sound like a real manager, the tickets have to feel like real work, the ceremonies have to actually run.",
+    "how": "It's automated. After any content change, run `pnpm content:validate` — exit 0 = pass, exit 1 = fail with the exact gap. Run `pnpm content:validate:all` to check all 8 companies in one go (the pre-merge gate).",
+    "links": [
+      { "label": "Run validator", "href": "/agents/run?script=content:validate" },
+      { "label": "All 8 companies", "href": "/companies" }
+    ]
+  },
+  {
+    "id": "how-to-get-hired",
+    "topic": "how do I get hired",
+    "keywords": ["hire", "hired", "apply", "interview", "recruiter", "start"],
+    "what": "Browse companies on /companies. Click 'Apply' on the one you want. The AI recruiter (a persona) will run you through a 10-minute mock interview with voice scoring. If you pass, you get an assignment and the workspace unlocks.",
+    "why": "Real hiring is gated by an interview. The interview is short, scored against the MNC voice preset of the company, and surfaces specific gaps ('you said 'ship it' but didn't include a rollback plan' — common fintech blocker). It teaches you the company's actual bar before you start working there.",
+    "how": "/companies → pick one → Apply → answer 3-5 questions → if score ≥ 70 you get hired and see the workspace.",
+    "links": [{ "label": "Browse companies", "href": "/companies" }]
+  },
+  {
+    "id": "how-workspace-works",
+    "topic": "how does the workspace work",
+    "keywords": ["workspace", "editor", "monaco", "run", "judge0", "terminal"],
+    "what": "Each company has its own workspace (code → Monaco + Judge0, design → Penpot, data → JupyterLite, docs → HedgeDoc). Open a ticket, edit the file in the editor, hit Run to execute it. The terminal below the editor streams Judge0 stdout/stderr. When the ticket is done, click Submit and the AI tech lead reviews it.",
+    "why": "Real engineers write code in an editor, run it locally, debug the output, then submit a PR. The workspace simulates that loop exactly — including the part where you click Run, see a TypeError, and fix it. You learn the loop, not the syntax.",
+    "how": "/workspace/<ticketId> → edit the file in the Monaco editor → click Run (top-right) → see the output in the terminal panel below → when tests pass, click Submit.",
+    "links": [{ "label": "Open my assignments", "href": "/onboard" }]
+  },
+  {
+    "id": "what-is-xp-promotion",
+    "topic": "XP and promotions",
+    "keywords": ["xp", "promotion", "promoted", "junior", "intern", "level up", "rank"],
+    "what": "Every shipped ticket, passed interview, and ceremony you attend earns XP. XP thresholds trigger promotions: 0 XP = Applicant, 200 = Intern, 800 = Junior, 2500 = Mid, 6000 = Senior. Promotions unlock new ticket tracks and pay new in-simulation salaries.",
+    "why": "Promotions in real jobs are partly political, partly meritocratic. In DreamClerk they're deterministic — you can see the exact threshold and grind to it. This teaches the *reward shape* of engineering work: small consistent output beats occasional heroics.",
+    "how": "Check your XP on /profile. The promotion page lists the next threshold and the kind of tickets that count. Capstones and PR reviews give the most XP per hour.",
+    "links": [
+      { "label": "My XP", "href": "/profile" },
+      { "label": "Promotion path", "href": "/promotion" }
+    ]
+  },
+  {
+    "id": "what-is-certificate",
+    "topic": "what is the certificate",
+    "keywords": ["certificate", "cert", "blockchain", "polygon", "verify", "pdf"],
+    "what": "When you finish a company's capstone, you get a certificate: a PDF (generated by Puppeteer) with your name, the company, your shipped work, and a Polygon transaction hash. Anyone with the hash can verify on Polygonscan that your capstone was anchored to a real on-chain transaction.",
+    "why": "Most 'experience certificates' are PDF-only — trivially forged. Anchoring the hash on Polygon makes it tamper-evident. A recruiter can paste the hash into Polygonscan and see your name + the timestamp + the anchored content hash. This is the brand promise of DreamClerk — the certificate is not a sticker, it's a verifiable artifact.",
+    "how": "Finish a company's capstone (e.g. Nexara's JWT fix), submit it, and you'll see a 'Generate Certificate' button on /certs. The PDF download includes a Polygonscan URL. /verify/<certId> lets anyone re-verify the anchor.",
+    "links": [
+      { "label": "My certificates", "href": "/certs" },
+      { "label": "Verify a certificate", "href": "/verify" }
+    ]
+  },
+  {
+    "id": "voice-drift",
+    "topic": "voice drift / how do AI replies stay on-brand",
+    "keywords": ["voice", "drift", "on-brand", "ai", "manager", "prompt"],
+    "what": "Every persona has a system prompt built from the company's voice preset (ship it, blameless, async, on-call, etc.) and the Standards Map review phrases. The system prompt is updated, not the LLM call, when a reply sounds off.",
+    "why": "LLMs drift toward a generic 'helpful assistant' tone over time. Without an explicit voice standard, every mock company would sound like the same chatbot. The voice preset is the load-bearing wall.",
+    "how": "It's enforced two ways. (1) The 5-gate validator checks voice standards at content-load time. (2) Once a week, 10 AI replies per company are scored against the voice preset; if average score drops below 70, the system prompt is rewritten. You can see the current voice preset on any company's /companies/<slug> page.",
+    "links": [{ "label": "Standards Map", "href": "/agents/run?script=content:validate" }]
+  },
+  {
+    "id": "is-it-real",
+    "topic": "is this real / what is mocked",
+    "keywords": ["real", "fake", "mocked", "mock", "honest", "actually"],
+    "what": "Most of DreamClerk is real: Postgres, Redis, Keycloak, Judge0, Penpot, HedgeDoc, JupyterLite, Metabase, Chatwoot, MinIO, Polygon — all wired. What's mocked: the people (your manager, tech lead, recruiter, peers are personas running on a real LLM, not other humans), and the company (the product, tickets, and incidents are authored content, not a real employer).",
+    "why": "Mocking the people but not the infra means you practice the *real loop* — login, edit, run, submit, review — but in a low-stakes sandbox. The voice + review pattern you learn transfers directly to a real job because the surface is real.",
+    "how": "Look at /agents/run or /verify/<id>. Those pages show the actual underlying systems (docker containers, on-chain tx hashes). The 'mock' is the social layer, not the engineering layer.",
+    "links": [
+      { "label": "Verify a certificate", "href": "/verify" },
+      { "label": "System health", "href": "/agents/run?script=pnpm%20test" }
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "slug": "vaultx-compliance",
+  "track": "compliance",
+  "title": "Suspicious large withdrawal at 02:47 UTC — SAR window closing",
+  "durationMinutes": 15,
+  "company": "VaultX",
+  "voice": "compliance-heavy",
+  "brief": "It's 02:47 UTC Saturday. The fraud-monitoring queue flagged account VX-4419 — a long-time personal-investing account — attempting to withdraw $487,500 in a single wire to an external account at a bank in a non-allowlisted jurisdiction. The account has been dormant for 6 weeks and suddenly reactivated with a new device fingerprint, new IP (Tbilisi, Georgia), and a freshly verified phone number (Twilio says it was issued 11 minutes ago). The bank's AML system has a 60-minute SAR-filing window from the moment a flagged event enters the queue. Your shift started 90 minutes ago; you're solo until 09:00 ET. Compliance has a 'no-decline-over-$100k-without-rationale' rule.",
+  "facts": [
+    "Account VX-4419 belongs to Anna L., a US citizen, KYC'd 14 months ago. Investment-only — no wire history at all until now.",
+    "Twilio verified the new phone number 11 minutes ago, which means a fresh SMS code reached the user device in Georgia.",
+    "The destination bank's SWIFT code maps to a jurisdiction on VaultX's enhanced-due-diligence list (added in 2024-Q3).",
+    "There's no inbound support ticket, no outbound email from the user explaining the wire — but the wire is in 'pending review' state, not 'processing'.",
+    "The fraud team's standing policy: any account that re-domiciles + makes a $400k+ wire in < 60 min is a 'Category 2 SAR candidate'."
+  ],
+  "decisions": [
+    {
+      "id": "freeze-and-sar",
+      "label": "Place a 24h withdrawal hold on VX-4419, file a Category 2 SAR with FinCEN.",
+      "rationaleHint": "The textbook VaultX move. No funds leave, the regulator sees the report inside the window, and Anna L. gets an automated 'we're reviewing your wire' email.",
+      "score": 90,
+      "feedback": "This is the VaultX answer. You held the wire inside the SAR window, flagged the account, and the regulator got the report on time. Anna L. will be unhappy for 24 hours, but the funds are intact and the audit trail is clean. You also opened a follow-up ticket for the KYC team to re-verify the new device + phone — that's the long-term fix. Bonus: you logged the rationale in the freeze-and-hold ledger, so the next reviewer can see *why* the freeze happened."
+    },
+    {
+      "id": "verify-call",
+      "label": "Call Anna L. on her verified US number to confirm the wire before doing anything.",
+      "rationaleHint": "Polite, customer-first. But the SAR window is 60 minutes and you're spending 20 of them on a phone tree. Also: the verified number is the same one the new Tbilisi device used to receive a Twilio code.",
+      "score": 35,
+      "feedback": "Good instinct (customer contact), wrong timing (the SAR window is closing). And — important — you didn't notice that the 'verified US number' is the same one the fraud device used to receive the SMS code. If you'd actually reached Anna, the right question wasn't 'did you make this wire' but 'are you in Georgia right now, and did you authorize a new device on your account'. The postmortem would have caught this if you'd slowed down and re-read the timeline."
+    },
+    {
+      "id": "release-and-watch",
+      "label": "Release the wire but add the account to the 7-day enhanced-monitor list.",
+      "rationaleHint": "Customer-first at all costs. Avoids the freeze-and-SAR overhead. Risks: if the wire was fraud, VaultX eats $487,500 and FinCEN files a quiet enforcement letter six months later.",
+      "score": 20,
+      "feedback": "This is the move that gets VaultX into a consent order. You let $487,500 leave the platform to an EDD-list jurisdiction from a freshly-reactivated account, on a brand-new device, in a geography the account has never touched. Even with enhanced monitoring, the funds are gone and the SAR window has closed. The postmortem would be brief: 'we prioritized UX over the standing policy; the policy exists because this exact pattern has cost the industry $1.4B in 2024.'"
+    },
+    {
+      "id": "escalate",
+      "label": "Page the on-call compliance officer and wait for sign-off before any action.",
+      "rationaleHint": "Defers to org chart. By the time you reach them + get a response, the SAR window has closed.",
+      "score": 40,
+      "feedback": "Right instinct (escalate to authority), wrong channel (page + wait). The compliance officer on-call rotation includes a 24/7 phone line that *does* answer in < 5 minutes. You escalated via the slow channel and burned the SAR window. A VaultX senior would have called the line directly with a one-sentence summary, then taken the freeze-and-SAR action while the officer was still being dialed."
+    }
+  ],
+  "voiceRules": [
+    "All SAR language uses the FinCEN-2017 glossary, not legal-LLM paraphrase.",
+    "References to time use the customer's local timezone AND UTC, in that order.",
+    "Account freezes always include a written rationale in the freeze ledger."
+  ],
+  "relatedStandard": "vaultx-sar-runbook"
+}

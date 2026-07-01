@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "backend",
+    "name": "Backend Engineering",
+    "description": "Build the APIs, services, and data pipelines that move money for 200,000+ businesses. Ship to production on day 1. Own your service. Get paged when it breaks.",
+    "responsibilities": [
+      "Design and ship production-grade APIs (REST + gRPC)",
+      "Write reliable, idempotent, observable services in Node.js + TypeScript",
+      "Own your service end to end — design, build, deploy, monitor, on-call",
+      "Write meaningful tests (unit + integration + contract)",
+      "Review PRs from your peers with the same rigor you'd want for your own",
+      "Participate in on-call rotation and incident response"
+    ],
+    "requiredSkills": [
+      "Strong fundamentals: data structures, algorithms, distributed systems",
+      "Comfort with at least one backend language (Node.js, Go, Java, Python)",
+      "Working knowledge of SQL and relational databases (PostgreSQL preferred)",
+      "Familiarity with REST APIs, HTTP, JSON, JWT/OAuth",
+      "Comfort with Git, PR-based workflows, code review",
+      "Strong written communication — we are async by default"
+    ],
+    "techStack": ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "AWS", "Terraform", "Jest", "OpenTelemetry", "Prometheus", "Grafana"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "frontend",
+    "name": "Frontend Engineering",
+    "description": "Build the dashboards, merchant consoles, and admin tools that 200,000+ businesses use every day. Pixel-perfect. Accessible. Fast. Tested.",
+    "responsibilities": [
+      "Build production-grade React + TypeScript applications",
+      "Own components end to end — design handoff, implementation, testing, monitoring",
+      "Maintain the Nexara design system (tokens, primitives, docs)",
+      "Optimize for performance, accessibility (WCAG 2.1 AA), and core web vitals",
+      "Review PRs and mentor junior engineers",
+      "Ship to production on day 1"
+    ],
+    "requiredSkills": [
+      "Strong React + TypeScript fundamentals",
+      "HTML, CSS, modern JS (ES2022+) fluency",
+      "Comfort with state management (Zustand, Redux, or similar)",
+      "Working knowledge of accessibility (WCAG 2.1 AA)",
+      "Familiarity with testing (Jest, React Testing Library, Playwright)",
+      "Strong written communication"
+    ],
+    "techStack": ["React", "TypeScript", "Vite", "Zustand", "Tailwind", "shadcn/ui", "Jest", "React Testing Library", "Playwright", "Storybook", "OpenTelemetry"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "aiml",
+    "name": "AI / ML Engineering",
+    "description": "Ship the models that power Nexara's fraud, risk, and merchant-intelligence products. Production is the only place that counts — notebooks are scratchpads.",
+    "responsibilities": [
+      "Train, evaluate, and ship ML models (fraud, risk, recommendation, NLP) end to end",
+      "Own the serving stack: feature store, model registry, online inference",
+      "Write reliable offline evaluation harnesses and online A/B experiments",
+      "Document model cards, decision boundaries, and known failure modes",
+      "Partner with data engineering on training pipelines and feature quality"
+    ],
+    "requiredSkills": [
+      "Strong Python + numpy/pandas fundamentals",
+      "Working knowledge of at least one classical ML framework (scikit-learn) and one deep learning framework (PyTorch or TensorFlow)",
+      "Comfort with SQL and basic data engineering",
+      "Strong written communication — model cards and postmortems matter"
+    ],
+    "techStack": ["Python", "PyTorch", "scikit-learn", "pandas", "numpy", "PostgreSQL", "MLflow", "Ray", "FastAPI"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "data",
+    "name": "Data Engineering",
+    "description": "Build the pipelines that move money and merchant events from 200,000+ businesses into our analytics warehouse. Ship reliable ELT jobs. Own your data quality.",
+    "responsibilities": [
+      "Design and ship production ELT pipelines (Airflow + dbt + Snowflake/BigQuery)",
+      "Own data quality, freshness, and SLA monitoring end to end",
+      "Write idempotent, replayable, observable transformations",
+      "Document contracts and partner with PMs on event taxonomy",
+      "Participate in on-call rotation for pipeline incidents"
+    ],
+    "requiredSkills": [
+      "Strong SQL fluency (window functions, CTEs, query plans)",
+      "Working knowledge of Python and at least one orchestrator (Airflow, Dagster, Prefect)",
+      "Familiarity with dbt or a similar transformation framework",
+      "Comfort with Git, PR-based workflows, async communication"
+    ],
+    "techStack": ["Python", "SQL", "Airflow", "dbt", "Snowflake", "BigQuery", "Kafka", "PostgreSQL", "DuckDB"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "devops",
+    "name": "DevOps / Platform Engineering",
+    "description": "Keep the lights on for the systems that move money for 200,000+ businesses. Own CI/CD, infra-as-code, and the on-call rotation. Ship safely, ship often.",
+    "responsibilities": [
+      "Own and evolve the CI/CD platform (GitHub Actions, build infra, deploy automation)",
+      "Manage production infrastructure on AWS via Terraform",
+      "Be on-call for infra incidents — blameless, fast, written postmortem",
+      "Improve developer experience: faster builds, clearer docs, fewer toil loops",
+      "Coach service teams on safe deployment, observability, and rollback"
+    ],
+    "requiredSkills": [
+      "Strong Linux, networking, and scripting fundamentals",
+      "Working knowledge of at least one cloud (AWS preferred) and IaC (Terraform)",
+      "Comfort with Kubernetes, Docker, and production debugging",
+      "Strong written communication — you write the runbook the team reads at 3 AM"
+    ],
+    "techStack": ["AWS", "Terraform", "Kubernetes", "Docker", "GitHub Actions", "Prometheus", "Grafana", "Datadog", "Vault"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  },
+  {
+    "slug": "security",
+    "name": "Security Engineering",
+    "description": "Protect the money and data of 200,000+ businesses. Build the controls, detections, and reviews that keep the platform safe — and unblock the teams shipping into production.",
+    "responsibilities": [
+      "Own application security: threat models, code review, dependency hygiene",
+      "Run the detection pipeline: logs → alerts → IR playbooks",
+      "Partner with infra on IAM, secrets, key rotation, and audit",
+      "Drive security review for new products and integrations (PCI-DSS, RBI PA)",
+      "Be on-call for security incidents — fast triage, written postmortem"
+    ],
+    "requiredSkills": [
+      "Solid web app sec fundamentals (OWASP Top 10, authn/authz, common vulns)",
+      "Working knowledge of at least one cloud (AWS preferred) and one language (Node or Go or Python)",
+      "Comfort with Linux, networking, and reading code, not just running tools",
+      "Strong written communication — security reports and risk memos matter"
+    ],
+    "techStack": ["Node.js", "TypeScript", "AWS", "Terraform", "Burp Suite", "Semgrep", "Snyk", "Splunk", "Vault"],
+    "workspaceType": "monaco",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 }
+    ]
+  }
+]

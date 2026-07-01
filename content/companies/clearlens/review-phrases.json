@@ -1,0 +1,232 @@
+[
+  {
+    "phrase": "LGTM. The methodology is cited. The open license is declared. The SBTi gate is integrated. The reproducibility is verified. Ship it.",
+    "context": "approval",
+    "useWhen": "Standard approval across all science and engineering PRs."
+  },
+  {
+    "phrase": "Question: which IPCC AR6 chapter is the model based on? The WG1, WG2, WG3 chapter. The citation is the source. The citation is the contract enforcer.",
+    "context": "question",
+    "useWhen": "Model submission without a primary citation."
+  },
+  {
+    "phrase": "Question: what is the SBTi target validation? The 1.5C alignment, the well-below 2C, the 2050 net-zero. The SBTi is the gate.",
+    "context": "question",
+    "useWhen": "SBTi gate not yet integrated in the model."
+  },
+  {
+    "phrase": "Question: is the open-source license declared? The Apache 2.0, the MIT, the CC-BY-4.0, the ODbL. The open license is the contract.",
+    "context": "question",
+    "useWhen": "New repository or dataset added without a license."
+  },
+  {
+    "phrase": "Question: is the data reproducible? The DVC remote, the MLflow experiment, the dbt test, the Prefect DAG. The reproducibility is the contract.",
+    "context": "question",
+    "useWhen": "Pipeline or model change without a reproducible artifact."
+  },
+  {
+    "phrase": "Question: is the methodology peer-reviewable? The GitHub Discussions, the CONTRIBUTING.md, the open issue tracker. The peer-review path is the contract.",
+    "context": "question",
+    "useWhen": "Methodology change without a public comment window."
+  },
+  {
+    "phrase": "Question: is the carbon budget tracked? The SBTi target, the 1.5C alignment, the 2050 net-zero. The carbon budget is the contract.",
+    "context": "question",
+    "useWhen": "Roadmap or PR without a carbon-budget annotation."
+  },
+  {
+    "phrase": "Question: is the B-Corp score updated? The B-Corp score is the contract. The B-Corp score is updated annually.",
+    "context": "question",
+    "useWhen": "Annual impact assessment or roadmap update."
+  },
+  {
+    "phrase": "Question: is the policy brief cited? The IPCC AR6, the UN SDG, the EU Green Deal, the Paris Agreement, the NDCs, the EU CSRD, the EU CBAM.",
+    "context": "question",
+    "useWhen": "Policy recommendation or roadmap without a primary citation."
+  },
+  {
+    "phrase": "Question: is the EU CSRD metric aligned? The CSRD, the ESRS, the double-materiality assessment, the value-chain disclosure.",
+    "context": "question",
+    "useWhen": "Enterprise customer model without EU CSRD alignment."
+  },
+  {
+    "phrase": "Question: is the EU CBAM cost calculated? The CBAM, the embedded emissions, the carbon-border adjustment mechanism.",
+    "context": "question",
+    "useWhen": "Supply-chain model without EU CBAM cost."
+  },
+  {
+    "phrase": "Question: is the TCFD scenario mapped? The TCFD, the climate-related risks, the climate-related opportunities, the scenario analysis.",
+    "context": "question",
+    "useWhen": "Climate-risk model without TCFD scenario."
+  },
+  {
+    "phrase": "Question: is the UN SDG mapped? The SDG, the targets, the indicators, the means of implementation.",
+    "context": "question",
+    "useWhen": "Impact report without UN SDG mapping."
+  },
+  {
+    "phrase": "Question: is the GHG Protocol scope declared? The scope 1, the scope 2, the scope 3, the categories.",
+    "context": "question",
+    "useWhen": "Emissions model without GHG Protocol scope."
+  },
+  {
+    "phrase": "Question: is the data schema versioned? The schema migration, the backfill, the deprecation. The schema is the contract.",
+    "context": "question",
+    "useWhen": "Database or API change without a schema migration."
+  },
+  {
+    "phrase": "Blocking: the methodology is not cited. The IPCC AR6, the SBTi, the GHG Protocol, the TCFD, the UN SDG, the EU CSRD. Cite the source or kill the v1.",
+    "context": "blocking",
+    "useWhen": "Model submission with zero primary citation. Hard block."
+  },
+  {
+    "phrase": "Blocking: the open-source license is not declared. The Apache 2.0, the MIT, the CC-BY-4.0, the ODbL. The open license is the contract.",
+    "context": "blocking",
+    "useWhen": "Repository without a LICENSE file. Hard block."
+  },
+  {
+    "phrase": "Blocking: the data pipeline is not reproducible. The DVC remote, the MLflow experiment, the dbt test, the Prefect DAG. The reproducibility is the contract.",
+    "context": "blocking",
+    "useWhen": "Pipeline change without a reproducible artifact. Hard block."
+  },
+  {
+    "phrase": "Blocking: the SBTi gate is not integrated. The SBTi target, the 1.5C alignment, the 2050 net-zero. The SBTi is the gate.",
+    "context": "blocking",
+    "useWhen": "Enterprise customer model without SBTi gate. Hard block."
+  },
+  {
+    "phrase": "Blocking: the GHG Protocol scope is not declared. The scope 1, the scope 2, the scope 3. Declare the scope or kill the v1.",
+    "context": "blocking",
+    "useWhen": "Emissions model without GHG Protocol scope. Hard block."
+  },
+  {
+    "phrase": "Blocking: the methodology change has no peer-review window. The GitHub Discussions, the 14-day comment window. The peer-review path is the contract.",
+    "context": "blocking",
+    "useWhen": "Methodology change merged without a public comment window. Hard block."
+  },
+  {
+    "phrase": "Blocking: the open-source PR has no science-lead approval. The science lead is the contract enforcer. Wait for the science lead.",
+    "context": "blocking",
+    "useWhen": "Open-source PR merged without science-lead approval. Hard block."
+  },
+  {
+    "phrase": "Blocking: the open-source PR has no policy-lead approval. The policy lead is the contract enforcer. Wait for the policy lead.",
+    "context": "blocking",
+    "useWhen": "Open-source PR merged without policy-lead approval. Hard block."
+  },
+  {
+    "phrase": "Nit: the data schema is well-versioned, the open license is declared, the IPCC AR6 chapter is cited, but the dbt test is missing. The dbt test is the gate.",
+    "context": "nit",
+    "useWhen": "Schema change without a dbt test."
+  },
+  {
+    "phrase": "Nit: the open-source PR description is clear, the methodology is cited, the SBTi gate is integrated, but the changelog entry is missing. The changelog is the contract.",
+    "context": "nit",
+    "useWhen": "PR without a CHANGELOG.md entry."
+  },
+  {
+    "phrase": "Nit: the carbon budget annotation is well-documented, the SBTi target is integrated, the B-Corp score is updated, but the 1.5C alignment check is missing. The 1.5C alignment is the gate.",
+    "context": "nit",
+    "useWhen": "Roadmap without a 1.5C alignment check."
+  },
+  {
+    "phrase": "Nit: the policy brief is well-cited, the IPCC AR6 chapter is mapped, the UN SDG is declared, but the EU CSRD metric is missing. The EU CSRD is the gate.",
+    "context": "nit",
+    "useWhen": "Policy brief without EU CSRD metric."
+  },
+  {
+    "phrase": "Nit: the data pipeline is reproducible, the DVC remote is configured, the MLflow experiment is logged, but the Prefect DAG is missing. The Prefect DAG is the gate.",
+    "context": "nit",
+    "useWhen": "Pipeline without a Prefect DAG."
+  },
+  {
+    "phrase": "Kudos: the open-source PR is the cleanest one this quarter. The methodology is cited, the SBTi gate is integrated, the open license is declared, the changelog is updated. Ship it.",
+    "context": "kudos",
+    "useWhen": "Exemplary open-source PR."
+  },
+  {
+    "phrase": "Kudos: the methodology change is peer-reviewable, the GitHub Discussions thread is well-structured, the 14-day comment window is respected. The peer-review path is the contract.",
+    "context": "kudos",
+    "useWhen": "Exemplary methodology change."
+  },
+  {
+    "phrase": "Kudos: the open dataset is on Zenodo, the CC-BY-4.0 license is declared, the citation is in the model card. The open data is the contract.",
+    "context": "kudos",
+    "useWhen": "Exemplary open dataset release."
+  },
+  {
+    "phrase": "Kudos: the B-Corp score update is on time, the carbon budget is tracked, the SBTi target is integrated, the 1.5C alignment is checked. The B-Corp is the steward.",
+    "context": "kudos",
+    "useWhen": "Exemplary B-Corp annual impact assessment."
+  },
+  {
+    "phrase": "Kudos: the policy brief is well-cited, the IPCC AR6 chapter is mapped, the UN SDG is declared, the EU CSRD metric is aligned, the EU CBAM cost is calculated. The policy is the contract.",
+    "context": "kudos",
+    "useWhen": "Exemplary policy brief."
+  },
+  {
+    "phrase": "Escalation: the SBTi gate integration is 30 days late. The SBTi is the gate. The SBTi is the contract enforcer. The CEO is paged.",
+    "context": "escalation",
+    "useWhen": "SBTi gate integration past committed date."
+  },
+  {
+    "phrase": "Escalation: the open-source license audit is 60 days overdue. The open license is the contract. The legal team is paged.",
+    "context": "escalation",
+    "useWhen": "Open license audit past committed date."
+  },
+  {
+    "phrase": "Escalation: the B-Corp score is 6 months stale. The B-Corp is the steward. The B-Corp is the contract enforcer. The CEO is paged.",
+    "context": "escalation",
+    "useWhen": "B-Corp score past committed date."
+  },
+  {
+    "phrase": "Escalation: the IPCC AR6 chapter mapping is 90 days stale. The IPCC AR6 is the standard. The science lead is paged.",
+    "context": "escalation",
+    "useWhen": "IPCC AR6 mapping past committed date."
+  },
+  {
+    "phrase": "Retrospective: the open-source PR shipped on time, the methodology was cited, the SBTi gate was integrated, the open license was declared, the changelog was updated. The next sprint focus: the EU CSRD metric, the UN SDG mapping, the TCFD scenario.",
+    "context": "retrospective",
+    "useWhen": "Sprint retrospective."
+  },
+  {
+    "phrase": "Retrospective: the methodology change shipped with a 14-day peer-review window, the GitHub Discussions thread was active, the science lead approved, the policy lead approved. The next sprint focus: the SBTi gate, the open dataset, the B-Corp score.",
+    "context": "retrospective",
+    "useWhen": "Methodology retrospective."
+  },
+  {
+    "phrase": "Standup: yesterday the open-source PR was merged, today the methodology review is on the calendar, blockers: none. The open source is the contract.",
+    "context": "standup",
+    "useWhen": "Daily open-source standup."
+  },
+  {
+    "phrase": "Standup: yesterday the SBTi gate was integrated, today the EU CSRD metric alignment is in review, blockers: the policy lead is OOO. The SBTi is the gate.",
+    "context": "standup",
+    "useWhen": "Daily engineering standup."
+  },
+  {
+    "phrase": "Decision: we adopt the Apache 2.0 license as the default for the open-source core. The MIT license is for docs. The CC-BY-4.0 is for data. The ODbL is for the open dataset. The open license is the contract.",
+    "context": "decision",
+    "useWhen": "License policy decision."
+  },
+  {
+    "phrase": "Decision: we adopt the IPCC AR6 WG3 as the standard for the carbon-accounting engine. The SBTi is the gate. The GHG Protocol is the source of truth.",
+    "context": "decision",
+    "useWhen": "Methodology standard decision."
+  },
+  {
+    "phrase": "Decision: we adopt the SBTi 1.5C alignment as the default for the enterprise customer models. The well-below 2C is the floor. The 2050 net-zero is the horizon.",
+    "context": "decision",
+    "useWhen": "SBTi target decision."
+  },
+  {
+    "phrase": "Sign-off: CEO approved, CTO approved, science lead approved, policy lead approved, ship the v1 to GitHub at 14:00 GMT. The IPCC AR6 alignment is the contract. The open license is the contract enforcer.",
+    "context": "sign_off",
+    "useWhen": "Final v1 ship approval."
+  },
+  {
+    "phrase": "Sign-off: the open-source PR is merged, the methodology is cited, the SBTi gate is integrated, the open license is declared, the changelog is updated, the science lead approved, the policy lead approved. The v1 is shipped.",
+    "context": "sign_off",
+    "useWhen": "Final PR sign-off."
+  }
+]

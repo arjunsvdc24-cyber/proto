@@ -1,0 +1,26 @@
+[
+  {
+    "metricName": "GitHub Stars",
+    "definition": "Total stars on the open-source repos (carbon-accounting, MRV, climate-finance). Target: 25K+ by 2026-Q4. Tracked weekly via GitHub API."
+  },
+  {
+    "metricName": "Open-Source Contributors",
+    "definition": "Unique external contributors in the last 90 days. Target: 200+ by 2026-Q4. Tracked monthly via GitHub API."
+  },
+  {
+    "metricName": "IPCC AR6 Citation Coverage",
+    "definition": "Percentage of models citing an IPCC AR6 chapter. Target: 100%. Tracked per sprint via the model card audit."
+  },
+  {
+    "metricName": "SBTi Gate Pass Rate",
+    "definition": "Percentage of enterprise customer models passing the SBTi target validation. Target: 95%. Tracked monthly via the SBTi gate dashboard."
+  },
+  {
+    "metricName": "GHG Protocol Scope Coverage",
+    "definition": "Percentage of emissions models covering scope 1, 2, 3. Target: 100%. Tracked per sprint via the GHG Protocol scope audit."
+  },
+  {
+    "metricName": "Open-Source License Compliance",
+    "definition": "Percentage of repos with a declared open-source license. Target: 100%. Tracked per sprint via the open license audit."
+  }
+]

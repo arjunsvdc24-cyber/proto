@@ -1,0 +1,29 @@
+{
+  "title": "Lead the independent replication of OpenOracle v2.1 for ICLR submission",
+  "type": "Research",
+  "priority": "P0",
+  "difficulty": 5,
+  "estimatedHours": 24,
+  "description": "OpenOracle v2.1 is being submitted to ICLR 2024. The lab rubric (per the Replication Handbook) requires an independent replication by a separate pod before the paper can be submitted. The senior ML engineer is the replication lead. The replication lead assembles the replication pod (2 junior ML engineers), distributes the replication package, runs the experiment, compares the result to the original v2.1 F1, and writes the replication report. The report is a 2-page PDF that ICLR reviewers will read. The result is written to /models/openoracle/replication/v2.1_iclr_2024.md and linked from the paper submission.\n\nAcceptance criteria:\n- [ ] /models/openoracle/replication/v2.1_iclr_2024.md exists with the 2-page replication report\n- [ ] The replication pod is assembled (2 junior ML engineers, named in the report)\n- [ ] The replication package (code, data, seed, environment) is run end-to-end without external help\n- [ ] The replication result is within the 95% CI of the original v2.1 F1\n- [ ] The report includes: methods, result, comparison, deviations, conclusions\n- [ ] The report is reviewed by the PI and the compliance officer (sign-off in the PR)\n- [ ] The report is linked from the ICLR submission PDF\n- [ ] The lab notebook entry is updated: date, replication lead, result, link\n- [ ] A postmortem is held with the replication pod to capture lessons learned\n\nOut of scope:\n- Fine-tuning the model (separate ticket, separate thrust)\n- Adding a new baseline (separate ticket)\n- Re-writing the ICLR submission (separate ticket, owned by the first author)",
+  "acceptanceCriteria": [
+    "2-page replication report at /models/openoracle/replication/v2.1_iclr_2024.md",
+    "Replication pod assembled and named",
+    "Replication package run end-to-end without external help",
+    "Replication result within 95% CI of original",
+    "Report includes methods, result, comparison, deviations, conclusions",
+    "PI + compliance officer sign-off",
+    "Report linked from ICLR submission PDF",
+    "Lab notebook entry updated",
+    "Postmortem held with replication pod"
+  ],
+  "resources": [
+    "/models/openoracle/ (the model root)",
+    "/docs/handbook/replication-handbook.md (the replication lead procedure)",
+    "/docs/handbook/research-handbook.md (the ICLR submission conventions)",
+    "The replication pod (2 junior ML engineers)",
+    "The PI + compliance officer (reviewers)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "senior",
+  "background": "OpenOracle v2.1 is being submitted to ICLR 2024. The lab rubric (per the Replication Handbook) requires an independent replication by a separate pod before the paper can be submitted. The senior ML engineer is the replication lead. The replication lead assembles the replication pod (2 junior ML engineers), distributes the replication package, runs the experiment, compares the result to the original v2.1 F1, and writes the replication report. The report is a 2-page PDF that ICLR reviewers will read. The result is written to /models/openoracle/replication/v2.1_iclr_2024.md and linked from the paper submission."
+}

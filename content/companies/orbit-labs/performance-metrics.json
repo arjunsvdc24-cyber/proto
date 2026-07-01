@@ -1,0 +1,38 @@
+[
+  {
+    "metricName": "Held-Out Test Set F1",
+    "definition": "F1 score on the held-out test set, with 95% confidence interval, replicated by an independent pod. The held-out test set is the data the model has never seen, including OOD samples. A model is not done until it has been replicated.",
+    "mnemonicEquivalent": "Google DeepMind's reported F1 for Gemini on MMLU, with 95% CI, replicated by 2 independent teams.",
+    "order": 1
+  },
+  {
+    "metricName": "Edge Inference Cost",
+    "definition": "Latency in milliseconds on a baseline edge device (Pixel 7, iPhone 14, Raspberry Pi 4, Jetson Nano) at the model's int8 quantised size, with the model's accuracy preserved within 1% of the fp32 baseline. Measured by the lab's on-device benchmark suite. Edge cost is part of the rubric.",
+    "mnemonicEquivalent": "Qualcomm's on-device AI benchmark suite for Snapdragon, as published in their developer documentation.",
+    "order": 2
+  },
+  {
+    "metricName": "Model Card Completeness",
+    "definition": "Percentage of production models with a complete model card: training data, evaluation data, evaluation metric, baseline, confidence interval, interpretability dashboard link, red-team report link, data residency clause, rollback plan, replication pod. A model without a complete model card is not deployable to 1M+ devices.",
+    "mnemonicEquivalent": "Hugging Face's model card schema, as documented on the Hub's model card guide.",
+    "order": 3
+  },
+  {
+    "metricName": "Drift Detection Latency",
+    "definition": "Median time from a real-world data distribution shift to the drift detector flagging the shift in production. Measured by injecting synthetic drift into the canary cohort and timing the alert. A drift detection latency above 24 hours is a P0 incident — the lab's models run on 5M devices and stale models are a quality failure.",
+    "mnemonicEquivalent": "Netflix's drift detection latency target, as published in their ML platform engineering blog.",
+    "order": 4
+  },
+  {
+    "metricName": "Carbon Cost per Training Run",
+    "definition": "Kilograms of CO2 equivalent per training run, measured with CodeCarbon, with the hardware, duration, and region cited. Reported in the model card. The lab publishes the carbon cost of every training run, even the failed ones.",
+    "mnemonicEquivalent": "Hugging Face's carbon cost leaderboard for foundation models, as published on the Hub.",
+    "order": 5
+  },
+  {
+    "metricName": "Replication Pass Rate",
+    "definition": "Percentage of production models and published papers replicated by an independent pod, with the result within the 95% CI of the original. A replication that fails is a research failure, not a research success. A model that fails replication is deprecated.",
+    "mnemonicEquivalent": "OpenAI's replication requirement for GPT-4 internal evaluations, as referenced in their model card.",
+    "order": 6
+  }
+]

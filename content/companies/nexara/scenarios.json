@@ -1,0 +1,118 @@
+{
+  "companySlug": "nexara",
+  "personasByKind": {
+    "manager": "manager-priya",
+    "tech_lead": "tech-lead-rahul",
+    "interviewer": "interviewer-anika",
+    "pm": "pm-arjun",
+    "peer": "peer-vikram"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "security": "__auto__",
+    "random": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Hey {{trackSlug}}-{{levelName}} — welcome to Nexara! I'm Priya, your engineering manager. Before you dive in, two things: (1) read the Engineering Handbook (wiki link in #general), (2) ship your first PR within 48h — that's our bar for everyone, day 1 included. Your tech lead Rahul will set up the pair tomorrow. If anything blocks you, ping me here."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "pm",
+          "bodyTemplate": "Hi team — please welcome our new {{levelName}} {{trackSlug}}. They'll be picking up their first ticket in #tickets shortly. If you see them in standup, give them a Nexara welcome 🙌"
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at Nexara — your first 48 hours",
+          "bodyTemplate": "Welcome to Nexara. Your first ticket is queued in #tickets. Read the Engineering Handbook (https://wiki.nexara/eng) before picking it up. If you hit any blockers, ping me directly. — Priya"
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 1440,
+          "durationMinutes": 60,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Day 1 onboarding 1:1 with Rahul (tech lead)\n\nBring: laptop, your first ticket in #tickets, questions about the stack."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 10080,
+          "durationMinutes": 30,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Week 1 1:1 with Priya (manager)\n\nAgenda: how's the ramp going? blockers? what's working?"
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.created",
+      "trackSlugs": ["backend"],
+      "levelNames": ["intern"],
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Heads up {{trackSlug}}-{{levelName}}: your first ticket is up. Read the acceptance criteria carefully. Don't refactor anything outside scope — the goal is a clean, small, reviewable PR. Ping me when you have a draft."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "PR opened by {{userId}}. I'll review within 4 hours. For everyone else: 1 approval + 1 CI green = merge-ready. Use blocking comments sparingly — prefer questions + nits."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 240,
+          "durationMinutes": 15,
+          "eventKind": "training",
+          "bodyTemplate": "PR review sync (synchronous for first-timers)\nWalk through Rahul's review comments together. Goal: ship it before merge window."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Shipped! {{userId}} just merged their first PR. This is how we work at Nexara — small, reviewable, fast. The first ship is the hardest; the rest get easier."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 60,
+          "durationMinutes": 15,
+          "eventKind": "standup",
+          "bodyTemplate": "Sprint planning standup\nWhat you shipped, what you're picking up, blockers. Keep it to 15 min — async updates in #tickets."
+        }
+      ]
+    }
+  ]
+}

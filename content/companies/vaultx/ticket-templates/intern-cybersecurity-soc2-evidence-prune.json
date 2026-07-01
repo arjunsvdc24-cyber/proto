@@ -1,0 +1,26 @@
+{
+  "title": "Add auto-redaction for PII to SIEM evidence export job",
+  "type": "Control",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 4,
+  "description": "The SIEM evidence export job (Python, in jobs/siem/export.py) ships the raw log lines to the Drata evidence platform once per quarter for the SOC 2 Type II audit. The current export includes unredacted customer PII (full name, full PAN, full Aadhaar, full phone, full email) in the log lines, which violates CONTROLLER-GRC-019 (PII in audit evidence must be redacted per DPDPA Section 8) and violates the SOC 2 CC6.1 control (logical access — only redacted data crosses the trust boundary).\n\nThis was caught in the 2024-Q4 internal audit (finding IAD-2024-204). The auditor flagged 47 SIEM export lines that contained real customer PII. The evidence is currently in the Drata platform and must be purged and re-exported with redaction.\n\nContext: The Q1 2025 SOC 2 audit window opens 2025-04-15. The re-exported evidence must be in place by 2025-04-08.\n\nAcceptance criteria:\n- [ ] SIEM export job applies PII redaction to all log lines before writing to the evidence file\n- [ ] Redaction covers: full name, full PAN, full Aadhaar (last 4 only), full phone (last 4 only), full email (local part hashed), full account number (last 4 only), full card number (BIN + last 4 only)\n- [ ] Redaction is applied to a copy of the log line, not the original (original is preserved in the secure SIEM)\n- [ ] Control test covers the redaction patterns (positive cases: redacted PII is gone; negative cases: synthetic fixtures pass through unchanged)\n- [ ] Control test covers the redaction error case (redaction function throws → export fails closed, no file written)\n- [ ] The 47 contaminated evidence files in Drata are purged (audit log line confirms purge, no copy retained in Drata)\n- [ ] Re-exported evidence is in place by 2025-04-08 (7-day buffer before audit window opens)\n- [ ] Evidence attached to PR: control test output, sample redacted log line, sample redacted export file (with synthetic data)\n- [ ] Rollback plan attached: revert PR, re-export with unredacted data pending a redaction fix (revert is a CAB item, 3-person sign-off, no Friday deploy)\n\nOut of scope:\n- Migrating the SIEM to a new platform (separate ticket, separate CAB)\n- Adding PII redaction to the real-time alerting path (separate ticket)\n- Customer notification about the redaction (separate legal review)",
+  "acceptanceCriteria": [
+    "SIEM export applies PII redaction before writing evidence",
+    "Redaction covers name/PAN/Aadhaar/phone/email/account/card",
+    "Redaction applied to copy, not original",
+    "Control test covers redaction patterns + error case",
+    "47 contaminated Drata files purged + re-exported by 2025-04-08",
+    "Evidence attached at PR (control test, sample log, sample export)",
+    "Rollback plan attached (CAB item, no Friday deploy)"
+  ],
+  "resources": [
+    "jobs/siem/export.py (the export job)",
+    "lib/redact/pii.py (the redaction library)",
+    "tests/siem/export_test.py (the test file)",
+    "docs/regulatory/dpdpa-2023.md (DPDPA Section 8 clause)"
+  ],
+  "trackSlug": "cybersecurity",
+  "levelName": "intern",
+  "background": "The SIEM evidence export job (Python, in jobs/siem/export.py) ships raw log lines with unredacted customer PII to the Drata evidence platform. The fix is to add PII redaction to the export before writing the evidence file."
+}

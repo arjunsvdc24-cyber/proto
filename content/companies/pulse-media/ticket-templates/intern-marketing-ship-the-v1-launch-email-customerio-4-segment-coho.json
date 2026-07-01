@@ -1,0 +1,36 @@
+{
+  "trackSlug": "marketing",
+  "levelName": "intern",
+  "title": "Ship the v1 launch email (Customer.io, 4-segment cohort, 14-day ship)",
+  "type": "Campaign",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 8,
+  "description": "The growth team needs the v1 launch email for the new newsletter. The email is sent to 4 segments (cold, warm, hot, subscribed), with a single CTA, an A/B test on the subject line, and a 50/50 split. The email is the work product. The email ships in 14 days. The email is killed in 30 days if the open rate does not lift by ≥ 5%.\n\nAcceptance criteria:\n- [ ] Email is in `/products/newsletter/emails/launch-v1.md`\n- [ ] Email has 4 segments (cold, warm, hot, subscribed), with a different CTA per segment\n- [ ] Email has a single CTA per segment, with the click event firing to Mixpanel\n- [ ] Email has a Segment call on email open, with the user_id, the cohort, the segment\n- [ ] Email has a 50/50 A/B test on the subject line (subject A vs subject B)\n- [ ] Email is sent via Customer.io, with the open event, the click event, the conversion event\n- [ ] Email is GDPR compliant (the unsubscribe link is in the footer, the consent is captured)\n- [ ] Email is reviewed by the brand lead for the brand fit, the voice, the copy\n- [ ] Email is reviewed by the PM for the falsifiable hypothesis, the metric, the kill date\n- [ ] Email is reviewed by the legal team for GDPR compliance (the unsubscribe link, the consent)\n- [ ] Email is approved (LGTM) by the founder before send\n- [ ] Email is sent, with the A/B test running, the kill date set in Linear\n\nOut of scope:\n- The email signup confirmation flow (separate ticket, separate workstream)\n- The paywall email (separate ticket, separate workstream)\n- The referral program (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "Email is in /products/newsletter/emails/launch-v1.md",
+    "Email has 4 segments with different CTA per segment",
+    "Email has a single CTA per segment with Mixpanel click event",
+    "Email has a Segment call on email open",
+    "Email has a 50/50 A/B test on the subject line",
+    "Email is sent via Customer.io with open, click, conversion events",
+    "Email is GDPR compliant (unsubscribe link, consent)",
+    "Email is reviewed by brand lead for brand fit, voice, copy",
+    "Email is reviewed by PM for hypothesis, metric, kill date",
+    "Email is reviewed by legal team for GDPR compliance",
+    "Email is approved (LGTM) by founder before send",
+    "Email is sent with A/B test running and kill date set"
+  ],
+  "resources": [
+    "/products/newsletter/emails/ (the emails directory)",
+    "The Customer.io template: /handbook/templates/customer-io-email.md",
+    "The email A/B test template: /handbook/templates/email-ab-test.md",
+    "The GDPR compliance checklist: /handbook/gdpr-checklist.md",
+    "The Pulse brand voice: /brand/voice.md",
+    "The brand lead (final approver for brand fit)",
+    "The PM (product lead, approving the v1)",
+    "The legal team (GDPR compliance review)",
+    "The founder (final approver)"
+  ],
+  "background": "The growth team needs the v1 launch email for the new newsletter. The email is sent to 4 segments, with a single CTA per segment, an A/B test on the subject line, and a 50/50 split. The email ships in 14 days. The email is killed in 30 days if the open rate does not lift by ≥ 5%."
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "realMnc": "Google DeepMind",
+    "role": "primary",
+    "notes": "Core reference for the research-first cadence: paper publications on arXiv, model card schema, the 'publish or perish' culture, the replication requirement for internal evaluations, and the journal club / research seminar rhythm. Founded 2010 (DeepMind), dual-headquartered in London + Mountain View, similar dual-region posture (UK / US / Japan / EU)."
+  },
+  {
+    "realMnc": "Anthropic",
+    "role": "primary",
+    "notes": "Reference for the constitutional principles doc, the red-team-as-quality-bar pattern, the responsible scaling policy (RSP), the safety case format, and the 'interpretability is not optional' culture. Reference for how a frontier research lab balances publication with safety."
+  },
+  {
+    "realMnc": "Meta AI (FAIR)",
+    "role": "secondary",
+    "notes": "Reference for on-device ML (PyTorch Mobile, ExecuTorch), federated learning (the original FlockNet paper lineage), and the 'open-source the code, open-source the data, open-source the paper' culture. Reference for the lab notebook as a git repo."
+  },
+  {
+    "realMnc": "Hugging Face",
+    "role": "secondary",
+    "notes": "Reference for the Hub-as-model-card model card schema, the 'blame-free' open-source model publishing culture, the carbon cost leaderboard, and the 'if you can't ship a model card, you can't ship a model' stance."
+  },
+  {
+    "realMnc": "OpenAI",
+    "role": "influence",
+    "notes": "Influence on the interpretability + safety review cadence (the preparedness team, the safety evaluations), the red-team report format (the GPT-4 system card as a template), and the 'publish the system card even when the result is uncomfortable' stance."
+  }
+]

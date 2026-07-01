@@ -1,0 +1,32 @@
+{
+  "title": "Design and ship the three-lines-of-defence control framework (capstone)",
+  "type": "Capstone",
+  "priority": "P0",
+  "difficulty": 5,
+  "estimatedHours": 40,
+  "description": "Capstone ticket. The three-lines-of-defence (3LoD) model is the regulatory backbone of VaultX. Engineering is the first line, Compliance is the second, Internal Audit is the third. The model is in the company culture doc and in the change-management standard, but it is not yet enforced in the code or in the daily engineering workflow.\n\nThe current state: there is no central 3LoD control registry, no automated enforcement of the 3-person sign-off for Critical-risk changes, no automated routing of `control:` review comments to a Compliance approver, no automated quarterly re-test of P0/P1 controls, and no automated control-failure alerting to the Internal Audit team. The model is aspirational; this capstone is the moment it becomes operational.\n\nThis is a 5-difficulty capstone ticket. The work will be reviewed by the Senior Engineering Manager (Priya), the Compliance Officer (Renu), and the Head of Internal Audit. The candidate will need to ship:\n- A central 3LoD control registry (Go service in services/control-registry/)\n- Automated 3-person sign-off enforcement in the PR review system\n- Automated `control:` comment routing to a Compliance approver\n- Automated quarterly re-test framework (Python service in jobs/control-retest/)\n- Automated control-failure alerting (PagerDuty + Slack + audit log)\n- Documentation: control taxonomy, sign-off matrix, re-test schedule, alerting playbook\n\nAcceptance criteria:\n- [ ] services/control-registry/ Go service (PostgreSQL backend, GraphQL API, audit log on every mutation)\n- [ ] Control taxonomy: 12 control families (KYC, AML, Segregation, Reconciliation, Risk, Audit, Access, Encryption, Network, Change, Vendor, Incident), 200+ controls registered\n- [ ] Sign-off matrix: Low (1 approver, manager), Medium (2 approvers, manager + tech lead), High (3 approvers, manager + tech lead + compliance), Critical (3 approvers + 7-day pre-deploy window + DNB/RBI pre-notification)\n- [ ] PR review system integration: the PR template auto-detects the risk rating based on the files touched (files in controls/ → auto-rating High or Critical); the PR review system enforces the sign-off matrix; the PR cannot merge until all required approvers have LGTM'd\n- [ ] `control:` comment routing: any PR comment that starts with `control:` is auto-routed to a Compliance approver; the Compliance approver's LGTM is a separate field from the engineering LGTM in the PR template\n- [ ] Quarterly re-test framework: jobs/control-retest/ Python service runs the P0 + P1 control tests on a quarterly schedule, captures pass/fail/metrics, writes to the audit log, and files a re-test ticket for any failing control\n- [ ] Control-failure alerting: any control test that fails triggers a PagerDuty page (Primary on-call) + a Slack alert to #security-incidents + an audit log line tagged for Internal Audit review\n- [ ] Documentation: control taxonomy doc, sign-off matrix doc, re-test schedule doc, alerting playbook\n- [ ] Shadow mode in production for 60 days per the standard new-system window (3LoD registry runs alongside the manual process, no enforcement during shadow)\n- [ ] CAB approval: Critical-risk capstone → 3 approvers (engineering + compliance + risk), 7-day pre-deploy window, DNB pre-notification\n- [ ] Evidence attached to PR: control test output, sample 3LoD enforcement on a Critical-risk PR, sample re-test result, sample alert\n- [ ] Rollback plan attached: feature flag OFF, manual process reinstated, no enforcement during revert window\n\nOut of scope:\n- The 3LoD training programme for the engineering team (handled by Compliance, separate engagement)\n- The 3LoD reporting dashboard for the Board (handled by Internal Audit, separate engagement)\n- Migrating the existing 47 controls from the spreadsheet to the new registry (a separate ticket, separate CAB, this capstone is the framework, not the data migration)",
+  "acceptanceCriteria": [
+    "Go service in services/control-registry/ (PostgreSQL + GraphQL + audit log)",
+    "12 control families, 200+ controls registered",
+    "Sign-off matrix: Low(1)/Medium(2)/High(3)/Critical(3 + 7-day + DNB/RBI)",
+    "PR review system enforces the sign-off matrix",
+    "`control:` comments auto-route to Compliance approver",
+    "Quarterly re-test framework (jobs/control-retest/) with P0+P1 control tests",
+    "Control-failure alerting: PagerDuty + Slack + audit log",
+    "Documentation: control taxonomy, sign-off matrix, re-test schedule, alerting playbook",
+    "Shadow mode 60 days (registry runs alongside manual)",
+    "CAB: Critical-risk capstone, 3 approvers, 7-day pre-deploy, DNB pre-notification",
+    "Evidence attached at PR (control test, 3LoD enforcement, re-test, alert)",
+    "Rollback plan attached (flag OFF, manual reinstated)"
+  ],
+  "resources": [
+    "services/control-registry/ (the new service, to be created)",
+    "jobs/control-retest/ (the new re-test service, to be created)",
+    "lib/control/taxonomy.json (the 12 control families, 200+ controls)",
+    "docs/regulatory/three-lines-of-defence.md (the regulatory brief)",
+    "docs/runbooks/control-failure.md (the alerting playbook)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "senior",
+  "background": "Capstone ticket. The three-lines-of-defence (3LoD) model is in the culture doc and the change-management standard, but it is not yet enforced in the code or in the daily engineering workflow. This capstone is the moment it becomes operational."
+}

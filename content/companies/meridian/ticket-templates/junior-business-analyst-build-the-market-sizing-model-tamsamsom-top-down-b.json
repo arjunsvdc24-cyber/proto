@@ -1,0 +1,35 @@
+{
+  "title": "Build the market sizing model (TAM/SAM/SOM, top-down + bottom-up)",
+  "type": "Analysis",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 12,
+  "description": "The case team is preparing a market-entry recommendation for a European specialty chemicals client. The second deliverable is a market sizing model with a top-down estimate (size of the global specialty chemicals market × Europe's share × the client's addressable sub-segment) and a bottom-up estimate (volume × price for the addressable sub-segment, with the volume sourced from industry reports and the price sourced from public deal comparables). The top-down and bottom-up should reconcile to within 15% — if not, the analyst must explain the gap. The model is the base layer of the pyramid. The model is the input to the financial model.\n\nAcceptance criteria:\n- [ ] Model is in `/cases/market-entry/analysis/02_market_sizing.md` with a top-down table and a bottom-up table\n- [ ] Top-down: global market size (USD, 2024) × Europe's share (%) × addressable sub-segment (%) = SAM\n- [ ] Bottom-up: addressable volume (kt, 2024) × addressable price (USD/kt, 2024) = SAM\n- [ ] Top-down and bottom-up reconcile to within 15%\n- [ ] If they don't reconcile, a 'reconciliation memo' explains the gap (definitions, scope, vintage)\n- [ ] SOM is calculated as SAM × realistic market share assumption (with 3 scenarios: 5%, 10%, 15%)\n- [ ] All inputs are footnoted: source, document, page, date, dataset version\n- [ ] All assumptions are explicit: vintage, geography, sub-segment definition\n- [ ] Sensitivity is run on the 3 most-uncertain inputs (with ±20% on each)\n- [ ] Model is reviewed by the associate for arithmetic (no formula errors)\n- [ ] Model is reviewed by the EM for source quality and MECE compliance\n- [ ] Model is reviewed by the partner at the next partner review\n- [ ] Model is reproducible: the same inputs produce the same outputs\n\nOut of scope:\n- Building the competitive landscape (separate ticket)\n- Building the financial model (separate ticket, finance workstream)\n- Writing the steerco deck (separate ticket, synthesis workstream)",
+  "acceptanceCriteria": [
+    "Model is in /cases/market-entry/analysis/02_market_sizing.md",
+    "Top-down estimate: global × Europe's share × sub-segment = SAM",
+    "Bottom-up estimate: volume × price = SAM",
+    "Top-down and bottom-up reconcile to within 15%",
+    "Reconciliation memo explains any gap > 15%",
+    "SOM has 3 scenarios: 5%, 10%, 15% market share",
+    "All inputs are footnoted: source, page, date, version",
+    "All assumptions are explicit: vintage, geography, definition",
+    "Sensitivity is run on 3 most-uncertain inputs (±20%)",
+    "Model is reviewed by associate for arithmetic",
+    "Model is reviewed by EM for source quality and MECE",
+    "Model is reviewed by partner at next partner review",
+    "Model is reproducible"
+  ],
+  "resources": [
+    "/cases/market-entry/analysis/ (the analysis directory, where the model will be saved)",
+    "The market sizing sources: ICIS, S&P Global Platts, Wood Mackenzie, IHS Markit (subscriptions via /handbook/sources.md)",
+    "The recent deal comparables: SEC filings for US specialty chemicals M&A 2022-2024 (public)",
+    "The 5-year market forecasts: Grand View Research, Markets and Markets (for cross-check only)",
+    "The associate (work-stream lead for the market intelligence workstream)",
+    "The EM (case-team lead, approving the model)",
+    "The partner (final reviewer at the next partner review)"
+  ],
+  "trackSlug": "business-analyst",
+  "levelName": "junior",
+  "background": "The case team is preparing a market-entry recommendation for a European specialty chemicals client. The second deliverable is a market sizing model with a top-down estimate and a bottom-up estimate. The two should reconcile to within 15%. The model is the base layer of the pyramid. The model is the input to the financial model."
+}

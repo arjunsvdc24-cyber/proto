@@ -1,0 +1,28 @@
+{
+  "title": "Build the replication package for SentimentTrack v3.2",
+  "type": "Research",
+  "priority": "P1",
+  "difficulty": 4,
+  "estimatedHours": 10,
+  "description": "SentimentTrack v3.2 is being prepared for release. The lab rubric (per the Replication Handbook) requires a complete replication package before any model is published. The replication package is the bundle of code, data, seed, environment, and result that an independent pod will use to verify the v3.2 F1 of 0.91. Without a complete replication package, the release is blocked and the model cannot be cited. The junior ML engineer owns the replication package for v3.2. The fix is to assemble the replication package per the Replication Handbook template, save it to /experiments/sentimenttrack/replication_v3.2/, and tag the v3.2 release with the package SHA256.\n\nAcceptance criteria:\n- [ ] /experiments/sentimenttrack/replication_v3.2/ exists with: README.md, seed.txt, environment.yml, hardware.txt, data/ (with SHA256), result.csv, comparison.md\n- [ ] The replication pod (assigned by the PI) can run the package end-to-end without external help\n- [ ] The replication pod produces a result within the 95% CI of the original v3.2 F1\n- [ ] The replication result is published to the lab's GitHub\n- [ ] The model card for v3.2 is updated with a link to the replication package\n- [ ] The lab notebook entry is updated: date, replicator name, result, link\n- [ ] The PI signs off on the release tag (v3.2.0)\n- [ ] The release is published to the Hub with the model card attached\n\nOut of scope:\n- Re-training v3.2 (separate ticket)\n- Adding a new baseline (separate ticket)\n- Re-running the replication for v3.1 (separate ticket)",
+  "acceptanceCriteria": [
+    "Replication package at /experiments/sentimenttrack/replication_v3.2/ with all 7 components",
+    "Replication pod runs the package end-to-end",
+    "Replication result within 95% CI of original",
+    "Replication result published to lab GitHub",
+    "Model card updated with replication package link",
+    "Lab notebook entry updated",
+    "PI sign-off on release tag",
+    "Release published to Hub with model card"
+  ],
+  "resources": [
+    "/experiments/sentimenttrack/ (the model root)",
+    "/docs/handbook/replication-handbook.md (the replication package template)",
+    "/docs/handbook/model-card-guide.md (the replication section of the model card)",
+    "The replication pod (assigned by the PI)",
+    "The PI (release tag approval)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "junior",
+  "background": "SentimentTrack v3.2 is being prepared for release. The lab rubric (per the Replication Handbook) requires a complete replication package before any model is published. The replication package is the bundle of code, data, seed, environment, and result that an independent pod will use to verify the v3.2 F1 of 0.91. Without a complete replication package, the release is blocked and the model cannot be cited. The junior ML engineer owns the replication package for v3.2. The fix is to assemble the replication package per the Replication Handbook template, save it to /experiments/sentimenttrack/replication_v3.2/, and tag the v3.2 release with the package SHA256."
+}

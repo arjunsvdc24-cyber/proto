@@ -1,0 +1,25 @@
+{
+  "title": "Build merchant funnel dashboard for product team",
+  "type": "Improvement",
+  "priority": "P2",
+  "difficulty": 2,
+  "estimatedHours": 4,
+  "description": "The product team is asking for a daily-updating dashboard of the merchant funnel: sign-up → KYC submitted → KYC approved → first transaction → 10th transaction. We have the data in the warehouse but no dashboard. They want to see it in the BI tool.\n\nContext: The funnel is defined in /docs/funnels/merchant.md (last updated by Priya, 2026-02-04). The data sources are: `auth.users`, `auth.kyc_records`, `payments.transactions`. The BI tool is Metabase (already set up, OAuth via Google).\n\nAcceptance criteria:\n- [ ] dbt model at /dbt/models/marts/funnel/merchant_funnel_daily.sql runs in <5 min\n- [ ] Dashboard with 5 cards (one per funnel step) + 1 cohort retention card\n- [ ] Filterable by signup date, country, plan type\n- [ ] Daily refresh (Airflow DAG already exists, add the model to it)\n- [ ] Dashboard URL added to /docs/dashboards.md\n\nOut of scope:\n- Refreshing the funnel definition with product (separate ticket, scheduled retro)\n- Building a self-serve funnel builder (separate ticket, much bigger)\n- Adding funnel data quality tests beyond basic not-null (separate ticket)",
+  "acceptanceCriteria": [
+    "dbt model at /dbt/models/marts/funnel/merchant_funnel_daily.sql",
+    "Model runs in <5 min",
+    "Dashboard with 5 funnel cards + 1 cohort retention card",
+    "Filterable by signup date, country, plan type",
+    "Daily refresh via existing Airflow DAG",
+    "Dashboard URL added to /docs/dashboards.md"
+  ],
+  "resources": [
+    "/docs/funnels/merchant.md (the funnel definition)",
+    "/dbt/models/marts/funnel/ (existing funnel models)",
+    "Metabase (the BI tool, already set up)",
+    "Aditi (BI) on Slack for the dbt model"
+  ],
+  "trackSlug": "data",
+  "levelName": "intern",
+  "background": "The product team is asking for a daily-updating dashboard of the merchant funnel: sign-up → KYC submitted → KYC approved → first transaction → 10th transaction. We have the data in the warehouse but no dashboard. They want to see it in the BI tool.\n\nContext: The funnel is defined in /docs/funnels/merchant.md (last updated by Priya, 2026-02-04). The data sources are: `auth.users`, `auth.kyc_records`, `payments.transactions`. The BI tool is Metabase (already set up, OAuth via Google).\n\nAcceptance criteria:\n- [ ] dbt model at /dbt/models/marts/funnel/merchant_funnel_daily.sql runs in <5 min\n- [ ] Dashboard with 5 cards (one per funnel step) + 1 cohort retention card\n- [ ] Filterable by signup date, country, plan type\n- [ ] Daily refresh (Airflow DAG already exists, add the model to it)\n- [ ] Dashboard URL added to /docs/dashboards.md\n\nOut of scope:\n- Refreshing the funnel definition with product (separate ticket, scheduled retro)\n- Building a self-serve funnel builder (separate ticket, much bigger)\n- Adding funnel data quality tests beyond basic not-null (separate ticket)"
+}

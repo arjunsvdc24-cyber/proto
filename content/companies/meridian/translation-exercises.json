@@ -1,0 +1,92 @@
+{
+  "companySlug": "meridian",
+  "exerciseTitle": "Client Recommendation Translation Lab",
+  "intro": "The same client recommendation, said two ways. Read both, then write the steerco slide in your own words. The whole point of this exercise: real management-consulting recommendations are written differently by managers, partners, and case-team leads. You need to read all three voices and produce one slide that survives a 60-minute steerco.",
+  "exercises": [
+    {
+      "id": "tx-1-customer-segmentation",
+      "voiceVersion": "Priya (EM) in case-team standup: \"the client wants a customer segmentation that drives the 2027 marketing budget. we have 18 months of transaction data in the warehouse. this is a P1, the steerco is in 3 weeks. someone pick this up, ship a 3-segment MECE taxonomy with LTV per segment, footnote the data, and put a recommendation on the ask slide. partner review by EOD Friday.\"",
+      "ticketVersion": {
+        "title": "Build 3-segment MECE customer segmentation with LTV per segment (drives 2027 marketing budget)",
+        "type": "Analysis",
+        "priority": "P1",
+        "description": "The client (Fortune 500 retail bank, 18M customers) is re-allocating the 2027 marketing budget. The case question: which customer segments should we target? We have 18 months of transaction data in the warehouse (dbt model: fct_transactions, 4.2B rows). The deliverable is a 3-segment MECE taxonomy with LTV per segment, footnoted data, and a defensible recommendation.\n\nThe fix is to: (1) pull the 18-month transaction data via dbt, (2) cluster into 3 MECE segments (mutually exclusive, collectively exhaustive), (3) compute LTV per segment using a 36-month cohort, (4) write a 5-slide deck: data → segmentation → LTV → 'so what' (the recommendation) → ask, (5) ship to the client 24 hours before the steerco.\n\nOut of scope: re-architecting the data model; adding a 4th segment; building the marketing budget re-allocation (separate case question, separate steerco).",
+        "outOfScope": "Re-architecting the data model; adding a 4th segment; re-allocating the marketing budget."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "case-team kickoff + partner review + 24-hour pre-read + 60-min steerco",
+        "risk": "low (analysis, not a regulated change)",
+        "postMerge": "pre-read by EOD Friday; 24 hours before steerco; partner sign-off on the ask slide"
+      }
+    },
+    {
+      "id": "tx-2-market-sizing",
+      "voiceVersion": "Jordan (TL) in design-review: \"we need a market sizing model for the client's oncology drug launch. top-down (TAM / SAM / SOM) + bottom-up (incidence × ASP × adherence). cite the source for every number — Globocan, IQVIA, EvaluatePharma, ASCO. ship behind a sensitivity table, default base case. PM has a follow-up ticket for the launch-sequence story — don't conflate them.\"",
+      "ticketVersion": {
+        "title": "Build market sizing model for oncology drug launch (TAM/SAM/SOM top-down + bottom-up)",
+        "type": "Analysis",
+        "priority": "P2",
+        "description": "Implement a market sizing model for the client's oncology drug launch. Top-down: TAM / SAM / SOM (cite Globocan 2024 for incidence, IQVIA 2024 for ASP, EvaluatePharma 2024 for adherence). Bottom-up: incidence × ASP × adherence. Ship with a sensitivity table (±20% on incidence and ASP) and a base case. Audit deadline: 2 weeks before the launch steerco.\n\nOut of scope: launch sequence (separate case question); competitive landscape (separate case question); pricing strategy (separate case question).",
+        "outOfScope": "Launch sequence; competitive landscape; pricing strategy."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "design review + partner review + 24-hour pre-read",
+        "risk": "low (analysis, not a regulated change)",
+        "postMerge": "pre-read by EOD Friday; partner sign-off; sensitivity analysis attached"
+      }
+    },
+    {
+      "id": "tx-3-dcf-model",
+      "voiceVersion": "Priya (EM) in 1:1: \"we're building a DCF for 3 acquisition targets. the IC meets in 4 weeks. can you build the base case DCF for the recommended target? make it actually useful — what does the IC need to see at minute 5, what does the IC need to see at minute 50.\"",
+      "ticketVersion": {
+        "title": "Build base-case DCF model for the recommended acquisition target (IC in 4 weeks)",
+        "type": "Analysis",
+        "priority": "P2",
+        "description": "The client is considering 3 acquisition targets (private, $1-5B range). The Investment Committee meets in 4 weeks. Goal: a base-case DCF model for the recommended target (per the case team's recommendation slide) that an IC member can read end-to-end in 30 minutes and have a clear answer to 'what is the NPV, what is the IRR, what are the assumptions'.\n\nAcceptance: 5-year unlevered DCF, WACC 8-12% sensitivity, terminal growth 2-3% sensitivity, free cash flow build from the target's audited financials, explicit assumption footnote for every input, base / bull / bear cases summarised on the ask slide.",
+        "outOfScope": "Refreshing the DCF for the 2 non-recommended targets; designing a new WACC methodology (separate case question); building a comparable companies analysis (separate case question)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (paired with the partner for IC pre-read)",
+        "risk": "low (analysis, not a regulated change)",
+        "postMerge": "pre-read by EOD before IC; partner sign-off; sensitivity analysis attached"
+      }
+    },
+    {
+      "id": "tx-4-slide-review-prompt",
+      "voiceVersion": "Jordan (TL) in slide review on deck v3: \"polish: the takeaway title has a typo. structure: the pyramid is inverted — the 'so what' is at the bottom, not the top. content: the LTV per segment is footnoted to the wrong dbt model version. otherwise the MECE is solid.\"",
+      "ticketVersion": {
+        "title": "Address slide review feedback on deck v3 (pyramid + footnote + polish)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on deck v3 before the partner sign-off. Three comment types were used: 1 polish, 1 structure, 1 content. Resolving structure + content is required for partner sign-off. Polish can be addressed if quick, otherwise 'sort it before steerco'.\n\nGoal: demonstrate the firm's slide-review conventions in your own slide titles and footnote style. The 24-hour pre-read is the social contract. The steerco is in 5 days.",
+        "outOfScope": "Refactoring unrelated slides in the same deck; adding a 4th slide that addresses an unrelated polish; requesting partner sign-off without addressing the structure + content comments first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a slide review, not a chat message)",
+        "ceremony": "slide review cycle (asynchronous) + partner sign-off",
+        "risk": "low",
+        "postMerge": "deck v4 → partner sign-off → 24-hour pre-read → 60-min steerco"
+      }
+    },
+    {
+      "id": "tx-5-stealth-question",
+      "voiceVersion": "Priya (EM) in #case-team: \"the client's CFO asked a 'stealth question' at the last steerco: 'can we re-segment the customer base by lifetime value?'. the real question is 'how do I cut the 2027 marketing budget by 30%?'. we missed it. the next steerco is in 2 weeks. who picks this up, who puts the stealth question on the synthesis slide, who rewrites the ask? owner: each EM.\"",
+      "ticketVersion": {
+        "title": "Re-segment customer base by LTV to answer stealth '30% budget cut' question",
+        "type": "Analysis",
+        "priority": "P1",
+        "description": "The client's CFO asked a stealth question at the last steerco: 'can we re-segment the customer base by lifetime value?'. The real question — the 'so what' — is 'how do I cut the 2027 marketing budget by 30%?'. The case team missed the stealth question last time. Goal: a re-segmentation that names the 'cut by 30%' ask, walks the CFO through the 3 MECE segments (with LTV per segment), and lands on a defensible recommendation.\n\nAcceptance: 5-slide deck with the stealth question named on the synthesis slide, the LTV-per-segment analysis, the 'cut by 30%' recommendation, and the action item with all four fields. Pre-read by EOD Friday. 24 hours before the steerco.",
+        "outOfScope": "Redesigning the segmentation framework; re-allocating the marketing budget (separate case question); reviewing the 2026 marketing spend (separate case question)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "case-team kickoff + partner review + 24-hour pre-read + 60-min steerco",
+        "risk": "low (analysis, not a regulated change)",
+        "postMerge": "pre-read by EOD Friday; partner sign-off; CFO follow-up scheduled"
+      }
+    }
+  ]
+}

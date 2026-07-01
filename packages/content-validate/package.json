@@ -1,0 +1,14 @@
+{
+  "name": "@dreamclerk/content-validate",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "tsx src/validate.ts",
+    "validate:crisis": "tsx src/validate-crisis-scenarios.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}

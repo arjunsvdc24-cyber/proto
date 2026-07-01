@@ -1,0 +1,52 @@
+{
+  "slug": "ai-ml-model-drift",
+  "track": "ai-ml",
+  "title": "Production sentiment model accuracy dropped overnight",
+  "durationMinutes": 15,
+  "company": "Orbit Labs",
+  "voice": "research-first",
+  "brief": "It's 09:14 UTC. The on-call rota page fired 6 minutes ago. The customer-feedback sentiment classifier (BERT-base, fine-tuned on support tickets, v3.2) was tracking at F1 = 0.87 in last night's eval. This morning's rolling-24h eval on live traffic shows F1 = 0.71. The dashboard is red. Support is starting to escalate — at least three customers have reported that tickets they marked 'angry' are being routed to the cheerful-response queue. The on-call AI engineer is unreachable for at least 40 minutes (in a code-freeze review).",
+  "facts": [
+    "Last deploy was 14 hours ago — a data-refresh PR, no model code changed.",
+    "Data-refresh pulled in 18,000 new labeled tickets, all from the EU region (we're US-trained).",
+    "The eval harness uses a held-out set that has not been updated since v3.0.",
+    "Two of the three angry-customer escalations are from the EU. The third is from the US but the customer used emoji-heavy text that wasn't in the training distribution.",
+    "The model is served from a single endpoint — no shadow or canary deploys set up."
+  ],
+  "decisions": [
+    {
+      "id": "rollback",
+      "label": "Roll the data refresh back, freeze the model on v3.2.",
+      "rationaleHint": "Restore last-known-good F1 in < 5 minutes. Buys time, but the data refresh was triggered by a real shift — rolling back means the eval drift will be back tomorrow.",
+      "score": 60,
+      "feedback": "Safe default. You restored the previous F1 (0.87) within minutes and gave support a stable model. Cost: the underlying distribution shift is unaddressed, so you'll be paged again in 24-48 hours. An Orbit Labs senior would pair this with a same-day postmortem ticket and a 4-hour hold on the data refresh."
+    },
+    {
+      "id": "retrain",
+      "label": "Hot-retrain v3.3 on the new data, ship via a manual canary at 10% traffic.",
+      "rationaleHint": "Most 'correct' long-term answer. Highest ceiling. Also highest risk in the next 15 minutes — you don't have canary infra and the training pipeline takes ~25 min.",
+      "score": 75,
+      "feedback": "Right instinct, wrong timing. The 10% canary is the right shape, but you don't have canary infra ready and the training pipeline will outlast your 15-min window. A senior would push for v3.3 in 6 hours via the normal release branch, not a hot-retrain during the incident. Score: 75 — you'd be praised for the instinct and coached on the timing."
+    },
+    {
+      "id": "hotfix-routing",
+      "label": "Patch the routing layer so EU tickets skip the classifier until v3.3 ships.",
+      "rationaleHint": "Treats the symptom (EU tickets misclassified) without touching the model. Fastest mitigation for the three customers screaming right now.",
+      "score": 90,
+      "feedback": "This is the Orbit Labs answer. You separated the user-impact surface (the router) from the model surface (the classifier) and shipped a 1-line config change in < 5 minutes. EU tickets now route by language and a simple lexicon until v3.3 lands. The model is still drifting; you filed the postmortem and queued the v3.3 retrain. You bought customer trust AND kept the long-term fix on the roadmap."
+    },
+    {
+      "id": "wait",
+      "label": "Page a second on-call, wait for them to acknowledge, then decide together.",
+      "rationaleHint": "Defers to team process. The clock keeps ticking. Three angry customers are still being misrouted.",
+      "score": 30,
+      "feedback": "By the book for a normal pager, wrong for a customer-impacting incident. MTTR (mean time to recovery) just went from < 5 min to ~40 min. Two more customers escalated in that window. The retrospective would call this out: when customers are actively being affected, the on-call owns the mitigation decision, not a committee."
+    }
+  ],
+  "voiceRules": [
+    "Use passive voice only when the AI system is the subject ('the model is drifting').",
+    "Refer to incidents by their detection timestamp, not their PR number.",
+    "Senior review happens after mitigation, not before."
+  ],
+  "relatedStandard": "model-card-guide"
+}

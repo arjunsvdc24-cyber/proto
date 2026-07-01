@@ -1,0 +1,36 @@
+{
+  "title": "Build the DCF model for the 3 acquisition targets (3 scenarios per target)",
+  "type": "Model",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 12,
+  "description": "The case team is evaluating 3 acquisition targets for a European specialty chemicals client. The deliverable is a DCF model for each of the 3 targets, with 3 scenarios per target (base, upside, downside). The model outputs enterprise value, equity value, IRR, and payback period. The model is the input to the acquisition recommendation. The model must be footnoted on every input. The model must be sensitivity-tested on the 3 most-uncertain assumptions. The model is reproducible: the same inputs produce the same outputs.\n\nAcceptance criteria:\n- [ ] Model is in `/cases/market-entry/analysis/03_dcf_model.md` with 3 tables (one per target)\n- [ ] Each target has 3 scenarios: base, upside, downside\n- [ ] Each scenario has 5-year revenue projection, 5-year EBITDA projection, 5-year free cash flow projection\n- [ ] Each scenario has WACC (with the build-up: risk-free rate, equity risk premium, beta, cost of debt, capital structure)\n- [ ] Each scenario has terminal growth rate (with the rationale: GDP growth, industry growth, market share)\n- [ ] Each scenario outputs: enterprise value, equity value (EV - net debt), IRR, payback period\n- [ ] Each scenario is sensitivity-tested on WACC (±1%), terminal growth (±0.5%), and EBITDA margin (±200 bps)\n- [ ] Every input is footnoted: source, document, page, date, dataset version\n- [ ] Every assumption is explicit: vintage, geography, business unit\n- [ ] Model is reviewed by the associate for arithmetic (no formula errors)\n- [ ] Model is reviewed by the EM for source quality and MECE compliance\n- [ ] Model is reviewed by the partner at the next partner review\n- [ ] Model is reproducible: same inputs → same outputs\n\nOut of scope:\n- Building the competitive landscape (separate ticket)\n- Building the market sizing (separate ticket)\n- Building the steerco deck (separate ticket, synthesis workstream)\n- The deal structure / financing (separate ticket, post-recommendation)",
+  "acceptanceCriteria": [
+    "Model is in /cases/market-entry/analysis/03_dcf_model.md",
+    "3 targets, each with 3 scenarios (base, upside, downside)",
+    "Each scenario has 5-year revenue, EBITDA, FCF projections",
+    "Each scenario has WACC build-up",
+    "Each scenario has terminal growth rate with rationale",
+    "Each scenario outputs EV, equity value, IRR, payback",
+    "Sensitivity: WACC ±1%, terminal growth ±0.5%, EBITDA ±200bps",
+    "Every input is footnoted",
+    "Every assumption is explicit",
+    "Model is reviewed by associate for arithmetic",
+    "Model is reviewed by EM for source quality and MECE",
+    "Model is reviewed by partner at next partner review",
+    "Model is reproducible"
+  ],
+  "resources": [
+    "/cases/market-entry/analysis/ (the analysis directory)",
+    "The 3 targets' most recent annual reports and audited financials (FY2022-FY2024)",
+    "The 3 targets' most recent investor presentations (FY2024)",
+    "The WACC build-up inputs: Damodaran's industry beta data, the client's WACC policy",
+    "The DCF template: /handbook/templates/dcf-model.md",
+    "The associate (work-stream lead for the finance workstream)",
+    "The EM (case-team lead, approving the model)",
+    "The partner (final reviewer at the next partner review)"
+  ],
+  "trackSlug": "finance",
+  "levelName": "intern",
+  "background": "The case team is evaluating 3 acquisition targets for a European specialty chemicals client. The deliverable is a DCF model for each target, with 3 scenarios per target. The model outputs EV, equity value, IRR, and payback period. The model is the input to the acquisition recommendation."
+}

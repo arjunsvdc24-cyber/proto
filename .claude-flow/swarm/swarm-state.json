@@ -1,0 +1,50 @@
+{
+  "swarms": {
+    "swarm-1782238083890-wxwr82": {
+      "swarmId": "swarm-1782238083890-wxwr82",
+      "topology": "hybrid",
+      "maxAgents": 8,
+      "status": "terminated",
+      "agents": [
+        "w5-builder",
+        "w5-code-reviewer",
+        "w5-security-reviewer",
+        "w5-tester",
+        "w5-coordinator"
+      ],
+      "tasks": [],
+      "config": {
+        "topology": "hybrid",
+        "maxAgents": 8,
+        "strategy": "specialized",
+        "communicationProtocol": "message-bus",
+        "autoScaling": true,
+        "consensusMechanism": "majority"
+      },
+      "createdAt": "2026-06-23T18:08:03.890Z",
+      "updatedAt": "2026-06-24T06:42:39.448Z",
+      "pid": 23320,
+      "terminationReason": "host process 23320 exited"
+    },
+    "swarm-1782283359447-1rxnvb": {
+      "swarmId": "swarm-1782283359447-1rxnvb",
+      "topology": "hierarchical",
+      "maxAgents": 10,
+      "status": "running",
+      "agents": [],
+      "tasks": [],
+      "config": {
+        "topology": "hierarchical",
+        "maxAgents": 10,
+        "strategy": "specialized",
+        "communicationProtocol": "message-bus",
+        "autoScaling": true,
+        "consensusMechanism": "majority"
+      },
+      "createdAt": "2026-06-24T06:42:39.447Z",
+      "updatedAt": "2026-06-24T06:42:39.447Z",
+      "pid": 18572
+    }
+  },
+  "version": "3.0.0"
+}

@@ -1,0 +1,36 @@
+{
+  "trackSlug": "product-management",
+  "levelName": "junior",
+  "title": "Run the v2 experiment retro (14-day test, 4 segments, kill decision)",
+  "type": "Retro",
+  "priority": "P1",
+  "difficulty": 3,
+  "estimatedHours": 12,
+  "description": "The product team is running the v2 experiment retrospective for the newsletter A/B test. The retro is at the kill date, with the lift, the CI, the p-value, the cohort size, the test duration, the kill decision. The retro is the source of truth for the studio's playbook. The retro ships in 14 days. The retro is killed in 30 days if the next experiment does not ship.\n\nAcceptance criteria:\n- [ ] Retro is in `/products/newsletter/retros/v2-experiment.md`\n- [ ] Retro has 5 sections: Experiment, Result, Decision, Learnings, Next Experiment\n- [ ] Experiment is 1 paragraph, the hypothesis, the metric, the cohort, the kill date\n- [ ] Result is 1 paragraph, the lift, the CI, the p-value, the cohort size, the test duration\n- [ ] Decision is 1 paragraph, ship-it or kill-it, with the rationale, the next experiment, the next cohort\n- [ ] Learnings is 1 paragraph, what worked, what did not, what we ship differently next time\n- [ ] Next Experiment is 1 paragraph, the next hypothesis, the next metric, the next cohort, the next kill date\n- [ ] Retro is reviewed by the PM for the falsifiable hypothesis, the metric, the kill date\n- [ ] Retro is reviewed by the data team for the cohort size, the statistical power, the test duration\n- [ ] Retro is reviewed by the brand lead for the brand fit, the voice, the design\n- [ ] Retro is approved (LGTM) by the founder before the next experiment starts\n- [ ] Retro is published on the studio wiki, with the lift, the CI, the p-value, the decision\n\nOut of scope:\n- The v1 experiment retro (separate ticket, shipped)\n- The v3 experiment (separate ticket, post-retro)\n- The paywall experiment (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "Retro is in /products/newsletter/retros/v2-experiment.md",
+    "Retro has 5 sections: Experiment, Result, Decision, Learnings, Next Experiment",
+    "Experiment is 1 paragraph, hypothesis, metric, cohort, kill date",
+    "Result is 1 paragraph, lift, CI, p-value, cohort size, duration",
+    "Decision is 1 paragraph, ship-it or kill-it, with rationale, next experiment",
+    "Learnings is 1 paragraph, what worked, what did not, what to ship differently",
+    "Next Experiment is 1 paragraph, next hypothesis, metric, cohort, kill date",
+    "Retro is reviewed by PM for hypothesis, metric, kill date",
+    "Retro is reviewed by data team for cohort size, power, duration",
+    "Retro is reviewed by brand lead for brand fit, voice, design",
+    "Retro is approved (LGTM) by founder before next experiment",
+    "Retro is published on studio wiki with lift, CI, p-value, decision"
+  ],
+  "resources": [
+    "/products/newsletter/retros/ (the retros directory)",
+    "The Pulse retro template: /handbook/templates/retro.md",
+    "The falsifiable hypothesis template: /handbook/templates/hypothesis.md",
+    "The cohort definition template: /handbook/templates/cohort.md",
+    "The kill date policy: /handbook/kill-date-policy.md",
+    "The PM (product lead, approving the retro)",
+    "The data team (cohort and power review)",
+    "The brand lead (brand fit review)",
+    "The founder (final approver)"
+  ],
+  "background": "The product team is running the v2 experiment retrospective for the newsletter A/B test. The retro is at the kill date, with the lift, the CI, the p-value, the cohort size, the test duration, the kill decision. The retro is the source of truth for the studio's playbook."
+}

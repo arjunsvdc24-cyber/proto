@@ -1,0 +1,13 @@
+{
+  "slug": "nexara",
+  "name": "Nexara",
+  "domain": "Fintech — Payments Infrastructure",
+  "tagline": "Payments infrastructure for the next billion",
+  "description": "Bangalore-headquartered payments infrastructure company building payment gateways, payouts, UPI rails, reconciliation, and fraud detection for 200,000+ businesses across India and SEA. Processes 1.2B transactions/month. 180 people across Bangalore, Singapore, Dubai. Founded 2018 by ex-Razorpay engineers.",
+  "voice": "ship-fast",
+  "isPublished": true,
+  "culture": "Move fast, ship often, own your stack. Speed over perfection. Every change goes through PR. Blameless postmortems. Async-by-default. We hire for ownership and ship in production on day 1.",
+  "techStack": ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "AWS", "Terraform", "Jest", "OpenTelemetry", "Prometheus", "Grafana"],
+  "brandColor": "#F25C24",
+  "historyMarkdown": "# Nexara — A few words\n\nNexara is a Bangalore-headquartered payments infrastructure company. We build the rails that move money for 200,000+ businesses across India and SEA — payment gateways, payouts, UPI rails, reconciliation, fraud detection.\n\nWe were founded in 2018 by two ex-Razorpay engineers who wanted to ship faster and own more of the stack. The team has grown to 180 people across Bangalore, Singapore, and Dubai. We process 1.2 billion transactions a month.\n\nWe don't do 'move fast and break things'. We do 'move fast and roll back cleanly'. Production reliability is non-negotiable. Every engineer is on-call. Every incident has a postmortem. Every postmortem has follow-ups.\n\nThe team has shipped to production on day 1 since the day we were founded. Your first PR will be reviewed by someone whose name is in the founders' chat. Your first ticket will reference a real production endpoint.\n"
+}

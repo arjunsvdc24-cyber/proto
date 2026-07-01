@@ -1,0 +1,92 @@
+{
+  "companySlug": "greenstack",
+  "exerciseTitle": "Methodology Translation Lab",
+  "intro": "The same climate-fintech methodology, said two ways. Read both, then write the open-source PR in your own words. The whole point of this exercise: real climate-fintech collectives write methodologies differently by science leads, policy leads, and risk owners. You need to read all three voices and produce one open-source PR that the peer-review window can validate.",
+  "exercises": [
+    {
+      "id": "tx-1-scope1-emissions",
+      "voiceVersion": "Mariana (co-founder) in #collective-standup: \"we have 3 customers asking for a Scope 1 emissions methodology. the IPCC AR6 chapter is WG1 §7.3.2, the GHG Protocol scope is Scope 1, the SBTi target is 1.5C-aligned. this is a P1, the open-source PR ships behind a feature flag, default false in production for 14 days shadow mode. owner: the data-science pod. due: end of sprint. tracker: the methodology index.\"",
+      "ticketVersion": {
+        "title": "Ship Scope 1 emissions methodology (IPCC AR6 WG1 §7.3.2, SBTi 1.5C-aligned)",
+        "type": "Research",
+        "priority": "P1",
+        "description": "Three customers have asked for a Scope 1 emissions methodology. The IPCC AR6 chapter is WG1 §7.3.2 (Direct Emissions). The GHG Protocol scope is Scope 1 (direct emissions from owned or controlled sources). The SBTi target is 1.5C-aligned (per SBTi FLAG guidance for land-based emissions). The open-source PR ships behind a feature flag (scope1_methodology_v1, default false in production).\n\nAcceptance: methodology note with IPCC AR6 chapter citation, GHG Protocol scope reference, SBTi target validation; dataset card with source, size, splits, curation, license (CC-BY-4.0); peer-review path opened on GitHub Discussions with a 14-day comment window; 3-approver sign-off (engineering + compliance + risk).\n\nShadow mode for 14 days: run the methodology in production with no customer impact, only metrics. Compare daily against the incumbent. Promote to on after 14 days if the daily delta is < 0.01% on emissions accuracy.\n\nOut of scope: Scope 2 methodology (separate ticket); Scope 3 methodology (separate ticket); SBTi target re-architecting (separate ticket).",
+        "outOfScope": "Scope 2 methodology; Scope 3 methodology; SBTi target re-architecting."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "collective kickoff + methodology review + 3-approver sign-off + 14-day peer-review window + open-source release",
+        "risk": "high (methodology change; SBTi gate change; open license)",
+        "postMerge": "shadow mode 14 days → 3-approver sign-off (engineering + compliance + risk) → open-source release → peer-review on GitHub Discussions"
+      }
+    },
+    {
+      "id": "tx-2-dataset-card",
+      "voiceVersion": "Tom (co-founder + TL) in design-review: \"we need a dataset card template for every dataset in the open-source core. sections: source, size, splits, curation, license (Apache 2.0 by default, CC-BY-4.0 for data), PII handling, citation. ship behind a template flag in the open-source repo, default on for new datasets. don't conflate with the methodology note — that's a separate file.\"",
+      "ticketVersion": {
+        "title": "Add dataset card template to open-source core",
+        "type": "Feature",
+        "priority": "P2",
+        "description": "Implement a dataset card template in the open-source core. Sections: source, size, splits, curation, license (Apache 2.0 for code, CC-BY-4.0 for data), PII handling, citation. Ship behind a template flag, default on for new datasets. Audit deadline: next dataset card review.\n\nOut of scope: methodology note template (separate file, separate ticket); PII redaction pipeline (separate ticket); citation graph (separate ticket).",
+        "outOfScope": "Methodology note template; PII redaction pipeline; citation graph."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "design review + open-source PR + 3-approver sign-off + peer-review window",
+        "risk": "low (template, not a methodology)",
+        "postMerge": "roll out to collective via open-source repo; track adoption in async weekly update"
+      }
+    },
+    {
+      "id": "tx-3-policy-brief",
+      "voiceVersion": "Mariana (co-founder) in 1:1: \"we have 4 policy briefs sitting at the 14-day peer-review mark without a sign-off. that's a collective failure, not a nit. can you run the peer-review summary against all 4 and produce the brief? aim for what the EU Commission needs to see, not what you wished you'd recorded in hindsight.\"",
+      "ticketVersion": {
+        "title": "Run peer-review summary against 4 policy briefs past 14-day mark",
+        "type": "Control",
+        "priority": "P2",
+        "description": "Four policy briefs (ticket references in /collective/policy-briefs/2026-policy-*) are past the standard 14-day peer-review duration without a recorded sign-off. This is a collective failure per the open-source release policy (GreenStack Open-Source Release Policy §3.2). Goal: a peer-review summary the EU Commission can read end-to-end and verify the policy brief still holds.\n\nAcceptance: peer-review summary per brief (4 summaries), each naming: the IPCC AR6 chapter check, the SBTi target validation, the GHG Protocol scope check, the EU CSRD metric alignment, the open-source license declaration, the next peer-review date. Summaries attached to each originating ticket at close. EU Commission walkthrough scheduled.",
+        "outOfScope": "Redesigning the policy-brief framework; promoting any of the 4 briefs to EU Commission delivery (separate ticket); adding new policy briefs (separate ticket)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (paired with Fatima for policy walkthrough)",
+        "risk": "medium (collective failure remediation; EU Commission exposure)",
+        "postMerge": "EU Commission walkthrough → schedule next quarterly peer-review → close the originating tickets"
+      }
+    },
+    {
+      "id": "tx-4-pr-review-prompt",
+      "voiceVersion": "Tom (co-founder + TL) in PR review on methodology note: \"nit: cite the IPCC chapter in the heading. question: which SBTi target is this aligned to? blocking: please add a dataset card for the input data. control: the open-source license declaration is missing — `control:` blocking until added. otherwise LGTM, the methodology is sound.\"",
+      "ticketVersion": {
+        "title": "Address PR review feedback on methodology note (SBTi + dataset card + license)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on PR #methodology before the 3-approver sign-off. Four comment types were used: 1 nit, 1 question, 1 blocking, 1 control. Resolving blocking + control is required for merge; both are routed to the second-line approver (policy lead) + risk approver (co-founder).\n\nGoal: demonstrate the collective's review-voice conventions in your own commit messages and follow-up review replies. The methodology is the contract. The peer-review is the contract enforcer. The open-source license is the default.",
+        "outOfScope": "Refactoring unrelated code in the same PR; adding a 4th commit that addresses an unrelated nit; requesting a re-review without addressing the blocking + control comments first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a code review, not a chat message)",
+        "ceremony": "PR review cycle (asynchronous) + 3-approver sign-off chain",
+        "risk": "high (control comment; second-line approver required)",
+        "postMerge": "PR merge → 14-day shadow mode → 3-approver sign-off (engineering + compliance + risk) → open-source release → peer-review on GitHub Discussions"
+      }
+    },
+    {
+      "id": "tx-5-carbon-budget-update",
+      "voiceVersion": "Mariana (co-founder) in #collective-announce: \"the IPCC AR6 carbon budget update just dropped. we have 6 years left at current emissions. this is debt and a collective failure. update the open-source core's carbon budget metric, owner: each co-founder, due end of sprint. tracker: the methodology index.\"",
+      "ticketVersion": {
+        "title": "Update open-source core carbon budget metric to IPCC AR6 2026 update (6 years remaining)",
+        "type": "Control",
+        "priority": "P2",
+        "description": "The IPCC AR6 carbon budget update just dropped. We have 6 years left at current emissions. The open-source core currently reflects the 2024 carbon budget (8 years remaining). This is debt and a collective failure (over-retention increases methodology risk; under-retention violates SBTi gate). Goal: update the carbon budget metric to the 2026 IPCC AR6 update across the open-source core, the methodology index, and the EU Commission dashboard.\n\nAcceptance: methodology index shows 6 years remaining, SBTi 1.5C target validated, GHG Protocol scope 1+2+3 totals aligned, EU CSRD metric updated, 3-approver sign-off (engineering + compliance + risk), CEO sign-off. Peer-review window opens on GitHub Discussions.",
+        "outOfScope": "Refreshing the SBTi target itself (separate ticket); redesigning the carbon budget methodology (separate ticket); re-architecting the EU Commission dashboard (separate ticket)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "collective kickoff + 3-approver sign-off + 14-day peer-review window + open-source release",
+        "risk": "critical (carbon budget change; SBTi gate change; CEO sign-off required)",
+        "postMerge": "3-approver sign-off → CEO sign-off → open-source release → EU Commission walkthrough"
+      }
+    }
+  ]
+}

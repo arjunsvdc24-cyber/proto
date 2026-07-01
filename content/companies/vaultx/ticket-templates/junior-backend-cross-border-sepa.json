@@ -1,0 +1,36 @@
+{
+  "title": "Build SEPA Instant Credit Transfer (SCT Inst) integration for EU corridor",
+  "type": "Feature",
+  "priority": "P1",
+  "difficulty": 4,
+  "estimatedHours": 18,
+  "description": "VaultX currently supports SEPA Credit Transfer (SCT, T+1 settlement) for the EU corridor. The product team has approved adding SEPA Instant Credit Transfer (SCT Inst, 10-second settlement, 24/7/365) for the EU corridor, per the European Payments Initiative (EPI) and PSD2 Article 28 strong-customer-authentication requirements. SCT Inst requires adherence to the SEPA Instant Credit Transfer Scheme Rulebook (2024 version, published by the European Payments Council).\n\nThe integration involves 3 new partner bank connections (BNP Paribas, Deutsche Bank, ING — ING is already integrated for SCT) and a new realtime settlement engine that connects to the TARGET Instant Payment Settlement (TIPS) platform operated by the Eurosystem.\n\nContext: This is a Critical-risk change (CONTROLLER-CORRIDOR-EU-005). The PRD is approved, the regulatory brief is approved (PSD2 Article 28 + EPI Rulebook + DNB CDD for outbound remittance), the RFC is approved, and the design doc is in review. The implementation is the next milestone.\n\nAcceptance criteria:\n- [ ] New Python service in services/corridor/eu/instant.py (the SCT Inst handler)\n- [ ] Integration with BNP Paribas SCT Inst endpoint (sandbox + production)\n- [ ] Integration with Deutsche Bank SCT Inst endpoint (sandbox + production)\n- [ ] Reuse existing ING integration (no changes needed, just routing)\n- [ ] Realtime settlement engine in services/settlement/tips.py (TIPS connection)\n- [ ] PSD2 Article 28 strong-customer-authentication: SCA applied to every SCT Inst transaction (no exemptions — VaultX policy is no SCA exemptions for remittance)\n- [ ] AML screening (per CONTROLLER-AML-014) is applied to every SCT Inst transaction before settlement, with a 24-hour quarantine for any transaction that fails the sanctions list\n- [ ] Transaction limit: €100,000 per transaction (per SEPA Instant Credit Transfer Scheme Rulebook 2024 §4.3)\n- [ ] Customer notification: SMS + email + in-app notification on every SCT Inst transaction completion (T+10 seconds target)\n- [ ] Reconciliation: every SCT Inst transaction must reconcile within 30 seconds against the partner bank statement and the VaultX ledger (CONTROLLER-LEDGER-031)\n- [ ] Compensating transaction pair: every SCT Inst write has a paired reversal (CONTROLLER-LEDGER-003)\n- [ ] Audit log: every SCT Inst transaction logs the EPC SCT Inst reference, the partner bank reference, the TIPS reference, the VaultX ledger reference, the AML screening result, the SCA result, and the customer notification status\n- [ ] Control tests cover: SCA success/failure, AML success/failure, limit enforcement, reconciliation success/mismatch, compensating transaction pair, audit log completeness\n- [ ] Shadow mode in production for 60 days per the standard new-region window (no customer money flows through, only metrics)\n- [ ] Evidence attached to PR: control test output, sample SCT Inst transaction, sample audit log line, sample reconciliation line\n- [ ] CAB approval: Critical-risk change → 3 approvers (engineering + compliance + risk), 7-day pre-deploy window, DNB pre-notification\n- [ ] Rollback plan attached: feature flag OFF, routing reverts to SCT (T+1), no ledger action taken during revert window\n\nOut of scope:\n- SCT Inst for non-EUR currencies (separate ticket, separate CAB)\n- TIPS-to-other-RTGS integration (separate ticket, separate CAB)\n- Customer-facing UI changes (separate product ticket)",
+  "acceptanceCriteria": [
+    "Python service in services/corridor/eu/instant.py",
+    "BNP Paribas + Deutsche Bank integrations (sandbox + production)",
+    "ING routing reuse (no changes)",
+    "TIPS connection in services/settlement/tips.py",
+    "PSD2 Article 28 SCA on every transaction (no exemptions)",
+    "AML screening per CONTROLLER-AML-014, 24-hour quarantine on sanctions hit",
+    "€100,000 per-transaction limit (Rulebook §4.3)",
+    "Customer notification T+10s via SMS + email + in-app",
+    "Reconciliation within 30s (CONTROLLER-LEDGER-031)",
+    "Compensating transaction pair (CONTROLLER-LEDGER-003)",
+    "Audit log: EPC reference, partner reference, TIPS reference, ledger reference, AML, SCA, notification",
+    "Control tests cover all 6 success/failure paths",
+    "Shadow mode 60 days (no customer money flow)",
+    "CAB: Critical-risk, 3 approvers, 7-day pre-deploy, DNB pre-notification",
+    "Rollback plan attached"
+  ],
+  "resources": [
+    "services/corridor/eu/instant.py (the new SCT Inst handler)",
+    "services/settlement/tips.py (the TIPS connection)",
+    "lib/banks/bnp.py, lib/banks/deutsche.py (new partner integrations)",
+    "docs/regulatory/sepa-instant-rulebook-2024.md (the rulebook)",
+    "docs/regulatory/psd2-article-28.md (the SCA clause)",
+    "docs/runbooks/corridor-eu.md (the on-call runbook)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "junior",
+  "background": "VaultX currently supports SEPA Credit Transfer (T+1) for the EU corridor. The product team has approved adding SEPA Instant Credit Transfer (10-second settlement, 24/7) per PSD2 Article 28 and the SEPA Instant Credit Transfer Scheme Rulebook 2024."
+}

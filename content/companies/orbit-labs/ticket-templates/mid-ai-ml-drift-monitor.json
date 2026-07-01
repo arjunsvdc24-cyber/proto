@@ -1,0 +1,29 @@
+{
+  "title": "Add data-drift monitoring to the IssueCluster v2 inference pipeline",
+  "type": "Feature",
+  "priority": "P1",
+  "difficulty": 4,
+  "estimatedHours": 12,
+  "description": "IssueCluster v2 was released in March. The inference pipeline logs every prediction (input text, output cluster, confidence) but does not monitor for data drift. Over time, the distribution of incoming tickets can shift (new product launches, new slang, new customer segments), and the model's F1 can degrade silently. The PI has requested a drift monitor on the inference pipeline so the model team gets a Slack alert when the drift exceeds a threshold. The mid-level ML engineer owns the drift monitor. The fix is to add a daily batch job that compares the distribution of incoming tickets (last 24h) to the held-out test set distribution, compute the KL divergence, and alert the on-call if the KL divergence exceeds 0.1. The job is saved to /experiments/issuecluster/monitoring/drift_daily.py and runs on the lab's Airflow instance.\n\nAcceptance criteria:\n- [ ] /experiments/issuecluster/monitoring/drift_daily.py exists and runs on Airflow\n- [ ] The job computes KL divergence between incoming tickets (last 24h) and held-out test set\n- [ ] The job posts a Slack alert to #ml-on-call if KL divergence > 0.1\n- [ ] The job writes the daily KL divergence to /experiments/issuecluster/monitoring/drift_log.csv\n- [ ] The drift monitor is documented in the Model Card Guide monitoring section\n- [ ] A test fixture (a synthetic distribution shift) is included and the test passes\n- [ ] The on-call runbook is updated with the new alert\n- [ ] The PI reviews the runbook (sign-off in the PR)\n- [ ] The lab notebook entry is updated: date, owner, link to the job\n\nOut of scope:\n- Real-time drift monitoring (separate ticket, separate thrust)\n- Drift monitoring for SentimentTrack (separate ticket)\n- Auto-retraining on drift (separate ticket, separate thrust)",
+  "acceptanceCriteria": [
+    "Drift monitor at /experiments/issuecluster/monitoring/drift_daily.py running on Airflow",
+    "KL divergence computed daily against held-out test set",
+    "Slack alert to #ml-on-call if KL divergence > 0.1",
+    "Daily KL divergence logged to drift_log.csv",
+    "Drift monitor documented in Model Card Guide",
+    "Synthetic-distribution-shift test passes",
+    "On-call runbook updated with new alert",
+    "PI sign-off in the PR",
+    "Lab notebook entry updated"
+  ],
+  "resources": [
+    "/experiments/issuecluster/ (the model root)",
+    "/docs/handbook/model-card-guide.md (the monitoring section)",
+    "/docs/handbook/research-handbook.md (the Airflow conventions)",
+    "The lab Airflow instance (deployment target)",
+    "The PI (runbook review)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "mid",
+  "background": "IssueCluster v2 was released in March. The inference pipeline logs every prediction (input text, output cluster, confidence) but does not monitor for data drift. Over time, the distribution of incoming tickets can shift (new product launches, new slang, new customer segments), and the model's F1 can degrade silently. The PI has requested a drift monitor on the inference pipeline so the model team gets a Slack alert when the drift exceeds a threshold. The mid-level ML engineer owns the drift monitor. The fix is to add a daily batch job that compares the distribution of incoming tickets (last 24h) to the held-out test set distribution, compute the KL divergence, and alert the on-call if the KL divergence exceeds 0.1. The job is saved to /experiments/issuecluster/monitoring/drift_daily.py and runs on the lab's Airflow instance."
+}

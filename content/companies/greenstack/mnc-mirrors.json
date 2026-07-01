@@ -1,0 +1,84 @@
+{
+  "mirrors": [
+    {
+      "name": "Microsoft Sustainability",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Watershed",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Patch",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Persefoni",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "OpenClimateFix",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Climate-Finance-INV",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Schneider Electric ESG",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Patagonia Footprint",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "SBTi",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "IPCC AR6",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "GHG Protocol",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "CDP",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "TCFD",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "EU CSRD",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "EU CBAM",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "UN SDG",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "EU Green Deal",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Science Based Targets initiative",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Open Climate Fix",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Climate Action Tracker",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "mirrors": [
+    {
+      "name": "ProPublica",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "The Guardian",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "The New York Times",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "The Washington Post",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "The Marshall Project",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "The Intercept",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Bellingcat",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "The Markup",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Rest of World",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Pulitzer Center",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Reporters Committee for Press Freedom",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Committee to Protect Journalists",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "International Consortium of Investigative Journalists",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "OCCRP",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Reuters Institute",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Tow Center for Digital Journalism",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Nieman Foundation",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Pulitzer Prize",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "George Polk Award",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    },
+    {
+      "name": "Peabody Award",
+      "relevance": "public reference for open-source climate tooling and policy frameworks"
+    }
+  ]
+}

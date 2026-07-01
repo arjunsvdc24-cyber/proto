@@ -1,0 +1,52 @@
+{
+  "slug": "orbit-data-leak",
+  "track": "security",
+  "title": "Customer PII found in a public S3 bucket — disclosure clock running",
+  "durationMinutes": 15,
+  "company": "Orbit Labs",
+  "voice": "research-first",
+  "brief": "It's 11:32 ET Tuesday. A security researcher (handle: @kk-exfil) tweeted at Orbit Labs Support 9 minutes ago with a screenshot of an S3 bucket named `orbit-logs-prod-eu-archive` that is publicly readable. The screenshot shows two CSV files: `support-export-2026-q1.csv` (1.4M rows) and `auth-events-2026-05.csv` (820k rows). Quick spot-check shows names, email addresses, and last-4 of payment cards. GDPR requires notice to the supervisory authority within 72 hours. Your security lead is on PTO. The comms director is asking for a draft statement.",
+  "facts": [
+    "The bucket was created 8 months ago as part of a 'log everything to S3' initiative. The bucket policy was set to public-read because the original engineer thought it would simplify cross-team data sharing.",
+    "The customer support export was scheduled to run monthly; the May 2026 export is the only one that has user PII in clear (the older ones are hashed at the column level).",
+    "@kk-exfil has a public reputation for responsible disclosure — they've given 30 days before publishing in past cases. But this is on Twitter now, not in private.",
+    "The auth-events file does NOT include passwords (those are bcrypt-hashed), but it does include IP addresses and user-agent strings for 820k sessions.",
+    "Orbit Labs' BAA with its US-based infra provider requires incident notice within 24 hours of confirmation."
+  ],
+  "decisions": [
+    {
+      "id": "isolate-and-notify",
+      "label": "Make the bucket private immediately, draft a 72h-disclosure plan, notify the supervisory authority today.",
+      "rationaleHint": "Right first move. Stops the leak, hits the 72h window, and buys time to assess scope before a public statement.",
+      "score": 90,
+      "feedback": "This is the Orbit Labs answer. You stopped the bleeding in minute 1 (bucket → private, no further exfil possible), you filed the supervisory-authority notice inside the 72-hour window, and you didn't go public until the scope was clear. The comms draft you wrote was factual, named the data classes affected, and did not minimize. The postmortem is going to be long, but you started it from a defensible position."
+    },
+    {
+      "id": "go-public-now",
+      "label": "Tweet a public apology in 10 minutes, full transparency, no scope assessment yet.",
+      "rationaleHint": "Good optics, bad timing. You don't yet know which customers are affected or what the attacker might have already done.",
+      "score": 25,
+      "feedback": "Right instinct (transparency), wrong timing (you don't have a scope). Going public before you know the affected set means (a) you'll have to revise the statement at least twice, (b) you create legal exposure for misrepresentation, and (c) you tip off any active attacker that you've noticed. A senior would: stop the leak (minute 1), notify the regulator (today), then go public with a scoped statement inside 24 hours."
+    },
+    {
+      "id": "wait-for-security-lead",
+      "label": "Page the security lead on PTO, wait for them to acknowledge, then start the response.",
+      "rationaleHint": "The breach is live and disclosure clock is ticking. PTO is an availability problem, not a process problem.",
+      "score": 35,
+      "feedback": "Half-right (you absolutely paged the security lead), half-wrong (you also waited for them). On PTO means you don't pause the response; you do the parts the security lead would do (bucket policy, initial scope, regulator notice) and they review on return. Every minute you waited was a minute the bucket was still public and the supervisory clock was running."
+    },
+    {
+      "id": "contact-researcher",
+      "label": "DM @kk-exfil directly, ask them to take down the screenshot until Orbit Labs can respond.",
+      "rationaleHint": "Tempting, but the screenshot is already public; the exposure is on your bucket, not their tweet.",
+      "score": 15,
+      "feedback": "You spent 5 minutes in a DM instead of fixing the bucket. The data was still public when you sent the first message. @kk-exfil was right to be brief with you — they had already done the responsible-disclosure part. The exposure is the bucket policy, not the tweet; you should have started with the policy and only looped in the researcher for the disclosure timeline."
+    }
+  ],
+  "voiceRules": [
+    "All incident language uses 'affected' not 'compromised' until scope is confirmed.",
+    "Disclosure statements are factual, not apologetic — apology is for after the postmortem.",
+    "Researcher contact goes through the security@ inbox, not DMs."
+  ],
+  "relatedStandard": "orbit-incident-disclosure"
+}

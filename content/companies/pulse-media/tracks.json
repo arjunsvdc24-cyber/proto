@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "frontend",
+    "name": "Frontend Engineering",
+    "description": "Next.js + React + TypeScript. Vercel + Supabase. You ship a v1 in 14 days, you A/B test the headline in 7, you kill the page in 30 if it doesn't convert. The metric is the conversion rate, the LCP, the CLS, the time-to-interactive. The user is the reader, the subscriber, the churned visitor. You build the page. You measure the page. You ship the page. You kill the page.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the studio's tech stack: Next.js + React + TypeScript. Vercel + Supabase. You ship a v1 in 14 days, you A/B test the headline in 7, you kill the page in 30 if it doesn't convert. The metric is the conversion rate, the LCP, the CLS, the time-to-interactive. The user is the reader, the subscriber, the churned visitor. You build the page. You measure the page. You ship the page. You kill the page.",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day PRD, a kill-date postmortem",
+      "Working knowledge of the studio's metric stack: Mixpanel, Segment, Posthog, Hotjar, Customer.io, or Plausible",
+      "Comfort with the studio's design system: Figma, Inter, Source Serif Pro, or Webflow",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the 12-experiments-per-quarter velocity"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, and a kill date",
+      "Run an A/B test in 7-14 days, with a 50/50 split, a sample size, a statistical power of 80%, a 95% CI, and a kill date",
+      "Kill the v1 in 30 days if the metric does not move, with a clean postmortem at the kill date",
+      "Own the metric, the cohort, the kill date, the LTV/CAC, the activation rate, the retention curve, the LCP, the CLS",
+      "Defend the v1 in the v1 review, defend the experiment in the experiment retro, defend the brand in the brand critique",
+      "Write the falsifiable hypothesis, the PRD, the experiment brief, the postmortem, with the studio's voice"
+    ]
+  },
+  {
+    "slug": "ui-ux-design",
+    "name": "UI/UX & Brand Design",
+    "description": "Figma + Framer + Webflow. You design the v1 in 5 days, you prototype the experiment in 2, you ship the variant in 1. The metric is the click-through rate, the signup conversion, the time-on-page, the scroll depth. The reader is the user. You design the page. You prototype the page. You ship the page. You kill the page.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the studio's tech stack: Figma + Framer + Webflow. You design the v1 in 5 days, you prototype the experiment in 2, you ship the variant in 1. The metric is the click-through rate, the signup conversion, the time-on-page, the scroll depth. The reader is the user. You design the page. You prototype the page. You ship the page. You kill the page.",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day PRD, a kill-date postmortem",
+      "Working knowledge of the studio's metric stack: Mixpanel, Segment, Posthog, Hotjar, Customer.io, or Plausible",
+      "Comfort with the studio's design system: Figma, Inter, Source Serif Pro, or Webflow",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the 12-experiments-per-quarter velocity"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, and a kill date",
+      "Run an A/B test in 7-14 days, with a 50/50 split, a sample size, a statistical power of 80%, a 95% CI, and a kill date",
+      "Kill the v1 in 30 days if the metric does not move, with a clean postmortem at the kill date",
+      "Own the metric, the cohort, the kill date, the LTV/CAC, the activation rate, the retention curve, the LCP, the CLS",
+      "Defend the v1 in the v1 review, defend the experiment in the experiment retro, defend the brand in the brand critique",
+      "Write the falsifiable hypothesis, the PRD, the experiment brief, the postmortem, with the studio's voice"
+    ]
+  },
+  {
+    "slug": "marketing",
+    "name": "Growth Marketing",
+    "description": "Customer.io + ConvertKit + Segment + Mixpanel. You launch a campaign in 7 days, you A/B test the subject line in 2, you ship the next campaign in 14. The metric is the open rate, the click rate, the conversion rate, the LTV/CAC. The user is the subscriber. You write the email. You measure the email. You ship the email. You kill the email.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the studio's tech stack: Customer.io + ConvertKit + Segment + Mixpanel. You launch a campaign in 7 days, you A/B test the subject line in 2, you ship the next campaign in 14. The metric is the open rate, the click rate, the conversion rate, the LTV/CAC. The user is the subscriber. You write the email. You measure the email. You ship the email. You kill the email.",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day PRD, a kill-date postmortem",
+      "Working knowledge of the studio's metric stack: Mixpanel, Segment, Posthog, Hotjar, Customer.io, or Plausible",
+      "Comfort with the studio's design system: Figma, Inter, Source Serif Pro, or Webflow",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the 12-experiments-per-quarter velocity"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, and a kill date",
+      "Run an A/B test in 7-14 days, with a 50/50 split, a sample size, a statistical power of 80%, a 95% CI, and a kill date",
+      "Kill the v1 in 30 days if the metric does not move, with a clean postmortem at the kill date",
+      "Own the metric, the cohort, the kill date, the LTV/CAC, the activation rate, the retention curve, the LCP, the CLS",
+      "Defend the v1 in the v1 review, defend the experiment in the experiment retro, defend the brand in the brand critique",
+      "Write the falsifiable hypothesis, the PRD, the experiment brief, the postmortem, with the studio's voice"
+    ]
+  },
+  {
+    "slug": "product-management",
+    "name": "Product Management",
+    "description": "Linear + Notion + Loom + Posthog. You write the PRD in 3 days, you ship the v1 in 14, you measure the metric in 7. The metric is the North Star, the activation rate, the retention curve, the referral rate. The user is the cohort. You write the PRD. You ship the PRD. You measure the PRD. You kill the PRD.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the studio's tech stack: Linear + Notion + Loom + Posthog. You write the PRD in 3 days, you ship the v1 in 14, you measure the metric in 7. The metric is the North Star, the activation rate, the retention curve, the referral rate. The user is the cohort. You write the PRD. You ship the PRD. You measure the PRD. You kill the PRD.",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day PRD, a kill-date postmortem",
+      "Working knowledge of the studio's metric stack: Mixpanel, Segment, Posthog, Hotjar, Customer.io, or Plausible",
+      "Comfort with the studio's design system: Figma, Inter, Source Serif Pro, or Webflow",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the 12-experiments-per-quarter velocity"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, and a kill date",
+      "Run an A/B test in 7-14 days, with a 50/50 split, a sample size, a statistical power of 80%, a 95% CI, and a kill date",
+      "Kill the v1 in 30 days if the metric does not move, with a clean postmortem at the kill date",
+      "Own the metric, the cohort, the kill date, the LTV/CAC, the activation rate, the retention curve, the LCP, the CLS",
+      "Defend the v1 in the v1 review, defend the experiment in the experiment retro, defend the brand in the brand critique",
+      "Write the falsifiable hypothesis, the PRD, the experiment brief, the postmortem, with the studio's voice"
+    ]
+  }
+]

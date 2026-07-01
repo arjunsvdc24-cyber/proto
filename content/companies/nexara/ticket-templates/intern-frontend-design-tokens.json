@@ -1,0 +1,26 @@
+{
+  "title": "Add missing semantic tokens to design system",
+  "type": "Improvement",
+  "priority": "P2",
+  "difficulty": 2,
+  "estimatedHours": 3,
+  "description": "The merchant dashboard has been accumulating ad-hoc color values — #FF6B35, #1A1A1A, #666666 — instead of using tokens from the design system. The design system in /src/design-system/tokens.ts is missing semantic tokens for: warning (we use #FF6B35 in 4 places), text-secondary (we use #666666 in 7 places), and surface-elevated (we use #1A1A1A in 12 places).\n\nContext: This is a follow-up to PR #1310 where the design system was first introduced. The original PR covered the primary brand tokens but not the semantic ones. Aditi (the designer) has the full token spec in /docs/design/tokens.md.\n\nAcceptance criteria:\n- [ ] tokens.ts has new semantic tokens: warning, text-secondary, surface-elevated (with light and dark mode variants)\n- [ ] All 4 occurrences of #FF6B35 replaced with tokens.warning\n- [ ] All 7 occurrences of #666666 replaced with tokens.textSecondary\n- [ ] All 12 occurrences of #1A1A1A replaced with tokens.surfaceElevated\n- [ ] Storybook updated with new tokens (at /storybook/?path=/story/foundations-tokens)\n- [ ] Visual regression test passes (Playwright)\n- [ ] No new lint warnings\n\nOut of scope:\n- Adding motion tokens (separate ticket)\n- Refactoring the dark mode logic (separate ticket)\n- Adding new color tokens for the marketing site (different design system)",
+  "acceptanceCriteria": [
+    "tokens.ts has warning, textSecondary, surfaceElevated with light/dark variants",
+    "All 4 occurrences of #FF6B35 use tokens.warning",
+    "All 7 occurrences of #666666 use tokens.textSecondary",
+    "All 12 occurrences of #1A1A1A use tokens.surfaceElevated",
+    "Storybook updated",
+    "Visual regression test passes",
+    "No new lint warnings"
+  ],
+  "resources": [
+    "/src/design-system/tokens.ts (the file to extend)",
+    "/docs/design/tokens.md (the design spec)",
+    "PR #1310 (the original design system PR)",
+    "Aditi (the designer) on Slack for token value questions"
+  ],
+  "trackSlug": "frontend",
+  "levelName": "intern",
+  "background": "The merchant dashboard has been accumulating ad-hoc color values — #FF6B35, #1A1A1A, #666666 — instead of using tokens from the design system. The design system in /src/design-system/tokens.ts is missing semantic tokens for: warning (we use #FF6B35 in 4 places), text-secondary (we use #666666 in 7 places), and surface-elevated (we use #1A1A1A in 12 places).\n\nContext: This is a follow-up to PR #1310 where the design system was first introduced. The original PR covered the primary brand tokens but not the semantic ones. Aditi (the designer) has the full token spec in /docs/design/tokens.md.\n\nAcceptance criteria:\n- [ ] tokens.ts has new semantic tokens: warning, text-secondary, surface-elevated (with light and dark mode variants)\n- [ ] All 4 occurrences of #FF6B35 replaced with tokens.warning\n- [ ] All 7 occurrences of #666666 replaced with tokens.textSecondary\n- [ ] All 12 occurrences of #1A1A1A replaced with tokens.surfaceElevated\n- [ ] Storybook updated with new tokens (at /storybook/?path=/story/foundations-tokens)\n- [ ] Visual regression test passes (Playwright)\n- [ ] No new lint warnings\n\nOut of scope:\n- Adding motion tokens (separate ticket)\n- Refactoring the dark mode logic (separate ticket)\n- Adding new color tokens for the marketing site (different design system)"
+}

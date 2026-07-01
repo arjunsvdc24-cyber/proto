@@ -1,0 +1,34 @@
+{
+  "title": "Build the case kickoff deck (5 slides, internal pre-read)",
+  "type": "Deck",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 8,
+  "description": "The case team is kicking off a market-entry engagement for a European specialty chemicals client. The first deliverable is a 5-slide kickoff deck for the partner review: (1) cover, (2) client situation, (3) case scope and out-of-scope, (4) team and timeline, (5) initial hypotheses and risks. The deck is the case's social contract. The deck is the input to the case kickoff with the client. The associate has approved the slide titles. The EM has approved the structure. The partner will review the deck at the partner review.\n\nAcceptance criteria:\n- [ ] Deck is in `/cases/market-entry/decks/01_kickoff.md` as 5 Markdown slides\n- [ ] Slide 1 (cover): client name, project name, date, partner, EM, associate, version, status 'Draft for Partner Review'\n- [ ] Slide 2 (client situation): the client's ask in 1 line, the client's constraints in 3 bullets, the client's stakeholders in 3 bullets\n- [ ] Slide 3 (scope): in-scope in 5 bullets, out-of-scope in 5 bullets (MECE-checked)\n- [ ] Slide 4 (team and timeline): team in a table (name, role, seniority, allocation), timeline as a Gantt with milestones\n- [ ] Slide 5 (initial hypotheses): 3 hypotheses (each a pyramid tip), 3 risks (each with mitigation and owner)\n- [ ] Every slide has a takeaway title (conclusion, not topic)\n- [ ] Every slide has a footnote (source, version, date)\n- [ ] The deck passes the 'so what' test: every takeaway title is an imperative\n- [ ] The deck is reviewed by the associate for MECE and pyramid\n- [ ] The deck is reviewed by the EM for tone and structure\n- [ ] The deck is reviewed by the partner at the partner review\n\nOut of scope:\n- Building the analysis (separate workstreams, separate tickets)\n- Building the steerco deck (separate ticket, post-analysis)\n- Client-facing polish (separate ticket, post-partner-review)",
+  "acceptanceCriteria": [
+    "Deck is in /cases/market-entry/decks/01_kickoff.md",
+    "Slide 1 (cover): client, project, date, team, version, status",
+    "Slide 2 (client situation): ask, constraints, stakeholders",
+    "Slide 3 (scope): in-scope, out-of-scope (MECE)",
+    "Slide 4 (team and timeline): team table, Gantt timeline",
+    "Slide 5 (hypotheses): 3 hypotheses (pyramid tips), 3 risks",
+    "Every slide has a takeaway title (imperative, not topic)",
+    "Every slide has a footnote (source, version, date)",
+    "Deck passes the 'so what' test",
+    "Deck is reviewed by associate for MECE and pyramid",
+    "Deck is reviewed by EM for tone and structure",
+    "Deck is reviewed by partner at partner review"
+  ],
+  "resources": [
+    "/cases/market-entry/decks/ (the decks directory)",
+    "The case scope document from the partner: /cases/market-entry/scope.md",
+    "The team allocation from the staffing: /handbook/staffing-2026-Q3.md",
+    "The case template: /handbook/templates/case-kickoff-deck.md",
+    "The associate (work-stream lead)",
+    "The EM (case-team lead)",
+    "The partner (final reviewer at the partner review)"
+  ],
+  "trackSlug": "consulting",
+  "levelName": "intern",
+  "background": "The case team is kicking off a market-entry engagement for a European specialty chemicals client. The first deliverable is a 5-slide kickoff deck for the partner review. The deck is the case's social contract. The deck is the input to the case kickoff with the client."
+}

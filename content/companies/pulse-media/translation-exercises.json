@@ -1,0 +1,92 @@
+{
+  "companySlug": "pulse-media",
+  "exerciseTitle": "v1 Ship Translation Lab",
+  "intro": "The same v1, said two ways. Read both, then write the v1 ticket in your own words. The whole point of this exercise: real product-led-growth studios write v1s differently by founders, tech leads, and brand leads. You need to read all three voices and produce one v1 that the growth team can A/B test against the baseline.",
+  "exercises": [
+    {
+      "id": "tx-1-newsletter-launch-landing-page",
+      "voiceVersion": "Alex (Founder + PM) in #standup: \"we're launching the 'Crypto Insiders' newsletter next week. we need a v1 landing page, mobile-first, LCP < 2.5s, single CTA, 8-section copy doc, Mixpanel event fired. this is a P1, the signup conversion is the metric, baseline is 4.2% from the last newsletter launch. owner: the frontend pod. kill date is 30 days post-launch if conversion doesn't lift by ≥ 8%.\"",
+      "ticketVersion": {
+        "title": "Ship v1 landing page for 'Crypto Insiders' newsletter (mobile-first, LCP < 2.5s)",
+        "type": "Feature",
+        "priority": "P1",
+        "description": "Implement the v1 landing page for the 'Crypto Insiders' newsletter launch. Mobile-first, single CTA ('Get the weekly crypto brief'), 8-section copy doc (in /docs/newsletter/crypto-insiders-copy.md), LCP < 2.5s, CLS < 0.1, TTI < 3.8s. Ship with Mixpanel event 'newsletter_signup_attempt' + 'newsletter_signup_success' firing on form submit + ConvertKit double-opt-in. Audit deadline: 1 week before launch.\n\nMetric: signup conversion (visitors → double-opt-in confirmed). Baseline: 4.2% from the last newsletter launch (2026-05-12). Hypothesis: the new headline + 8-section copy doc lifts signup conversion by ≥ 8% on the mobile cohort. Kill date: 30 days post-launch if conversion doesn't lift.\n\nOut of scope: re-architecting the landing page template; A/B test variant (separate v2 ticket); email nurture sequence (separate ConvertKit ticket).",
+        "outOfScope": "Re-architecting the landing page template; A/B test variant; email nurture sequence."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "studio kickoff + 14-day ship cadence + 30-day kill-date review",
+        "risk": "low (landing page, not a regulated change)",
+        "postMerge": "Mixpanel dashboard verification → A/B test set up → 30-day kill-date review"
+      }
+    },
+    {
+      "id": "tx-2-launch-email",
+      "voiceVersion": "Mira (TL) in design-review: \"we need a v1 launch email for 'Crypto Insiders'. Customer.io, 4-segment cohort (existing crypto newsletter readers, prior launch converters, dormant subscribers, fresh list). 3 subject lines, A/B/C test, 14-day test window, the metric is open rate, baseline is 24.1%. ship behind a feature flag. PM has a follow-up ticket for the re-engagement sequence — don't conflate them.\"",
+      "ticketVersion": {
+        "title": "Ship v1 launch email for 'Crypto Insiders' (Customer.io, 4-segment cohort, 14-day A/B/C test)",
+        "type": "Feature",
+        "priority": "P2",
+        "description": "Implement the v1 launch email for 'Crypto Insiders' newsletter. Customer.io template, 4-segment cohort (existing crypto newsletter readers, prior launch converters, dormant subscribers, fresh list from ConvertKit partner). 3 subject lines, A/B/C test, 14-day test window. Ship behind a feature flag (launch_email_crypto_v1, default true on launch date).\n\nMetric: open rate. Baseline: 24.1% from the 'AI Builders' launch (2026-04-02). Hypothesis: subject line A (the 'weekly' framing) lifts open rate by ≥ 10% on the existing-crypto-readers cohort. Kill date: 14 days post-launch.\n\nOut of scope: re-engagement sequence (separate ticket); referral incentive (separate ticket); 4-segment re-architecting (separate ticket).",
+        "outOfScope": "Re-engagement sequence; referral incentive; 4-segment re-architecting."
+      },
+      "hints": {
+        "voice": "tech_lead",
+        "ceremony": "design review + 14-day ship cadence + 14-day A/B/C test",
+        "risk": "low (email, not a regulated change)",
+        "postMerge": "Customer.io dashboard verification → A/B/C test set up → 14-day open-rate analysis → kill date"
+      }
+    },
+    {
+      "id": "tx-3-v2-ab-test-headline",
+      "voiceVersion": "Alex (Founder + PM) in 1:1: \"the 'Crypto Insiders' v1 shipped, baseline conversion is 4.2%. the v2 is an A/B test on the headline — 'Get the weekly crypto brief' vs 'Read what 12,000 crypto insiders read this week' vs 'The crypto brief the cnbc team reads'. metric is signup conversion, baseline 4.2%, hypothesis is v2b lifts by ≥ 8%, kill date is 14 days from test start. ship it behind a feature flag, default 50/50 split.\"",
+      "ticketVersion": {
+        "title": "Ship v2 A/B test: 3 headline variants for 'Crypto Insiders' landing page",
+        "type": "Experiment",
+        "priority": "P2",
+        "description": "Implement an A/B/C test on the landing page headline. Variants: (A) 'Get the weekly crypto brief' (current v1), (B) 'Read what 12,000 crypto insiders read this week', (C) 'The crypto brief the CNBC team reads'. 50/25/25 split, 14-day test window, Mixpanel 'landing_page_headline_variant' event fired on page load. Ship behind a feature flag (landing_page_headline_v2).\n\nMetric: signup conversion. Baseline: 4.2% (v1). Hypothesis: variant B (the social-proof framing) lifts conversion by ≥ 8% on the mobile cohort. Kill date: 14 days from test start.\n\nOut of scope: re-architecting the landing page; adding a 4th variant; re-running the A/B test (separate v3 ticket).",
+        "outOfScope": "Re-architecting the landing page; adding a 4th variant; re-running the A/B test."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "no ceremony (paired with the data lead for the Mixpanel event taxonomy)",
+        "risk": "low (A/B test, not a regulated change)",
+        "postMerge": "Mixpanel dashboard verification → 14-day conversion analysis → kill date"
+      }
+    },
+    {
+      "id": "tx-4-pr-review-prompt",
+      "voiceVersion": "Mira (TL) in PR review on v1: \"nit: rename this var. question: which Mixpanel event is the source of truth? blocking: the LCP is 3.2s, needs to be < 2.5s. blocking: the hypothesis is missing the cohort — which user group is the test running on? otherwise LGTM, the design is sharp.\"",
+      "ticketVersion": {
+        "title": "Address PR review feedback on v1 (LCP + cohort + Mixpanel event)",
+        "type": "Improvement",
+        "priority": "P2",
+        "description": "Address review comments on PR #v1 before the studio sign-off. Four comment types were used: 1 nit, 1 question, 2 blocking. Resolving the 2 blocking comments is required for merge — usually a missing metric, missing baseline, missing cohort, or a Lighthouse score that doesn't pass the gate.\n\nGoal: demonstrate the studio's review-voice conventions in your own commit messages and follow-up review replies. The 14-day ship cadence is the social contract. The kill date is the contract enforcer.",
+        "outOfScope": "Refactoring unrelated code in the same PR; adding a 4th commit that addresses an unrelated nit; requesting a re-review without addressing the 2 blocking comments first."
+      },
+      "hints": {
+        "voice": "tech_lead (in a code review, not a chat message)",
+        "ceremony": "PR review cycle (asynchronous) + studio sign-off",
+        "risk": "low",
+        "postMerge": "PR merge → 14-day ship → 30-day kill-date review"
+      }
+    },
+    {
+      "id": "tx-5-lcp-perf-regression",
+      "voiceVersion": "Alex (Founder + PM) in #perf-alert: \"Lighthouse CI just failed on the 'Crypto Insiders' landing page. LCP is 3.4s, gate is 2.5s. this is a P0 — the metric is below the bar, the cohort can't convert. owner: the frontend pod. due: end of day. tracker: the perf dashboard.\"",
+      "ticketVersion": {
+        "title": "Fix LCP regression on 'Crypto Insiders' landing page (3.4s → < 2.5s, P0)",
+        "type": "Bug",
+        "priority": "P0",
+        "description": "Lighthouse CI just failed on the 'Crypto Insiders' landing page. LCP is 3.4s, gate is 2.5s. This is a P0 — the metric is below the bar, the cohort can't convert, the kill date is at risk. The regression was introduced in the last 2 PRs (the 8-section copy doc + the Mixpanel event firing). Goal: restore LCP < 2.5s without rolling back the copy or the analytics.\n\nAcceptance: LCP < 2.5s on the mobile cohort (Chrome devtools, throttled 4G), CLS < 0.1, TTI < 3.8s, the 8-section copy doc is preserved, the Mixpanel event is firing. Lighthouse CI green. Dashboard verified by the data lead.",
+        "outOfScope": "Refactoring the landing page template; re-architecting the analytics pipeline; rolling back the 8-section copy doc (separate decision, separate ticket)."
+      },
+      "hints": {
+        "voice": "manager",
+        "ceremony": "P0 incident response (drop everything, no full studio kickoff)",
+        "risk": "low (landing page, not a regulated change)",
+        "postMerge": "Lighthouse CI green → Mixpanel dashboard verification → kill-date review reset"
+      }
+    }
+  ]
+}

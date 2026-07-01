@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "ai-ml",
+    "name": "AI / Machine Learning Engineering",
+    "description": "Edge AI, federated learning, MLOps, reinforcement learning. You will own the end-to-end ML pipeline: data ingestion, model training, evaluation, deployment to edge devices, monitoring, drift detection, and continuous retraining. You will publish papers, write blog posts, replicate before you trust, and ship models that run on $10 ARM processors at sub-100ms latency across 5M+ devices.",
+    "responsibilities": [
+      "Own the end-to-end ML pipeline: data ingestion, training, evaluation, edge deployment, monitoring, drift detection, retraining",
+      "Train, evaluate, and ship PyTorch/JAX models to edge devices under a 100ms latency budget",
+      "Author dataset cards, model cards, replication packages, and red-team reports for every release",
+      "Run the weekly journal club and contribute to the lab notebook daily",
+      "Publish to arXiv, Hugging Face, and the lab blog on a Friday-cadence (95% publish rate)",
+      "Replicate your own results and at least one external baseline before declaring a model shippable",
+      "Pair with the compliance officer on the constitutional principles doc for every production model",
+      "Pair with the replication pod on replication packages for every flagship release",
+      "Be on-call for the inference fleet (edge devices across 23 countries) and own the rollback plan"
+    ],
+    "requiredSkills": [
+      "Strong Python + PyTorch (or JAX) fundamentals — you can train and ship a model end to end",
+      "Working knowledge of classical ML (scikit-learn) and deep learning (transformers, CNNs, RNNs)",
+      "Comfort with at least one of: federated learning, on-device inference, quantization, distillation",
+      "Working knowledge of MLOps: experiment tracking (MLflow / W&B), model registry, feature store, online inference",
+      "Familiarity with evaluation: held-out test sets, replication packages, statistical significance, 95% CIs",
+      "Strong written communication — model cards, replication reports, and postmortems are the work product",
+      "Comfort with Git, PR-based workflows, async research collaboration across Berkeley / Tokyo / London"
+    ],
+    "techStack": [
+      "PyTorch",
+      "JAX",
+      "Hugging Face Transformers",
+      "MLflow",
+      "Weights & Biases",
+      "CodeCarbon",
+      "SHAP",
+      "Captum",
+      "ONNX",
+      "TensorRT",
+      "FlockNet",
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+      "arXiv",
+      "Hugging Face Hub"
+    ],
+    "workspaceType": "jupyterlite",
+    "levels": [
+      { "name": "intern", "xpRequired": 0 },
+      { "name": "junior", "xpRequired": 1500 },
+      { "name": "mid", "xpRequired": 4500 },
+      { "name": "senior", "xpRequired": 9000 }
+    ]
+  }
+]

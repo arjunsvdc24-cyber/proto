@@ -1,0 +1,40 @@
+{
+  "name": "dreamclerk",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "@playwright/test": "^1.61.0",
+    "@vercel/node": "^5.3.10",
+    "concurrently": "^9.1.0",
+    "dotenv": "^16.6.1",
+    "hardhat": "2.26.0",
+    "tsx": "^4.22.4"
+  },
+  "scripts": {
+    "dev:all": "concurrently -k -n api,persona,web,verify,editor -c blue,magenta,green,cyan,yellow \"pnpm --filter api dev\" \"pnpm --filter persona-runtime dev\" \"pnpm --filter web dev\" \"pnpm --filter verify dev\" \"pnpm --filter workspace-editor dev\"",
+    "content:validate": "pnpm --filter @dreamclerk/content-validate validate",
+    "content:validate:all": "tsx infra/scripts/validate-all-content.ts",
+    "content:validate:company": "pnpm --filter @dreamclerk/content-validate validate --",
+    "db:migrate": "pnpm --filter db migrate",
+    "db:migrate:deploy": "pnpm --filter db migrate:deploy",
+    "db:seed": "tsx infra/scripts/seed.ts",
+    "db:seed:user": "tsx infra/scripts/seed-test-user.ts",
+    "demo:candidate-loop": "tsx infra/scripts/demo-candidate-loop.ts",
+    "test:smoke": "tsx infra/scripts/smoke-migration.ts",
+    "keycloak:bootstrap-test-user": "tsx infra/scripts/bootstrap-keycloak-test-user.ts",
+    "keycloak:import-realm": "echo 'See infra/keycloak/README.md -- import realm-export.json via the Keycloak UI or admin REST API'",
+    "test:e2e:w2": "playwright test --config=tests/e2e/playwright.config.ts",
+    "test:e2e:w3": "playwright test --config=tests/e2e/playwright.w3.config.ts",
+    "test:e2e:w4": "playwright test --config=tests/e2e/playwright.w4.config.ts",
+    "test:e2e": "tsx infra/scripts/e2e-dogfood.ts",
+    "test:e2e:recruiter-admin": "tsx infra/scripts/e2e-recruiter-admin.ts",
+    "test:unit:recruiter-admin": "pnpm --filter api exec vitest run src/__tests__/recruiter-admin.test.ts",
+    "test:e2e:keycloak": "tsx infra/scripts/e2e-keycloak.ts",
+    "w2-dogfood": "bash tests/e2e/w2-dogfood.sh",
+    "w8-dogfood": "bash tests/e2e/w8-dogfood.sh",
+    "_test:docs": "test:smoke is the CI gate. test:e2e and test:e2e:w2 are manual-only — they need the API + persona-runtime + Postgres running. See SPEC.md §10.5 (v0.2 backlog) for the gating model.\nw2-dogfood is the local pre-merge gate: it runs migrate+seed+content:validate+smoke, sweeps /health, and walks the public auth flow. Use --skip-db when the DB is already seeded.",
+    "stop": "powershell -Command \"Get-NetTCPConnection -LocalPort 3010,3001,5173,5174,5175 -ErrorAction SilentlyContinue -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }\""
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "nexara-outage",
+  "track": "backend",
+  "title": "Checkout 500 spike after a marketing email blast",
+  "durationMinutes": 15,
+  "company": "Nexara",
+  "voice": "ship-fast",
+  "brief": "It's 14:08 ET on a Wednesday. Marketing sent the quarterly promo blast at 14:00 — eight minutes ago. Your checkout-success endpoint is throwing 500s for 6% of requests. The error rate was 0.2% before the blast. Your APM shows the failure cluster is on a single downstream call to `inventory.reserve`, with timeouts growing from 80ms p99 to 4.8s p99. The CEO is pinging the #shipping Slack asking for a status update. Two C-suite VPs are now in the thread.",
+  "facts": [
+    "Inventory.reserve was refactored last week — moved from Postgres advisory locks to a Redis SETNX with a 2-second TTL.",
+    "Redis is shared with the email-tracking service (also spiking right now).",
+    "Your APM shows Redis p99 latency is 1.1s right now (baseline 5ms). The instance is at 91% CPU.",
+    "Checkout itself is fine — it's blocking on the inventory call. If you bypass the inventory call, you'd lose double-sell protection on the promo items.",
+    "Auto-scaler is configured to add a Redis node at 85% CPU, but the new node takes 6 min to provision."
+  ],
+  "decisions": [
+    {
+      "id": "throttle",
+      "label": "Throttle checkout to 50% for 5 min, give Redis room to drain, then ramp back.",
+      "rationaleHint": "Fast, reversible, no double-sell risk. Costs the team ~10k orders/min at peak.",
+      "score": 85,
+      "feedback": "Right call. You bought Redis the room it needed to drain, kept the inventory contract intact (no double-sells), and the blast traffic was already overshooting your capacity plan. Nexara's revenue curve lost a small chunk of orders but not a single customer got double-charged or got an empty cart. After-action: file a capacity ticket for Redis under promotional load, and a separate ticket to reconsider the shared-Redis decision."
+    },
+    {
+      "id": "bypass-inventory",
+      "label": "Disable the inventory.reserve call for 10 minutes, ship the orders, reconcile later.",
+      "rationaleHint": "Fastest possible revenue recovery. But you lose the double-sell guard, and the team will spend the next 48 hours reconciling.",
+      "score": 20,
+      "feedback": "Wrong call. You unblocked the blast but you let double-sells in for the promo items. The customer-support backlog from this is what kills you, not the original 500s. The reconciliation script you'll write tomorrow is harder than the throttle-and-drain would have been. The CEO will not say 'thanks for shipping' — they'll say 'why is support full of angry customers who got two of the same item'."
+    },
+    {
+      "id": "scale-redis",
+      "label": "Manually trigger an extra Redis node via Terraform, wait for it to provision.",
+      "rationaleHint": "Right long-term shape (separate shared services), wrong during a 15-minute window — provisioning takes 6 minutes and the blast is still hitting.",
+      "score": 50,
+      "feedback": "Half-right. You should absolutely file the Terraform ticket (and probably the split-the-cluster ticket) — but during the incident, the 6-minute wait was a worse bet than the throttle. The postmortem should call out that the manual-scale path was too slow to be useful as an incident tool, and that the on-call should have a 'Redis is melting' runbook pre-warmed for next time."
+    },
+    {
+      "id": "rollback-deploy",
+      "label": "Rollback last week's Redis refactor from SETNX back to Postgres advisory locks.",
+      "rationaleHint": "Treats the Redis-refactor PR as the cause. The deploy was 6 days ago and the failures only started 8 minutes ago — coincidence, not cause.",
+      "score": 30,
+      "feedback": "Wrong cause attribution. The Redis refactor was a 6-day-old PR; the failure is from current load. You spent the first 5 minutes rolling back a working change while Redis kept melting. A senior would have spent those 5 minutes throttling and *then* filed a follow-up: 'the SETNX refactor didn't help us survive a marketing blast — let's revisit the design'."
+    }
+  ],
+  "voiceRules": [
+    "Always cite the APM metric by its label, not its number alone ('Redis p99, not 1.1s').",
+    "Slack updates to execs are one sentence: state, blast radius, current action.",
+    "Rollbacks are discussed in the retro, not in the war room."
+  ],
+  "relatedStandard": "nexara-incident-comms"
+}

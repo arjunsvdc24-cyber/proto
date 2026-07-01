@@ -1,0 +1,22 @@
+[
+  {
+    "trackSlug": "frontend",
+    "realWorldCompany": "Substack / Vercel / Linear — small teams, fast ship, design quality",
+    "evidenceStrength": "strong directional"
+  },
+  {
+    "trackSlug": "ui-ux-design",
+    "realWorldCompany": "Figma / Framer / Notion — design tools, brand-led, design-driven growth",
+    "evidenceStrength": "strong directional"
+  },
+  {
+    "trackSlug": "marketing",
+    "realWorldCompany": "Substack / The Information / The Browser Company — newsletter + paid media growth",
+    "evidenceStrength": "strong directional"
+  },
+  {
+    "trackSlug": "product-management",
+    "realWorldCompany": "Linear / Notion / Superhuman — opinionated product, North Star driven, weekly ship",
+    "evidenceStrength": "strong directional"
+  }
+]

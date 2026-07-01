@@ -1,0 +1,143 @@
+{
+  "companySlug": "greenstack",
+  "personasByKind": {
+    "manager": "founder-mariana",
+    "tech_lead": "cofounder-tom",
+    "interviewer": "science-lead-amara",
+    "brand_lead": "policy-lead-fatima"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "methodology": "__auto__",
+    "open-source": "__auto__",
+    "policy": "__auto__",
+    "random": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Welcome to GreenStack, {{trackSlug}}-{{levelName}}. I'm Mariana, co-founder. Three things before you start: (1) read the Engineering Org handbook (wiki link in #general) — the science is the contract, the open source is the contract enforcer, (2) clone the open-source core, the methodology is the contract, (3) your first ticket is in #tickets — small, IPCC-cited, with a methodology note. The carbon budget is the timeline. The SBTi is the gate. The GHG Protocol is the source of truth. Asynchronous by default."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "brand_lead",
+          "bodyTemplate": "Hi collective — please welcome our new {{levelName}} {{trackSlug}}. They'll be picking up their first ticket in #tickets shortly. The bar for the first ticket: an IPCC AR6 chapter cited, a methodology note, a dataset card, a license declaration, a peer-review path. Don't ship a metric without a methodology. Don't ship a methodology without a peer-review path. The open-source license is the default."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at GreenStack — the science is the contract",
+          "bodyTemplate": "Welcome to the collective. Your first ticket is queued in #tickets. Three reads before you start: (1) the Engineering Org handbook, (2) the Methodology page, (3) the Open-Source page. The science is the contract. The methodology is the source of truth. The open-source license is the contract enforcer. — Mariana"
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 1440,
+          "durationMinutes": 60,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Day 1 onboarding 1:1 with Mariana (co-founder)\n\nBring: laptop, the Engineering Org handbook open, your first ticket in #tickets, your IPCC-citation draft."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 4320,
+          "durationMinutes": 60,
+          "eventKind": "training",
+          "bodyTemplate": "Methodology + open-source-license walkthrough with Tom (co-founder + TL)\n\nBring: 3 sample methodology notes, your dataset card, your open-source license declaration."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "brand_lead",
+          "minutesFromNow": 8640,
+          "durationMinutes": 60,
+          "eventKind": "training",
+          "bodyTemplate": "IPCC AR6 + SBTi + GHG Protocol walkthrough with Fatima (policy lead)\n\nBring: the IPCC AR6 chapter index, the SBTi target table, the GHG Protocol scope checklist."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.created",
+      "trackSlugs": [
+        "data-science",
+        "full-stack",
+        "devops",
+        "content"
+      ],
+      "levelNames": [
+        "intern"
+      ],
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Heads up {{trackSlug}}-{{levelName}}: your first ticket is up. Read the acceptance criteria carefully. The bar: an IPCC AR6 chapter cited, a methodology note, a dataset card, a license declaration, a peer-review path. The 3-approver sign-off chain is: engineering (me) + compliance (Fatima) + risk (Mariana). Don't ship a metric without a methodology. Don't ship a methodology without a peer-review path. Ping me when you have a draft PR."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "PR opened by {{userId}}. I'll review within 4 hours. GreenStack's review prefixes are literal: `nit:`, `question:`, `blocking:`. A `blocking:` comment must be addressed before merge. Use the 3-approver sign-off chain (engineering + compliance + risk) for any High-risk or Critical-risk ticket. The methodology is the contract. The open-source license is the contract enforcer. The IPCC AR6 is the standard."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Shipped! {{userId}} just merged their first open-source PR. The bar at GreenStack is the methodology, not the metric. Small, IPCC-cited, peer-reviewable, open-source-licensed. The first replicable methodology is the hardest; the rest get easier. Compliance + risk: please sign off in the 3-approver chain."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "methodology",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Methodology note merged: {{userId}}'s PR. Peer-review window opens in 14 days on GitHub Discussions. Compliance + risk: please sign off in the 3-approver chain before the open-source release. The SBTi target validation, the GHG Protocol scope check, the IPCC AR6 chapter check, the open-source license declaration — all four must pass."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 60,
+          "durationMinutes": 90,
+          "eventKind": "standup",
+          "bodyTemplate": "Collective kickoff (Sprint Planning)\n\n90 min. Science lead walkthrough (20 min), policy lead walkthrough (20 min), methodology sketch (20 min), allocation (15 min), 3-approver sign-off chain review (10 min), risks (5 min). No 'what did you do yesterday' — we are a collective, the kickoff is forward-looking, not backward-looking. The retrospective happens at the open-source release."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.methodology_review_requested",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "methodology",
+          "personaKind": "brand_lead",
+          "bodyTemplate": "Methodology review requested by {{userId}}. The bar: IPCC AR6 chapter cited, SBTi target validated, GHG Protocol scope checked, open-source license declared, peer-review window opened on GitHub Discussions. `control:` the methodology is missing the IPCC chapter reference — `blocking:` until added. The methodology is the contract. The peer-review is the contract enforcer."
+        }
+      ]
+    }
+  ]
+}

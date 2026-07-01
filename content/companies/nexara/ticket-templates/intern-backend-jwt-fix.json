@@ -1,0 +1,24 @@
+{
+  "title": "Fix JWT refresh loop on /api/auth/refresh",
+  "type": "Bug",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 4,
+  "description": "The /api/auth/refresh endpoint is looping when the JWT is expired. The retry middleware (src/middleware/retry.ts) retries on 401 responses, but the refresh endpoint itself returns 401 when the token is expired. This causes an infinite loop in the client.\n\nContext: 47 users have reported this in the last 24 hours. The bug was introduced in PR #1284 (commit 9f4a2c1) when the retry helper was extracted from the auth service into a shared middleware. The status code check was dropped during the refactor.\n\nAcceptance criteria:\n- [ ] Refresh endpoint returns 401 (not 500, not retry) when the token is expired\n- [ ] No infinite loop in the client\n- [ ] Unit test covers the expired-token case\n- [ ] Integration test covers the retry-not-applied case for /api/auth/* routes\n- [ ] Manual test: log in, wait for token to expire, hit /api/auth/refresh — should return 401 in <100ms\n\nOut of scope:\n- Refactoring the auth service to use a new token library (separate ticket, separate PR)\n- Adding metrics for refresh failures (separate ticket)\n- Updating the client to handle the 401 (already done, see PR #1290)",
+  "acceptanceCriteria": [
+    "Refresh returns 401 when token is expired",
+    "No infinite loop in the client",
+    "Unit test covers expired-token case",
+    "Integration test covers retry-not-applied for /api/auth/*",
+    "Manual test passes: 401 returned in <100ms"
+  ],
+  "resources": [
+    "/src/middleware/retry.ts (the file with the bug)",
+    "/src/routes/auth.ts (the route)",
+    "PR #1284 (the introducing PR)",
+    "/docs/runbooks/auth.md (the auth runbook)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "intern",
+  "background": "The /api/auth/refresh endpoint is looping when the JWT is expired. The retry middleware (src/middleware/retry.ts) retries on 401 responses, but the refresh endpoint itself returns 401 when the token is expired. This causes an infinite loop in the client.\n\nContext: 47 users have reported this in the last 24 hours. The bug was introduced in PR #1284 (commit 9f4a2c1) when the retry helper was extracted from the auth service into a shared middleware. The status code check was dropped during the refactor.\n\nAcceptance criteria:\n- [ ] Refresh endpoint returns 401 (not 500, not retry) when the token is expired\n- [ ] No infinite loop in the client\n- [ ] Unit test covers the expired-token case\n- [ ] Integration test covers the retry-not-applied case for /api/auth/* routes\n- [ ] Manual test: log in, wait for token to expire, hit /api/auth/refresh — should return 401 in <100ms\n\nOut of scope:\n- Refactoring the auth service to use a new token library (separate ticket, separate PR)\n- Adding metrics for refresh failures (separate ticket)\n- Updating the client to handle the 401 (already done, see PR #1290)"
+}

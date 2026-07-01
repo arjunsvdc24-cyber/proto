@@ -1,0 +1,119 @@
+{
+  "companySlug": "bridgehr",
+  "personasByKind": {
+    "manager": "founder-sanne",
+    "tech_lead": "cofounder-mark",
+    "interviewer": "people-head-yuki",
+    "compliance_officer": "policy-lead-mei"
+  },
+  "channelsBySlug": {
+    "general": "__auto__",
+    "welcome": "__auto__",
+    "tickets": "__auto__",
+    "incidents": "__auto__",
+    "pr": "__auto__",
+    "policy": "__auto__",
+    "people-ops": "__auto__",
+    "compliance": "__auto__",
+    "random": "__auto__",
+    "track": "__auto__"
+  },
+  "scenarios": [
+    {
+      "trigger": "user.onboarded",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "welcome",
+          "personaKind": "manager",
+          "bodyTemplate": "Welcome to BridgeHR, {{trackSlug}}-{{levelName}}. I'm Sanne, co-founder. Three things before you start: (1) read the People Ops Org handbook (wiki link in #general) — the policy is the contract, the compliance is the contract enforcer, the warmth is the steward, (2) clone the people-ops repo, the 23-jurisdiction rule set is the source of truth, (3) your first action item is in #tickets — small, GDPR-aware, WCAG 2.1 AA-audited, with a policy citation. The 21-day release is the cadence. People are the timeline."
+        },
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "compliance_officer",
+          "bodyTemplate": "Hi collective — please welcome our new {{levelName}} {{trackSlug}}. They'll be picking up their first action item in #tickets shortly. The bar for the first action item: a GDPR Article reference, a WCAG 2.1 AA audit, a 23-jurisdiction rule-set check, a B-Corp steward sign-off. Don't ship a feature without a policy. Don't ship a policy without a warmth review."
+        },
+        {
+          "kind": "mail",
+          "personaKind": "manager",
+          "toUserId": "__self__",
+          "subjectTemplate": "Day 1 at BridgeHR — people are the company",
+          "bodyTemplate": "Welcome to BridgeHR. Your first action item is queued in #tickets. Three reads before you start: (1) the People Ops Org handbook, (2) the GDPR & Data Residency page, (3) the 23-Jurisdiction Policy page. The policy is the contract. The compliance is the contract enforcer. The warmth is the steward. — Sanne"
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 1440,
+          "durationMinutes": 60,
+          "eventKind": "one_on_one",
+          "bodyTemplate": "Day 1 onboarding 1:1 with Sanne (co-founder)\n\nBring: laptop, the People Ops Org handbook open, your first action item in #tickets, your GDPR-citation draft."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "tech_lead",
+          "minutesFromNow": 4320,
+          "durationMinutes": 60,
+          "eventKind": "training",
+          "bodyTemplate": "GDPR + WCAG 2.1 AA + 23-jurisdiction walkthrough with Mark (co-founder + TL)\n\nBring: 3 sample policy citations, your WCAG audit checklist, your jurisdiction rule-set matrix."
+        },
+        {
+          "kind": "calendar_event",
+          "personaKind": "compliance_officer",
+          "minutesFromNow": 8640,
+          "durationMinutes": 60,
+          "eventKind": "training",
+          "bodyTemplate": "B-Corp steward + GDPR Article reference walkthrough with Mei (policy lead)\n\nBring: the GDPR Article index, the WCAG 2.1 AA success criteria, the B-Corp impact assessment."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.created",
+      "trackSlugs": ["engineering", "people-ops", "business-analyst", "marketing"],
+      "levelNames": ["intern"],
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "tickets",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "Heads up {{trackSlug}}-{{levelName}}: your first action item is up. Read the action item carefully — it has all four fields (action + owner + deadline + done looks like) plus a GDPR Article reference, a WCAG 2.1 AA audit, a 23-jurisdiction rule-set check. The 3-approver sign-off chain is: engineering (me) + compliance (Mei) + risk (Sanne). Don't ship a feature without a policy. Don't ship a policy without a warmth review. Ping me when you have a draft."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.committed",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "pr",
+          "personaKind": "tech_lead",
+          "bodyTemplate": "PR opened by {{userId}}. I'll review within 4 hours. BridgeHR's review prefixes are literal: `nit:`, `question:`, `blocking:`, `control:`. A `control:` comment must be addressed before merge, AND must be reviewed by the second-line approver (policy lead). A `control:` comment on a GDPR-touching, WCAG-touching, or payroll-touching change means the second line of defence (Compliance) must comment approving the resolution before merge. The 21-day release is the cadence. The warmth is the steward."
+        }
+      ]
+    },
+    {
+      "trigger": "ticket.merged",
+      "effects": [
+        {
+          "kind": "channel_message",
+          "channelSlug": "general",
+          "personaKind": "manager",
+          "bodyTemplate": "🎉 Shipped! {{userId}} just merged their first feature. The bar at BridgeHR is people-first, not feature-first. Small, GDPR-aware, WCAG-audited, jurisdiction-checked, B-Corp-stewarded. The first shipped feature is the hardest; the rest get easier. Compliance: please sign off in the 3-approver chain before the 21-day release."
+        }
+      ]
+    },
+    {
+      "trigger": "sprint.started",
+      "effects": [
+        {
+          "kind": "calendar_event",
+          "personaKind": "manager",
+          "minutesFromNow": 60,
+          "durationMinutes": 60,
+          "eventKind": "standup",
+          "bodyTemplate": "Collective kickoff (Sprint Planning)\n\n60 min. Walkthrough of the 21-day release candidates (15 min), policy sketch (10 min), people-ops discussion (10 min), action-item allocation (15 min), 3-approver sign-off chain review (10 min). No 'what did you do yesterday' — we are a collective, the kickoff is forward-looking, not backward-looking. The retrospective happens at the 21-day release."
+        }
+      ]
+    }
+  ]
+}

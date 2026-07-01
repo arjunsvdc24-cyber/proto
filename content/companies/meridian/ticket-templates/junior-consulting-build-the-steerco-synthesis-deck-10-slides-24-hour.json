@@ -1,0 +1,37 @@
+{
+  "title": "Build the steerco synthesis deck (10 slides, 24-hour pre-read)",
+  "type": "Deck",
+  "priority": "P0",
+  "difficulty": 4,
+  "estimatedHours": 16,
+  "description": "The case team is at the 4-week mark of a market-entry engagement. The deliverable is the steerco synthesis deck: 10 slides, the 24-hour pre-read, the input to the steerco decision. The deck must be pyramid-first: slide 1 is the recommendation, slides 2-4 are the 3 reasons, slides 5-8 are the evidence, slide 9 is the synthesis, slide 10 is the ask. The deck must pass MECE on every taxonomy. The deck must pass the 'so what' test on every slide. The deck must be footnoted on every chart. The deck is the work product. The deck is the case's deliverable.\n\nAcceptance criteria:\n- [ ] Deck is in `/cases/market-entry/decks/02_steerco.md` as 10 Markdown slides\n- [ ] Slide 1 (recommendation): the 'so what' — 1 line, imperative, the action the client should take\n- [ ] Slides 2-4 (reasons): 3 reasons the recommendation is true, each a pyramid tip\n- [ ] Slides 5-8 (evidence): the 4 pieces of evidence supporting the reasons, each footnoted\n- [ ] Slide 9 (synthesis): the recommendation, the reasons, the risks, the softer-than-that\n- [ ] Slide 10 (ask): the single imperative, owner, deadline, done looks like\n- [ ] Every slide has a takeaway title in the top band (conclusion, not topic)\n- [ ] Every slide has a chart or matrix in the body\n- [ ] Every chart has a footnote (source, dataset version, sample size, methodology, date)\n- [ ] The deck passes the MECE test on every taxonomy (3 reasons, 4 pieces of evidence, 3 risks)\n- [ ] The deck passes the 'so what' test on every slide (every takeaway is a verb)\n- [ ] The deck is reviewed by the associate for arithmetic and source quality\n- [ ] The deck is reviewed by the EM for MECE and pyramid\n- [ ] The deck is reviewed by the partner at the partner review\n- [ ] The deck is approved (LGTM) by the partner before shipping to the client\n- [ ] The deck is shipped 24 hours before the steerco (not 23, not 22)\n\nOut of scope:\n- Building the analysis workstreams (already complete, separate workstreams)\n- The steerco facilitation (separate ticket, EM-led)\n- The post-steerco follow-up (separate ticket, post-decision)",
+  "acceptanceCriteria": [
+    "Deck is in /cases/market-entry/decks/02_steerco.md",
+    "Slide 1 (recommendation): 1 line, imperative",
+    "Slides 2-4 (reasons): 3 reasons, each a pyramid tip",
+    "Slides 5-8 (evidence): 4 pieces of evidence, each footnoted",
+    "Slide 9 (synthesis): recommendation, reasons, risks, softer-than-that",
+    "Slide 10 (ask): imperative, owner, deadline, done looks like",
+    "Every slide has a takeaway title (conclusion, not topic)",
+    "Every slide has a chart or matrix",
+    "Every chart has a footnote (source, version, sample, methodology, date)",
+    "Deck passes MECE test on every taxonomy",
+    "Deck passes 'so what' test on every slide",
+    "Deck is reviewed by associate for arithmetic",
+    "Deck is reviewed by EM for MECE and pyramid",
+    "Deck is reviewed by partner at partner review",
+    "Deck is approved (LGTM) by partner before shipping",
+    "Deck ships 24 hours before steerco"
+  ],
+  "resources": [
+    "/cases/market-entry/decks/ (the decks directory)",
+    "The analysis workstreams: 01_competitive_landscape.md, 02_market_sizing.md, 03_financial_model.md\n- The synthesis template: /handbook/templates/synthesis-deck.md",
+    "The pre-read checklist: /handbook/preread-checklist.md",
+    "The associate (work-stream lead)",
+    "The EM (case-team lead, synthesis owner)",
+    "The partner (final approver)"
+  ],
+  "trackSlug": "consulting",
+  "levelName": "junior",
+  "background": "The case team is at the 4-week mark of a market-entry engagement. The deliverable is the steerco synthesis deck: 10 slides, the 24-hour pre-read, the input to the steerco decision. The deck must be pyramid-first, MECE-checked, so-what-tested, footnoted."
+}

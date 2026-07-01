@@ -1,0 +1,29 @@
+{
+  "title": "Wire feature flag to /api/transfer/instant for 14-day shadow mode",
+  "type": "Feature",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 3,
+  "description": "The new instant-transfer feature (UPI + SEPA Instant, target launch 2025-Q3) has been developed behind a feature flag (FF_INSTANT_TRANSFER) but is not yet running in shadow mode. The VaultX standard for regulated-flow changes is 14 days of shadow mode in production (no customer money flows through, but the metrics are compared daily against the incumbent) before enabling for any customer segment.\n\nContext: The control CONTROLLER-LEDGER-022 (14-day shadow mode for regulated flow changes) was added in the 2025-Q1 control refresh. The instant-transfer feature is currently in code-complete state with unit + integration tests green, but the shadow-mode wiring has not been done. The control test for CONTROLLER-LEDGER-022 will fail in the 2025-Q2 audit without this wiring.\n\nAcceptance criteria:\n- [ ] Feature flag FF_INSTANT_TRANSFER is wired to the new instant-transfer path in /api/transfer/instant\n- [ ] When flag is OFF → incumbent path is used (no instant transfer, no shadow logging)\n- [ ] When flag is ON → new path executes in shadow mode (metrics collected, audit log written, no customer money flow)\n- [ ] Shadow-mode metrics: latency p50/p95/p99, success rate, error rate, reconciliation mismatch count, compared daily against incumbent\n- [ ] Shadow-mode window: 14 days minimum, with daily comparison report sent to the engineering + compliance + risk slack channels\n- [ ] Rollback: flag flip OFF returns to incumbent immediately, no data loss, no audit gap\n- [ ] Control test covers the flag-OFF case (no new path, no shadow logging) and the flag-ON case (new path executes, metrics collected, no customer money flow)\n- [ ] Evidence attached to PR: control test output, sample shadow-mode metric line, sample audit log line\n- [ ] CAB approval: 3 approvers (engineering + compliance + risk), 7-day pre-deploy window\n- [ ] Rollback plan attached: revert PR, flag stays OFF, no shadow-mode window starts\n\nOut of scope:\n- Enabling the flag for any customer segment (separate ticket, separate CAB after 14-day shadow window passes)\n- Adding customer-facing UI for instant transfer (separate product ticket)\n- Migrating the feature flag platform to a new vendor (separate ticket)",
+  "acceptanceCriteria": [
+    "FF_INSTANT_TRANSFER wired to /api/transfer/instant",
+    "Flag OFF → incumbent, no shadow logging",
+    "Flag ON → shadow mode (metrics + audit log, no money flow)",
+    "Shadow metrics: latency p50/p95/p99, success/error rate, reconciliation mismatch, daily comparison",
+    "14-day window with daily comparison report",
+    "Rollback via flag flip (no data loss, no audit gap)",
+    "Control test covers OFF and ON cases",
+    "CAB approval: 3 approvers, 7-day pre-deploy window",
+    "Rollback plan attached"
+  ],
+  "resources": [
+    "services/transfer/instant.go (the new path)",
+    "services/transfer/incumbent.go (the incumbent path)",
+    "lib/flags/launchdarkly.go (the feature flag client)",
+    "docs/regulatory/ledger-controls.md (CONTROLLER-LEDGER-022)",
+    "docs/runbooks/transfer.md (the on-call runbook)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "intern",
+  "background": "The new instant-transfer feature (UPI + SEPA Instant) is code-complete but not wired to a feature flag. The VaultX standard requires 14 days of shadow mode in production for regulated flow changes before enabling for customers."
+}

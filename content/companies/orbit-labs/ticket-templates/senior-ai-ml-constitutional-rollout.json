@@ -1,0 +1,28 @@
+{
+  "title": "Roll out constitutional principles v3 to all production models",
+  "type": "Research",
+  "priority": "P0",
+  "difficulty": 5,
+  "estimatedHours": 20,
+  "description": "The constitutional principles doc has been updated to v3 by the compliance officer and the PI. v3 adds a new principle (Contestability), tightens the Privacy principle, and deprecates two legacy principles (Truthfulness → Trustworthiness, Non-maleficence → Safety). Every production model must be re-aligned to v3 within 30 days. The senior ML engineer owns the rollout. The rollout is per-model: for each production model (OpenOracle, FlockNet, SentimentTrack, IssueCluster, EdgeStim), update the principles doc reference in the model card, run a v3 compliance check, and re-run the red-team against the v3 principles. The result is a signed-off rollout ledger at /docs/principles/v3_rollout_ledger.md.\n\nAcceptance criteria:\n- [ ] /docs/principles/v3_rollout_ledger.md exists with per-model rollout status (pending / in-review / done)\n- [ ] All 5 production models have their model card updated to reference constitutional principles v3\n- [ ] All 5 production models have a v3 compliance check (each principle tested, result reported)\n- [ ] All 5 production models have a re-run red-team against the v3 principles\n- [ ] The ledger is reviewed by the compliance officer and the PI (sign-off in the PR)\n- [ ] The ledger is published to the lab's public principles page\n- [ ] The lab notebook entry is updated: date, owner, link to the ledger\n- [ ] A Slack post is made to #lab-announcements when the rollout is complete\n\nOut of scope:\n- Updating the principles doc itself (separate ticket, owned by the compliance officer)\n- Re-training any model on v3 (separate ticket per model)\n- Rolling out to non-production models (separate ticket)",
+  "acceptanceCriteria": [
+    "Per-model rollout ledger at /docs/principles/v3_rollout_ledger.md",
+    "All 5 production models' model cards reference v3",
+    "All 5 production models pass v3 compliance check",
+    "All 5 production models re-run red-team against v3",
+    "Compliance officer + PI sign-off in the PR",
+    "Ledger published to public principles page",
+    "Lab notebook entry updated",
+    "Slack post to #lab-announcements on completion"
+  ],
+  "resources": [
+    "/docs/principles/constitutional-principles.md (v3 source)",
+    "/models/ (all 5 production model directories)",
+    "/docs/handbook/constitutional-principles.md (the update procedure)",
+    "The compliance officer (reviewer)",
+    "The PI (ledger approval)"
+  ],
+  "trackSlug": "ai-ml",
+  "levelName": "senior",
+  "background": "The constitutional principles doc has been updated to v3 by the compliance officer and the PI. v3 adds a new principle (Contestability), tightens the Privacy principle, and deprecates two legacy principles (Truthfulness → Trustworthiness, Non-maleficence → Safety). Every production model must be re-aligned to v3 within 30 days. The senior ML engineer owns the rollout. The rollout is per-model: for each production model (OpenOracle, FlockNet, SentimentTrack, IssueCluster, EdgeStim), update the principles doc reference in the model card, run a v3 compliance check, and re-run the red-team against the v3 principles. The result is a signed-off rollout ledger at /docs/principles/v3_rollout_ledger.md."
+}

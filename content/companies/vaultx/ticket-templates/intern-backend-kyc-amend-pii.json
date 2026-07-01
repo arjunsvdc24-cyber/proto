@@ -1,0 +1,27 @@
+{
+  "title": "Add DPDPA-consent banner to /api/onboarding/amend-pii",
+  "type": "Control",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 3,
+  "description": "The /api/onboarding/amend-pii endpoint (Go, in services/onboarding/amend.go) currently allows the customer to amend PII (name, address, phone, email, nominee) without recording explicit DPDPA Section 6 consent. Section 6 of the Digital Personal Data Protection Act 2023 requires affirmative consent for processing personal data, and the consent must be logged before the data is written.\n\nThe control CONTROLLER-ONBOARDING-014 (DPDPA-aware PII amendment) was added in the 2025-Q1 control refresh. The endpoint is currently failing the control test because the consent is not logged before the data write — the consent is logged in the same DB transaction as the data write, which means a partial failure could leave the data written without the consent logged.\n\nContext: The external DPDPA audit window opens 2025-08-01. The endpoint is in scope. The fix is to split the consent write and the data write into two DB transactions (with the consent first, the data second, and a compensating-delete of the consent if the data write fails).\n\nAcceptance criteria:\n- [ ] Consent record is written to consent_log table BEFORE the PII is written to customer table\n- [ ] The two writes are in separate DB transactions (consent first, data second)\n- [ ] If the data write fails, the consent record is rolled back via a compensating delete (with audit log line)\n- [ ] Idempotency key is set on the consent write (per CONTROLLER-ONBOARDING-007)\n- [ ] Control test covers the partial-failure case (consent written, data write fails → consent rolled back, no orphan consent)\n- [ ] Control test covers the consent-denied case (consent=NO → 422, no PII write, no consent write)\n- [ ] Evidence attached to PR: control test output, DPDPA Section 6 clause reference, sample consent log line\n- [ ] Shadow mode in production for 14 days per the standard regulated-flow window\n- [ ] Rollback plan attached: revert PR, run DPDPA audit log query to confirm no orphan consents, notify on-call\n\nOut of scope:\n- Refactoring the onboarding flow to a new state-machine library (separate ticket, separate CAB)\n- Adding a customer-facing consent UI (separate product ticket)\n- Migrating the consent_log table to a new schema (separate ticket)",
+  "acceptanceCriteria": [
+    "Consent record is written before the PII write",
+    "Consent and data writes are in separate DB transactions",
+    "Compensating delete on partial failure",
+    "Idempotency key on consent write",
+    "Control test covers partial failure + consent-denied",
+    "Evidence attached at PR (control test, DPDPA clause, sample log line)",
+    "Shadow mode 14 days in production",
+    "Rollback plan attached"
+  ],
+  "resources": [
+    "services/onboarding/amend.go (the file to modify)",
+    "tests/onboarding/control-014_test.go (the failing control test)",
+    "docs/regulatory/dpdpa-2023.md (the regulatory brief)",
+    "docs/runbooks/onboarding.md (the on-call runbook)"
+  ],
+  "trackSlug": "backend",
+  "levelName": "intern",
+  "background": "The /api/onboarding/amend-pii endpoint (Go, in services/onboarding/amend.go) currently allows the customer to amend PII (name, address, phone, email, nominee) without recording explicit DPDPA Section 6 consent. The fix is to split the consent write and the data write into two DB transactions."
+}

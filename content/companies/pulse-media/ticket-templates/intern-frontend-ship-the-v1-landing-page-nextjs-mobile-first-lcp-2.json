@@ -1,0 +1,37 @@
+{
+  "trackSlug": "frontend",
+  "levelName": "intern",
+  "title": "Ship the v1 landing page (Next.js, mobile-first, LCP < 2.5s)",
+  "type": "Feature",
+  "priority": "P1",
+  "difficulty": 2,
+  "estimatedHours": 8,
+  "description": "The product team needs the v1 landing page for the new newsletter product. The page is a single CTA, mobile-first, with a single Mixpanel event (page_view), a Segment call, and a 50/50 A/B test variant. The page is the work product. The page ships in 14 days. The page is killed in 30 days if the signup conversion does not lift by ≥ 8%.\n\nAcceptance criteria:\n- [ ] Page is in `/products/newsletter/pages/landing.tsx` as a Next.js page\n- [ ] Page is mobile-first (320px, 375px, 414px, 768px, 1024px, 1440px)\n- [ ] Page has a single CTA ('Subscribe' button), with the click event firing to Mixpanel\n- [ ] Page has a Segment call on page load with the page name, the user_id, the cohort\n- [ ] Page has a 50/50 A/B test variant (headline: 'A newsletter for X' vs 'A newsletter for Y')\n- [ ] Page has a Lighthouse score ≥ 90 on mobile and desktop\n- [ ] Page has LCP < 2.5s, CLS < 0.1, TTI < 3.8s\n- [ ] Page is reviewed by the PM for the falsifiable hypothesis, the metric, the kill date\n- [ ] Page is reviewed by the designer for the brand fit, the headline, the CTA\n- [ ] Page is reviewed by the tech lead for the LCP, the data events, the A/B test\n- [ ] Page is approved (LGTM) by the founder before ship to Vercel\n- [ ] Page is deployed to Vercel, with the A/B test running, the kill date set in Linear\n\nOut of scope:\n- The email signup confirmation flow (separate ticket, separate workstream)\n- The paywall (separate ticket, separate workstream)\n- The blog (separate ticket, separate workstream)",
+  "acceptanceCriteria": [
+    "Page is in /products/newsletter/pages/landing.tsx",
+    "Page is mobile-first (320px to 1440px)",
+    "Page has a single CTA with Mixpanel click event",
+    "Page has a Segment call on page load",
+    "Page has a 50/50 A/B test variant",
+    "Page has Lighthouse score ≥ 90 on mobile and desktop",
+    "Page has LCP < 2.5s, CLS < 0.1, TTI < 3.8s",
+    "Page is reviewed by PM for hypothesis, metric, kill date",
+    "Page is reviewed by designer for brand fit, headline, CTA",
+    "Page is reviewed by tech lead for LCP, data events, A/B test",
+    "Page is approved (LGTM) by founder before ship",
+    "Page is deployed to Vercel with A/B test running and kill date set"
+  ],
+  "resources": [
+    "/products/newsletter/pages/ (the pages directory, where the page will be saved)",
+    "The Next.js template: /handbook/templates/next-page.md",
+    "The Mixpanel setup: /handbook/mixpanel-events.md",
+    "The Segment setup: /handbook/segment-events.md",
+    "The A/B test setup: /handbook/ab-test-variant.md",
+    "The Lighthouse CI: /handbook/lighthouse-ci.md",
+    "The PM (product lead, approving the v1)",
+    "The designer (brand lead, approving the headline and the CTA)",
+    "The tech lead (final approver for ship-readiness)",
+    "The founder (final approver for the v1)"
+  ],
+  "background": "The product team needs the v1 landing page for the new newsletter product. The page is a single CTA, mobile-first, with a single Mixpanel event, a Segment call, and a 50/50 A/B test variant. The page ships in 14 days. The page is killed in 30 days if the signup conversion does not lift by ≥ 8%."
+}

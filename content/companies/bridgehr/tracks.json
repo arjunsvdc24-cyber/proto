@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "people-ops",
+    "name": "HR & People Ops",
+    "description": "People Ops at BridgeHR: build the HRIS, the 23-jurisdiction rule set, the payroll engine, the benefits administration, the performance management, the WCAG 2.1 AA dashboards, the GDPR-aligned data residency, the DEI analytics, the people analytics. Stack: TypeScript, React, Next.js, Node.js, Postgres, Prisma, Redis, Temporal.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the BridgeHR stack: People Ops at BridgeHR",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "business-analyst",
+    "name": "Business Analyst & People Analytics",
+    "description": "Business Analyst at BridgeHR: build the people analytics dashboards, the retention prediction models, the flight-risk scoring, the engagement analytics, the DEI analytics, the pay-equity analytics, the policy compliance reports. Stack: Python, SQL, dbt, Superset, Looker, Mode, Jupyter.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the BridgeHR stack: Business Analyst at BridgeHR",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "marketing",
+    "name": "Marketing & Customer Success",
+    "description": "Marketing at BridgeHR: build the people-first content engine, the policy-disciplined compliance blog, the warmth-led customer stories, the 23-jurisdiction landing pages, the WCAG 2.1 AA microsite, the B-Corp impact report. Stack: Next.js, Contentful, Sanity, Figma, Webflow, Customer.io, Segment.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the BridgeHR stack: Marketing at BridgeHR",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  },
+  {
+    "slug": "engineering",
+    "name": "Engineering & Platform",
+    "description": "Engineering at BridgeHR: build the HRIS API, the payroll engine, the 23-jurisdiction rule set, the GDPR-aligned data residency, the WCAG 2.1 AA dashboards, the SOC 2 Type II + ISO 27001 audit trail. Stack: TypeScript, React, Next.js, Node.js, NestJS, Postgres, Prisma, Redis, BullMQ, Temporal, Cloudflare Workers, AWS.",
+    "levels": [
+      {
+        "name": "intern",
+        "xpRequired": 0
+      },
+      {
+        "name": "junior",
+        "xpRequired": 1500
+      }
+    ],
+    "requiredSkills": [
+      "Comfort with the BridgeHR stack: Engineering at BridgeHR",
+      "Strong written and verbal communication — you can write a falsifiable hypothesis, a 14-day sprint plan, a 30-day postmortem",
+      "Working knowledge of the open-source toolchain: Git, GitHub, GitHub Discussions, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+      "Comfort with the B-Corp operating model, the IPCC AR6 standard, the SBTi gate, the GHG Protocol scope",
+      "Comfort with the 14-day ship cadence, the 30-day kill date, and the open-source license contract"
+    ],
+    "responsibilities": [
+      "Ship a v1 in 14 days, with a falsifiable hypothesis, a metric, a baseline, a cohort, a kill date",
+      "Cite the source: the IPCC AR6 chapter, the SBTi target, the GHG Protocol scope, the TCFD scenario, the UN SDG, the EU CSRD",
+      "Declare the open-source license: Apache 2.0 for code, MIT for docs, CC-BY-4.0 for data, ODbL for the open dataset",
+      "Make the data reproducible: DVC remote, MLflow experiment, dbt test, Prefect DAG",
+      "Defend the v1 in the science lead review, defend the methodology in the peer-review window, defend the license in the legal review",
+      "Write the falsifiable hypothesis, the methodology, the model card, the changelog, the citation, the open license"
+    ]
+  }
+]

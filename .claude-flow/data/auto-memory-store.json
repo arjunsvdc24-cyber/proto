@@ -1,0 +1,405 @@
+[
+  {
+    "id": "task-task-1782238120207-ci5ayk",
+    "key": "task-1782238120207-ci5ayk",
+    "content": "Task completed: W5.1A Prisma schema for chat/mail/calendar (agent: w5-builder)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-builder",
+      "success": true,
+      "quality": 0.85
+    },
+    "createdAt": 1782246426237
+  },
+  {
+    "id": "task-task-1782238121662-jnvqkp",
+    "key": "task-1782238121662-jnvqkp",
+    "content": "Task completed: W5.1A code review (agent: w5-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.78
+    },
+    "createdAt": 1782246460822
+  },
+  {
+    "id": "task-task-1782238122099-v72a0w",
+    "key": "task-1782238122099-v72a0w",
+    "content": "Task completed: W5.1A security review (agent: w5-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.82
+    },
+    "createdAt": 1782246473147
+  },
+  {
+    "id": "task-task-1782238123392-2ddv4p",
+    "key": "task-1782238123392-2ddv4p",
+    "content": "Task completed: W5.1A coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, Tester deferred to W5.1B) (agent: w5-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782246502486
+  },
+  {
+    "id": "task-task-1782247345552-9iq0qi",
+    "key": "task-1782247345552-9iq0qi",
+    "content": "Task completed: W5.1B code review (channels/mail/calendar) — 13/13 PASS (agent: w5-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.92
+    },
+    "createdAt": 1782247358585
+  },
+  {
+    "id": "task-task-1782247345561-er1ad4",
+    "key": "task-1782247345561-er1ad4",
+    "content": "Task completed: W5.1B security review — PASS w/ 3 W6 followups (11 company-wide events, 16 rate-limit, 17 attendee validation) (agent: w5-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.85
+    },
+    "createdAt": 1782247376584
+  },
+  {
+    "id": "task-task-1782247345572-vzcsiw",
+    "key": "task-1782247345572-vzcsiw",
+    "content": "Task completed: W5.1B coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean) (agent: w5-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.92
+    },
+    "createdAt": 1782247398856
+  },
+  {
+    "id": "task-task-1782247592224-y3om1z",
+    "key": "task-1782247592224-y3om1z",
+    "content": "Task completed: W5.1C code review — 12/12 PASS (agent: w5-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782247609896
+  },
+  {
+    "id": "task-task-1782247592578-nwrdic",
+    "key": "task-1782247592578-nwrdic",
+    "content": "Task completed: W5.1C security review — PASS w/ 1 W6 must-fix (system mail sender) (agent: w5-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.85
+    },
+    "createdAt": 1782247629329
+  },
+  {
+    "id": "task-task-1782247592927-iavroe",
+    "key": "task-1782247592927-iavroe",
+    "content": "Task completed: W5.1C coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean) (agent: w5-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782247641820
+  },
+  {
+    "id": "task-task-1782248268063-p7gzyz",
+    "key": "task-1782248268063-p7gzyz",
+    "content": "Task completed: W5.1D code review — 15/15 PASS (agent: w5-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782248282476
+  },
+  {
+    "id": "task-task-1782248268377-wictu7",
+    "key": "task-1782248268377-wictu7",
+    "content": "Task completed: W5.1D security review — 15/15 PASS, no blockers (agent: w5-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782248301195
+  },
+  {
+    "id": "task-task-1782248268510-2c3vlh",
+    "key": "task-1782248268510-2c3vlh",
+    "content": "Task completed: W5.1D coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean) (agent: w5-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782248315922
+  },
+  {
+    "id": "task-task-1782248537889-b1da0e",
+    "key": "task-1782248537889-b1da0e",
+    "content": "Task completed: W5.1E code review — 11/11 PASS (agent: w5-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-code-reviewer",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782248553677
+  },
+  {
+    "id": "task-task-1782248538339-i7sbop",
+    "key": "task-1782248538339-i7sbop",
+    "content": "Task completed: W5.1E security review — PASS w/ 1 minor (race on parallel onboard, P2002 surfaces) (agent: w5-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-security-reviewer",
+      "success": true,
+      "quality": 0.85
+    },
+    "createdAt": 1782248593834
+  },
+  {
+    "id": "task-task-1782248538686-56adab",
+    "key": "task-1782248538686-56adab",
+    "content": "Task completed: W5.1E coordinator gate (Builder+Reviewer+Security 3-of-3 PASS, tsc clean) (agent: w5-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w5-coordinator",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782248619734
+  },
+  {
+    "id": "task-task-1782249689794-nmk1v2",
+    "key": "task-1782249689794-nmk1v2",
+    "content": "Task completed: W6.1A code review — 7/7 PASS (agent: w6-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782249705469
+  },
+  {
+    "id": "task-task-1782249690273-591ef7",
+    "key": "task-1782249690273-591ef7",
+    "content": "Task completed: W6.1A security review — 7/7 PASS (agent: w6-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782249717634
+  },
+  {
+    "id": "task-task-1782249690413-cfn13e",
+    "key": "task-1782249690413-cfn13e",
+    "content": "Task completed: W6.1A coordinator (Builder+Reviewer+Security 3-of-3 PASS, tsc clean) (agent: w6-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782249728517
+  },
+  {
+    "id": "task-task-1782250062895-891ua7",
+    "key": "task-1782250062895-891ua7",
+    "content": "Task completed: W6.1B code review — 7/7 PASS (agent: w6-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782250086111
+  },
+  {
+    "id": "task-task-1782250063694-ikvgt5",
+    "key": "task-1782250063694-ikvgt5",
+    "content": "Task completed: W6.1B security review — 7/7 PASS (agent: w6-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782250107991
+  },
+  {
+    "id": "task-task-1782250063833-7ya8kp",
+    "key": "task-1782250063833-7ya8kp",
+    "content": "Task completed: W6.1B coordinator (3-of-3 PASS, tsc clean) (agent: w6-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782250128520
+  },
+  {
+    "id": "task-task-1782250565304-6nqjdj",
+    "key": "task-1782250565304-6nqjdj",
+    "content": "Task completed: W6.2A code review — 10/10 PASS (agent: w6-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782250586567
+  },
+  {
+    "id": "task-task-1782250565618-cz1y9q",
+    "key": "task-1782250565618-cz1y9q",
+    "content": "Task completed: W6.2A security review — PASS w/ 2 notes (notes future-sanitize in W6.2B) (agent: w6-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.88
+    },
+    "createdAt": 1782250609293
+  },
+  {
+    "id": "task-task-1782250565727-68b1r0",
+    "key": "task-1782250565727-68b1r0",
+    "content": "Task completed: W6.2A coordinator (3-of-3 PASS, tsc clean, prisma generate clean) (agent: w6-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782250628126
+  },
+  {
+    "id": "task-task-1782251237084-u74i6x",
+    "key": "task-1782251237084-u74i6x",
+    "content": "Task completed: W6.2B code review — 11/11 PASS (agent: w6-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782251258933
+  },
+  {
+    "id": "task-task-1782251237702-xc2et5",
+    "key": "task-1782251237702-xc2et5",
+    "content": "Task completed: W6.2B security review — 8/8 PASS (agent: w6-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782251287295
+  },
+  {
+    "id": "task-task-1782251238075-dh1xma",
+    "key": "task-1782251238075-dh1xma",
+    "content": "Task completed: W6.2B coordinator (3-of-3 PASS, tsc clean 7/7 projects) (agent: w6-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782251314853
+  },
+  {
+    "id": "task-task-1782251665729-9ym0ex",
+    "key": "task-1782251665729-9ym0ex",
+    "content": "Task completed: W6.2C code review — 9/9 PASS (note: pdf-lib > Puppeteer for cert artifact) (agent: w6-code-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-code-reviewer",
+      "success": true,
+      "quality": 0.92
+    },
+    "createdAt": 1782251696311
+  },
+  {
+    "id": "task-task-1782251666059-7kwthk",
+    "key": "task-1782251666059-7kwthk",
+    "content": "Task completed: W6.2C security review — 9/9 PASS (agent: w6-security-reviewer)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-security-reviewer",
+      "success": true,
+      "quality": 0.9
+    },
+    "createdAt": 1782251718539
+  },
+  {
+    "id": "task-task-1782251666117-8qzs3g",
+    "key": "task-1782251666117-8qzs3g",
+    "content": "Task completed: W6.2C coordinator (3-of-3 PASS, tsc clean 7/7, real PDF) (agent: w6-coordinator)",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "agent": "w6-coordinator",
+      "success": true,
+      "quality": 0.92
+    },
+    "createdAt": 1782251738307
+  }
+]

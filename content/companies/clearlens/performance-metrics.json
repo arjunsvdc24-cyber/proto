@@ -1,0 +1,26 @@
+[
+  {
+    "metricName": "Pulitzer-Grade Nominations",
+    "definition": "Number of Pulitzer Prize nominations per year. Target: 2+ by 2026-Q4. Tracked quarterly via Pulitzer Prize announcement."
+  },
+  {
+    "metricName": "Fact-Check Pass Rate",
+    "definition": "Percentage of stories passing all 4 fact-check stations. Target: 100%. Tracked per sprint via the fact-check dashboard."
+  },
+  {
+    "metricName": "30-Day Correction Window",
+    "definition": "Percentage of corrections published within 30 days. Target: 100%. Tracked per sprint via the correction log."
+  },
+  {
+    "metricName": "Reader-Funded Annual Revenue",
+    "definition": "Annual reader revenue. Target: $16M+ by 2026-Q4. Tracked monthly via Stripe dashboard."
+  },
+  {
+    "metricName": "Paying Subscribers",
+    "definition": "Total paying subscribers across 64 countries. Target: 200K+ by 2026-Q4. Tracked monthly via Customer.io."
+  },
+  {
+    "metricName": "64-Country Readership Coverage",
+    "definition": "Number of countries with at least 100 paying subscribers. Target: 64 by 2026-Q4. Tracked monthly via the audience dashboard."
+  }
+]

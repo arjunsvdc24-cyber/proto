@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Sprint Planning",
+    "frequency": "start of sprint (Monday, 10 AM Bangalore time)",
+    "formatMarkdown": "# Sprint Planning (60 min)\n\nEvery other Monday, the team meets to plan the next sprint. Format:\n\n- 10 min: PM walks through the priority queue. Anything that needs re-shaping?\n- 30 min: Each engineer picks their sprint tasks. Self-assign from the backlog. Manager signs off only on capacity (no ticket-level approval needed).\n- 15 min: Sprint goal is set. One sentence. 'Ship the UPI AutoPay retry flow end to end.'\n- 5 min: Risks and dependencies. Anything blocking two or more people?\n\nNo reading the backlog out loud. Everyone comes prepared. We've already read the docs.\n\nThe sprint is 2 weeks. We don't do 1-week sprints — too much ceremony. We don't do 4-week sprints — too much risk of stale priorities.",
+    "order": 1
+  },
+  {
+    "name": "Async Daily Standup",
+    "frequency": "every weekday morning",
+    "formatMarkdown": "# Async Daily Standup (written, 2 min to write)\n\nEvery engineer posts a 3-bullet update in #eng-standup by 10 AM:\n\n- What I shipped yesterday (PR numbers)\n- What I'm working on today (ticket IDs)\n- Any blockers (be specific: who can unblock me, by when)\n\nThis replaces the daily meeting. No 'yesterday I was working on...'. No 'tomorrow I will...'. Read what's in the thread before asking. Reply async by end of day. If you have a real blocker, ping the person directly on Slack.\n\nThe PM and EM skim the thread once a day. They intervene only on blockers older than 24 hours.",
+    "order": 2
+  },
+  {
+    "name": "Mid-Sprint Review",
+    "frequency": "day 7 of sprint (Wednesday of week 2)",
+    "formatMarkdown": "# Mid-Sprint Review (30 min, 1:1 with EM)\n\nEvery Wednesday of week 2, you have a 30-minute 1:1 with your EM. You walk through:\n\n- What's done, what's in flight, what's at risk\n- Are you on track for the sprint goal?\n- Do you need to re-plan? If so, do it now, not Friday\n- Anything outside the sprint that needs to surface (career, support, conflict)\n\nYour EM does not check your work. Your EM does not micromanage. Your EM unblocks. Your EM gives you feedback you don't want to hear. Your EM is your safety net.\n\nThis is the only meeting the EM has with you that week. Protect it. Don't cancel it. Don't skip it. Don't multitask through it.",
+    "order": 3
+  },
+  {
+    "name": "Sprint Review",
+    "frequency": "end of sprint (last Friday, 4 PM)",
+    "formatMarkdown": "# Sprint Review (45 min, team-wide)\n\nEvery other Friday at 4 PM, the engineering team demos what shipped in the sprint.\n\n- Each engineer demos their work in 5 minutes max. Live, in staging, real data.\n- No slides. No 'let me share my screen'. Just open the thing and show it.\n- 30 minutes of demos. 15 minutes of retrospective.\n\nThe retrospective covers three questions:\n- What went well?\n- What didn't?\n- What are we changing next sprint?\n\nRetros are blameless. They're about the system, not the people. Action items get owners. Action items get dates. Action items get tracked.",
+    "order": 4
+  },
+  {
+    "name": "Postmortem",
+    "frequency": "within 48 hours of any P0 or P1 incident",
+    "formatMarkdown": "# Postmortem (60 min, 24-48 hours after incident)\n\nEvery P0 or P1 incident gets a postmortem. The format:\n\n- 5 min: Timeline. What happened, when, in 5-minute increments.\n- 10 min: Customer impact. How many users, how much money, for how long.\n- 10 min: Root cause. Not 'human error'. What allowed the human error? What system was missing?\n- 15 min: What went well. Detection? Escalation? Communication? Recovery?\n- 15 min: Follow-ups. Concrete, owned, dated. Maximum 5 follow-ups per postmortem.\n- 5 min: Action item owners acknowledge. They commit to dates publicly.\n\nThe postmortem is written in a doc, not presented in slides. The doc is shared within 48 hours. The follow-ups are tracked in the engineering tracker. The postmortem is read by everyone in engineering. It is a learning artifact, not a punishment.",
+    "order": 5
+  }
+]

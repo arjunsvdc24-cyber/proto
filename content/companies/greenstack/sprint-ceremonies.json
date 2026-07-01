@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Sprint Planning",
+    "frequency": "biweekly",
+    "formatMarkdown": "# Sprint Planning\n\n**Cadence:** Biweekly, every other Monday at 10:00 GMT.\n\n**Attendees:** engineering, science, policy, data.\n\n**Format (60 min):**\n- 0-10 min: open-source velocity retro from the prior sprint (GitHub stars, contributors, peer-review threads)\n- 10-25 min: science lead proposes the IPCC AR6 chapter for the next sprint, SBTi gate for the next sprint, GHG Protocol scope for the next sprint\n- 25-40 min: engineering team commits to the open-source PRs, the DVC remote updates, the MLflow experiments, the dbt tests\n- 40-50 min: policy team commits to the policy brief updates, the EU CSRD metric alignment, the UN SDG mapping\n- 50-60 min: B-Corp steward confirms the carbon budget annotation, the 1.5C alignment check, the open license declaration\n\n**Output:** Linear tickets with citation, methodology, open license, SBTi gate, peer-review window, B-Corp impact.\n",
+    "attendees": [
+      "engineering",
+      "science",
+      "policy",
+      "data"
+    ]
+  },
+  {
+    "name": "Open-Source Standup",
+    "frequency": "daily",
+    "formatMarkdown": "# Open-Source Standup\n\n**Cadence:** Daily, 09:30 GMT, 15 min, open to the public on GitHub Discussions.\n\n**Attendees:** engineering, science, contributors, community.\n\n**Format (15 min):**\n- 0-5 min: round-robin — what shipped yesterday, what is shipping today, what is blocked\n- 5-10 min: open-source PR review queue — who needs a science-lead approval, who needs a policy-lead approval, who needs a peer-review comment\n- 10-15 min: methodology and dataset updates — IPCC AR6 chapter, SBTi target, GHG Protocol scope, open license, B-Corp score\n\n**Output:** GitHub Discussions thread with the daily summary, the PR queue, the methodology updates.\n",
+    "attendees": [
+      "engineering",
+      "science",
+      "contributors",
+      "community"
+    ]
+  },
+  {
+    "name": "Methodology Review",
+    "frequency": "weekly",
+    "formatMarkdown": "# Methodology Review\n\n**Cadence:** Weekly, every Wednesday at 14:00 GMT.\n\n**Attendees:** science, engineering, policy, data.\n\n**Format (90 min):**\n- 0-15 min: review the open methodology changes (IPCC AR6 chapter, SBTi target, GHG Protocol scope, TCFD scenario, UN SDG, EU CSRD metric)\n- 15-45 min: review the open peer-review threads on GitHub Discussions\n- 45-75 min: review the open dataset releases (DVC remote, MLflow experiment, dbt test, Prefect DAG)\n- 75-90 min: review the SBTi gate integration, the open license audit, the B-Corp score update\n\n**Output:** peer-review comment window opened, SBTi gate status updated, open license audit log updated, B-Corp score updated.\n",
+    "attendees": [
+      "science",
+      "engineering",
+      "policy",
+      "data"
+    ]
+  },
+  {
+    "name": "Open-Source Community Call",
+    "frequency": "monthly",
+    "formatMarkdown": "# Open-Source Community Call\n\n**Cadence:** Monthly, first Friday of the month at 16:00 GMT, open to all contributors.\n\n**Attendees:** engineering, science, contributors, community.\n\n**Format (60 min):**\n- 0-10 min: open-source velocity update (GitHub stars, contributors, releases, peer-review threads)\n- 10-25 min: v1 demo — the science lead presents the new model, the policy lead presents the new policy brief\n- 25-40 min: open Q&A from the community\n- 40-55 min: roadmap preview — the next IPCC AR6 chapter, the next SBTi target, the next open dataset\n- 55-60 min: B-Corp score update, carbon budget update, open license reminder\n\n**Output:** community call recording on YouTube, blog post on the open-source site, GitHub Discussions summary.\n",
+    "attendees": [
+      "engineering",
+      "science",
+      "contributors",
+      "community"
+    ]
+  },
+  {
+    "name": "Policy Brief Review",
+    "frequency": "quarterly",
+    "formatMarkdown": "# Policy Brief Review\n\n**Cadence:** Quarterly, first Monday of the quarter at 11:00 GMT.\n\n**Attendees:** policy, science, engineering, data.\n\n**Format (120 min):**\n- 0-20 min: review the IPCC AR6 chapter updates from the prior quarter\n- 20-50 min: review the UN SDG, the EU Green Deal, the Paris Agreement, the NDCs updates from the prior quarter\n- 50-80 min: review the EU CSRD, the EU CBAM, the TCFD, the GHG Protocol updates from the prior quarter\n- 80-100 min: review the SBTi target validation updates, the open license audit, the B-Corp score\n- 100-120 min: plan the policy brief for the next quarter, the open dataset release, the methodology peer-review window\n\n**Output:** policy brief published, SBTi target validated, open license audited, B-Corp score updated.\n",
+    "attendees": [
+      "policy",
+      "science",
+      "engineering",
+      "data"
+    ]
+  }
+]

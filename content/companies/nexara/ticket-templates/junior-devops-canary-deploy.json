@@ -1,0 +1,24 @@
+{
+  "title": "Add canary stage to the payments-api deploy pipeline",
+  "type": "Feature",
+  "priority": "P1",
+  "difficulty": 4,
+  "estimatedHours": 7,
+  "description": "The payments-api deploy pipeline in /infra/pipelines/payments-api-deploy.yml goes straight from staging to production. Last month we had two production incidents from changes that passed staging but broke under real traffic (PR #1189, PR #1204). We need a 5-minute canary stage: deploy to 1 canary pod, run the synthetic smoke suite against it, and promote only if all checks pass.\n\nContext: Priya (SRE) raised the missing canary in the post-mortem for the 2026-04-22 incident. The Argo Rollouts controller is already installed in the cluster. The current deployment is a plain Deployment, not a Rollout. We need to convert it.\n\nAcceptance criteria:\n- [ ] payments-api workload is an Argo Rollout (not a Deployment) with canary strategy\n- [ ] Canary steps: 1 pod for 5 min, smoke suite runs every 30s, abort on any 5xx\n- [ ] Smoke suite hits /health, /payments/intent, /payments/capture with synthetic payloads\n- [ ] Automatic abort on: 5xx > 0, p99 latency > 800ms, error rate > 1%\n- [ ] Manual abort button in Argo CD UI (already enabled by the controller)\n- [ ] Runbook at /docs/runbooks/payments-api-canary.md explains abort + roll-forward procedure\n\nOut of scope:\n- Migrating other services to Rollouts (separate ticket per service)\n- Adding progressive delivery with header-based routing (separate ticket, v0.2)\n- Setting up automated rollback to a known-good revision (separate ticket)",
+  "acceptanceCriteria": [
+    "payments-api is an Argo Rollout, not a Deployment",
+    "Canary: 1 pod for 5 min with 30s smoke interval",
+    "Smoke suite covers /health, /payments/intent, /payments/capture",
+    "Auto-abort on 5xx > 0, p99 > 800ms, error rate > 1%",
+    "Runbook at /docs/runbooks/payments-api-canary.md"
+  ],
+  "resources": [
+    "/infra/pipelines/payments-api-deploy.yml (current pipeline)",
+    "/infra/k8s/payments-api.yaml (current Deployment manifest)",
+    "Priya (SRE) on Slack for Argo Rollouts review",
+    "/docs/postmortems/2026-04-22-payments-incident.md (the post-mortem)"
+  ],
+  "trackSlug": "devops",
+  "levelName": "junior",
+  "background": "The payments-api deploy pipeline in /infra/pipelines/payments-api-deploy.yml goes straight from staging to production. Last month we had two production incidents from changes that passed staging but broke under real traffic (PR #1189, PR #1204). We need a 5-minute canary stage: deploy to 1 canary pod, run the synthetic smoke suite against it, and promote only if all checks pass.\n\nContext: Priya (SRE) raised the missing canary in the post-mortem for the 2026-04-22 incident. The Argo Rollouts controller is already installed in the cluster. The current deployment is a plain Deployment, not a Rollout. We need to convert it.\n\nAcceptance criteria:\n- [ ] payments-api workload is an Argo Rollout (not a Deployment) with canary strategy\n- [ ] Canary steps: 1 pod for 5 min, smoke suite runs every 30s, abort on any 5xx\n- [ ] Smoke suite hits /health, /payments/intent, /payments/capture with synthetic payloads\n- [ ] Automatic abort on: 5xx > 0, p99 latency > 800ms, error rate > 1%\n- [ ] Manual abort button in Argo CD UI (already enabled by the controller)\n- [ ] Runbook at /docs/runbooks/payments-api-canary.md explains abort + roll-forward procedure\n\nOut of scope:\n- Migrating other services to Rollouts (separate ticket per service)\n- Adding progressive delivery with header-based routing (separate ticket, v0.2)\n- Setting up automated rollback to a known-good revision (separate ticket)"
+}
