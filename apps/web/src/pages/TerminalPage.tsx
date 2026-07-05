@@ -310,8 +310,8 @@ export function TerminalPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden font-mono">
-      <div className="vscode-titlebar">
+      <div className="flex-1 flex flex-col overflow-hidden font-mono relative">
+        <div className="vscode-titlebar h-[40px] shrink-0">
         <div className="flex items-center gap-2">
           <span className="text-ink-400">● ● ●</span>
           <TerminalIcon className="h-3.5 w-3.5 ml-2" />
@@ -352,8 +352,8 @@ export function TerminalPage() {
       </div>
 
       <div className="flex-1 min-h-0 flex">
-        <div className="vscode-sidebar">
-          <div className="vscode-sidebar-section">$ terminal/</div>
+        <div className="vscode-sidebar w-[200px] h-full min-w-0">
+          <div className="vscode-sidebar-section text-xs font-mono text-ink-500 uppercase tracking-wider">$ terminal/</div>
           <div className="vscode-sidebar-item active">
             <TerminalIcon className="h-3.5 w-3.5" /> bash
           </div>
@@ -367,7 +367,7 @@ export function TerminalPage() {
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 bg-[#171717] p-0 relative">
+        <div className="flex-1 min-h-0 bg-[#171717] p-0 relative overflow-hidden">
           <div
             ref={termRef}
             className="w-full h-full"

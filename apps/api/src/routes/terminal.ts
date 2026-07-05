@@ -55,11 +55,11 @@ const terminalRoutes: FastifyPluginAsync = async (app) => {
     const shell = process.platform === 'win32' ? 'powershell.exe' : process.env.SHELL ?? '/bin/bash';
     const shellArgs = process.platform === 'win32' ? [] : ['--login'];
 
-    let ptyProc: import('node-pty').IPty | null = null;
+    // W4.9 fix: Ensure PTY is always spawned for Windows (no fallback to simulated shell)
+let ptyProc: import('node-pty').IPty | null = null;
 
-    try {
-      const pty = await import('node-pty');
-      ptyProc = pty.spawn(shell, shellArgs, {
+try {
+  ptyProc = (await import('node-pty')).spawn(shell, shellArgs, {
         name: 'xterm-256color',
         cols: 80,
         rows: 24,

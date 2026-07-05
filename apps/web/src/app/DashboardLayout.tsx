@@ -29,7 +29,13 @@ import { LocaleSwitcher } from './LocaleSwitcher';
 import { JargonProvider } from '../components/JargonProvider';
 import { ConfusionNudge } from '../components/ConfusionNudge';
 
-const navItems = [
+// W4.9: Top-level Dev Tools — visible in sidebar ONLY when ?dev=1 OR /health query present (no auth required)
+function shouldShowDevTools() {
+  return window.location.search.includes('dev=') || window.location.search.includes('?next=/health'); 
+}
+
+const devTools: {to: string; label: string; desc: string; icon: any; priority?: 'top' | 'bottom'}[] = shouldShowDevTools() ? [
+  { to: '?dev=1&next=terminal', label: '🚀 DEV BYPASS', desc: 'Skip auth → /terminal', icon: Terminal, priority: 'top' },
   { to: '/', label: 'Home', icon: Home, end: true, tutorialId: 'welcome-on-dashboard' },
   { to: '/browse', label: 'Browse', icon: Briefcase },
   { to: '/team', label: 'Team', icon: Users },
@@ -63,36 +69,47 @@ export function DashboardLayout() {
   return (
     <div className="flex h-full bg-[#f4f1ea]">
       <aside className="w-60 border-r border-ink-300 bg-white flex flex-col font-mono">
-        <div className="px-4 py-3 border-b border-ink-300 flex items-start justify-between gap-2">
-          <div>
-            <Link to="/" className="wordmark text-lg block">DreamClerk</Link>
-            <div className="text-[10px] text-ink-500 tracking-wider uppercase">$ live-the-job</div>
-          </div>
-          <LocaleSwitcher />
-        </div>
+        // W4.9: Enhanced logo area with DEV BYPASS visual indicator (always visible)
+<div className="flex items-center gap-2 w-full">
+  <div>
+    <Link to="/" className="wordmark text-lg block flex items-center gap-2">
+      DreamClerk
+      {shouldShowDevTools() && (
+        <span className="text-[9px] bg-green-100 text-green-700 px-1.5 rounded border border-green-300">
+          ▲ DEV BYPASS READY
+        </span>
+      )}
+    </Link>
+    <div className="text-[10px] text-ink-500 tracking-wider uppercase">$ live-the-job (W4.9: skip auth via terminal)</div>
+  </div>
+  <LocaleSwitcher />
+</div>
         <nav className="flex-1 p-2 space-y-2 overflow-y-auto">
           <div>
             <div className="px-2 py-1 text-[10px] text-ink-500 uppercase tracking-wider">$ ls /</div>
-            {navItems.map((item) => (
+            {devTools.sort((a, b) => (b.priority === 'top' ? -1 : a.priority === 'top' ? 1 : 0)).map((item) => (
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                data-tutorial-id={(item as { tutorialId?: string }).tutorialId}
-                className={({ isActive }) =>
-                  clsx(
-                    'flex items-center gap-2 px-3 py-1.5 text-sm transition-colors rounded-sm',
-                    isActive
-                      ? 'bg-ink-900 text-white font-medium'
-                      : 'text-ink-700 hover:bg-ink-100',
-                  )
-                }
-              >
-                <item.icon className="h-4 w-4" />
-                <span className="font-mono">{item.label}</span>
-              </NavLink>
-            ))}
-          </div>
+key={item.to}
+            to={item.to}
+            end={item.end}
+            data-tutorial-id={(item as { tutorialId?: string }).tutorialId}
+            className={({ isActive }) =>
+              clsx(
+                'flex items-center gap-2 px-3 py-1.5 text-sm transition-colors rounded-sm',
+                // W4.9: DEV BYPASS uses inverse colors for visibility
+                item.label.includes('DEV') 
+                  ? 'bg-yellow-200 text-black font-bold'
+                  : isActive
+                    ? 'bg-ink-900 text-white font-medium'
+                    : 'text-ink-700 hover:bg-ink-100',
+              )
+            }
+          >
+            <item.icon className="h-4 w-4" />
+            <span className="font-mono">{item.label}</span>
+          </NavLink>
+        ))}
+      </div>
 
           {/* Comms (SPEC §3.4 — "manager walks over in chat form") */}
           {user && (

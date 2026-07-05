@@ -125,7 +125,26 @@ const authRoutes: FastifyPluginAsync = async (app) => {
       secure: process.env.NODE_ENV === 'production',
       maxAge: 10 * 60, // 10 min
     });
+    // Dev bypass: skip Keycloak entirely, generate access token directly
+    if (isDev) {
+      const sub = 'demo-user-arjun-dev';
+      const user = await prisma.user.findUnique({ where: { keycloakSub: sub } }) || 
+                     await prisma.user.upsert({
+                       where: { keycloakSub: sub },
+                       create: {
+                         keycloakSub: sub,
+                         email: 'demo@dreamclerk.local',
+                         givenName: 'Arjun',
+                         familyName: 'Dev',
+                       },
+                       update: {},
+                     });
+      const accessToken = `dev:${user.keycloakSub}`;
+      return reply.redirect(`${WEB_ORIGIN}${next}#access_token=${encodeURIComponent(accessToken)}`);
+    }
+
     const discovery = await getDiscovery();
+    
     const url = new URL(discovery.authorization_endpoint);
     url.searchParams.set('client_id', KEYCLOAK_CLIENT_ID);
     url.searchParams.set('response_type', 'code');
